@@ -57,18 +57,22 @@ svg, img { display: block; width: 100%; height: auto; }
 #barra { display: none; }
 
 /* Capa */
-.capa { position: relative; display: flex; align-items: flex-end; height: clamp(520px, 74vh, 760px); margin-top: -90px; overflow: hidden; background: linear-gradient(#8d8171 0 58%, #6d6153 58%); color: #ffffff; }
-.capa::before { content: ''; position: absolute; left: 8%; top: 0; width: 44%; height: 58%; background: #b3a590; transform: skewX(-18deg); opacity: 0.55; }
-.cena { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; gap: 2vw; padding: 0 4vw clamp(215px, 27vh, 250px); }
-.cena > div { flex: 1; max-width: 420px; }
-.cena > div:nth-child(1) { order: 2; flex: 1.25; max-width: 520px; }
-.cena > div:nth-child(2) { order: 1; }
-.cena > div:nth-child(3) { order: 3; }
-.capa::after { content: ''; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(0 0 0 / 0.68)); }
-.capa-texto { position: relative; z-index: 1; width: 100%; padding: 0 20px 40px; text-align: center; }
-.capa-texto h1 { font-size: clamp(32px, 4vw, 56px); }
-.capa-texto p { margin-top: 10px; }
-.capa-texto > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 22px; }
+.capa { position: relative; margin-top: -90px; }
+.slides { display: flex; height: clamp(560px, 84vh, 860px); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slides::-webkit-scrollbar { display: none; }
+.slide { position: relative; display: flex; flex: 0 0 100%; align-items: center; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
+.slide::before { content: ''; position: absolute; inset: 74% 0 0; background: rgb(0 0 0 / 0.07); }
+.slide-imagem { position: absolute; right: 3%; bottom: 13%; width: min(66%, 118vh); }
+.slide-imagem.com-foto { inset: 0 0 0 auto; width: 66%; }
+.slide-imagem.com-foto img { height: 100%; object-fit: cover; }
+.slide-texto { position: relative; width: 33%; padding: 90px 0 0 clamp(30px, 5vw, 90px); }
+.slide-texto h2 { font-size: clamp(36px, 4.4vw, 72px); line-height: 1.04; }
+.slide-texto p { margin: 16px 0 28px; font-size: 19px; }
+.controles { position: absolute; left: clamp(20px, calc(5vw - 10px), 80px); bottom: 26px; display: flex; align-items: center; }
+.controles button { display: grid; place-items: center; width: 44px; height: 44px; }
+.controles .ponto { width: 40px; }
+.controles .ponto::before { content: ''; width: 28px; height: 3px; background: var(--preto); opacity: 0.28; }
+.controles .ponto[aria-current=true]::before { opacity: 1; }
 .vantagens { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--linha); }
 .vantagens li { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 18px; color: var(--suave); font-size: 14px; }
 .vantagens li + li { border-left: 1px solid var(--linha); }
@@ -277,12 +281,15 @@ details[open] > summary::after { content: '–'; }
   #barra > * { position: relative; display: grid; place-items: center; }
   #barra > * + * { border-left: 1px solid var(--linha); }
   #barra .contador { top: 8px; right: calc(50% - 24px); }
-  .capa { height: 78vh; min-height: 520px; margin-top: -78px; }
-  .cena { flex-wrap: wrap; align-content: flex-end; gap: 14px 4%; padding: 0 20px 245px; }
-  .cena > div { flex: 0 0 48%; }
-  .cena > div:nth-child(1) { order: 3; flex: 0 0 74%; }
-  .cena > div:nth-child(3) { order: 2; }
-  .capa-texto .botao { flex: 1; padding: 0 12px; font-size: 14px; }
+  .capa { margin-top: -78px; }
+  .slides { height: 80vh; min-height: 540px; max-height: 720px; }
+  .slide { align-items: flex-end; }
+  .slide::before { inset: 47% 0 0; }
+  .slide-imagem { right: 0; bottom: 41%; left: 0; width: 100%; padding: 0 6px; }
+  .slide-imagem.com-foto { inset: 0 0 42%; width: 100%; padding: 0; }
+  .slide-texto { width: 100%; padding: 0 20px 84px; text-align: center; }
+  .slide-texto p { margin: 8px 0 18px; font-size: 17px; }
+  .controles { right: 0; left: 0; bottom: 18px; justify-content: center; }
   .vantagens { display: flex; overflow-x: auto; scrollbar-width: none; }
   .vantagens li { flex: none; }
   .secao { padding-top: 64px; }

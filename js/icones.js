@@ -11,6 +11,8 @@ const TRACOS = {
   baixo: '<path d="M6 9l6 6 6-6"/>',
   esquerda: '<path d="M21 12H3M9 6l-6 6 6 6"/>',
   direita: '<path d="M3 12h18M15 6l6 6-6 6"/>',
+  pausar: '<path d="M8 5v14M16 5v14"/>',
+  tocar: '<path d="M7 4.500l12 7.500-12 7.500z"/>',
   cartao: '<path d="M3 5.500h18v13H3zM3 10h18M6.500 15h4"/>',
   caminhao: '<path d="M2 6h12v11H2zM14 10h4.500L22 13.500V17h-8z"/><circle cx="6.500" cy="18" r="1.800"/><circle cx="17.500" cy="18" r="1.800"/>',
   troca: '<path d="M4 9h15M15 5l4 4-4 4M20 15H5M9 11l-4 4 4 4"/>',

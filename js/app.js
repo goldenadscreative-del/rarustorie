@@ -193,18 +193,75 @@ function fecharGaveta() {
 
 const cabecaSecao = (titulo, texto, link = '') => `<div class="cabeca"><div><h2>${titulo}</h2>${texto ? `<p>${texto}</p>` : ''}</div>${link ? `<a class="botao contorno" href="${link}">Ver mais</a>` : ''}</div>`;
 
+// Uma foto marcada com "fotoIlustrativa" é de um tênis parecido e não entra no carrossel principal.
+function slide(p) {
+  const foto = p.fotoCapa || (p.fotoIlustrativa ? null : p.foto);
+  return `<article class="slide" style="background-color:${escapar(p.fundo)}">
+    <div class="slide-imagem${foto ? ' com-foto' : ''}">${foto ? imagem(p, foto) : desenharTenis(p)}</div>
+    <div class="slide-texto"><h2>${escapar(p.colab || p.marca)}</h2><p>${escapar(p.nome)}</p><a class="botao" href="#/tenis/${escapar(p.id)}">Ver o par</a></div>
+  </article>`;
+}
+
+// Passa os pares sozinho e espera quando a pessoa está com o mouse, o teclado ou um menu aberto.
+function ligarSlides(capa) {
+  const trilho = capa.querySelector('.slides');
+  const pontos = [...capa.querySelectorAll('.ponto')];
+  const botao = capa.querySelector('[data-tocar]');
+  const semMovimento = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const comMouse = matchMedia('(hover: hover)').matches;
+  let tocando = !semMovimento;
+  let relogio;
+  const atual = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
+  const ir = (n) => trilho.scrollTo({ left: ((n + pontos.length) % pontos.length) * trilho.clientWidth, behavior: semMovimento ? 'auto' : 'smooth' });
+  const ocupado = () => document.hidden || !gaveta.hidden || (comMouse && capa.matches(':hover')) || capa.querySelector(':focus-visible');
+  const armar = () => {
+    clearTimeout(relogio);
+    if (!tocando) return;
+    relogio = setTimeout(() => {
+      if (!capa.isConnected) return;
+      if (!ocupado()) ir(atual() + 1);
+      armar();
+    }, SEGUNDOS_POR_PAR * 1000);
+  };
+  const marcar = () => {
+    pontos.forEach((x, i) => x.setAttribute('aria-current', String(i === atual())));
+    [...trilho.children].forEach((x, i) => { x.inert = i !== atual(); });
+  };
+  const mostrarBotao = () => {
+    botao.innerHTML = icone(tocando ? 'pausar' : 'tocar');
+    botao.setAttribute('aria-label', tocando ? 'Pausar o carrossel' : 'Passar os pares sozinho');
+  };
+  capa.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.passo) ir(atual() + Number(b.dataset.passo));
+    else if (b.dataset.slide) ir(Number(b.dataset.slide));
+    else { tocando = !tocando; mostrarBotao(); }
+    armar();
+  });
+  trilho.addEventListener('scroll', () => { marcar(); armar(); }, { passive: true });
+  marcar();
+  mostrarBotao();
+  armar();
+}
+
 function telaInicio() {
   const escolhidos = CAPA.map(porId).filter(Boolean);
-  const capa = escolhidos.length === CAPA.length ? escolhidos : PRODUTOS.slice(0, 3);
-  const capaComFoto = capa.every((p) => p.fotoCapa || p.foto);
+  const capa = escolhidos.length ? escolhidos : PRODUTOS.slice(0, 3);
   const abas = [...new Set(PRODUTOS.map((p) => p.marca))];
   const parDa = (colab) => PRODUTOS.find(COLECOES[slug(colab)].filtro);
   const vitrines = COLABS_VITRINE.map((nome) => ({ nome, p: parDa(nome) })).filter((v) => v.p);
   const estrela = parDa(COLAB_DESTAQUE.nome);
   tela.innerHTML = `
-    <section class="capa">
-      <div class="cena">${capa.slice(0, 3).map((p) => `<div>${capaComFoto ? imagem(p, p.fotoCapa || p.foto) : desenharTenis(p)}</div>`).join('')}</div>
-      <div class="capa-texto"><h1>Raridade em cada passo.</h1><p>Colabs e edições limitadas que você não encontra nas lojas comuns.</p><div><a class="botao contorno claro" href="#/colecao/todos">Ver os pares</a><a class="botao contorno claro" href="#/colecao/novidades">Ver novidades</a></div></div>
+    <section class="capa" aria-roledescription="carrossel" aria-label="Pares em destaque">
+      <h1 class="oculto">${escapar(CONFIG.marca)}: raridade em cada passo</h1>
+      <div class="slides" tabindex="0">${capa.map(slide).join('')}</div>
+      <div class="controles">
+        <button data-passo="-1" aria-label="Par anterior">${icone('esquerda')}</button>
+        ${capa.map((p, i) => `<button class="ponto" data-slide="${i}" aria-label="Mostrar ${escapar(nomeCompleto(p))}"></button>`).join('')}
+        <button data-passo="1" aria-label="Próximo par">${icone('direita')}</button>
+        <button data-tocar></button>
+      </div>
     </section>
     <ul class="vantagens">
       <li>${icone('selo')}<div><strong>Todos os pares são novos</strong>Só colabs e edições limitadas</div></li>
@@ -238,6 +295,7 @@ function telaInicio() {
     <ul class="garantias">
       ${[['selo', 'Autenticidade', '[Como você verifica cada par]', 'sobre'], ['troca', 'Trocas e devoluções', 'Até 7 dias após a entrega.', 'trocas'], ['cadeado', 'Compra protegida', '[Seu meio de pagamento]', 'termos'], ['duvida', 'Perguntas frequentes', 'Respostas para as suas dúvidas.', 'ajuda'], ['conversa', 'Precisa de ajuda?', 'Fale com a nossa equipe.', 'contato']].map(([i, t, d, h]) => `<li><a href="#/pagina/${h}">${icone(i)}<span><strong>${t}</strong>${d}</span></a></li>`).join('')}
     </ul>`;
+  ligarSlides(tela.querySelector('.capa'));
 }
 
 const rota = () => location.hash.replace(/^#\/?/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch { return x; } });

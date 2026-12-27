@@ -9,9 +9,9 @@ const COLABS_MENU = [
   { nome: 'Outras marcas', itens: ['New Balance', 'Asics', 'Salomon', 'On', 'Onitsuka Tiger', 'Puma', 'Reebok'] }
 ];
 
-// Os três pares do banner principal, pelo id. O primeiro fica no meio, maior.
-// As fotos só entram quando os três têm foto; até lá, os três aparecem como desenho.
-const CAPA = ['ye-red', 'lv-af1', 'dior-aj1'];
+// Os pares do carrossel principal, pelo id, na ordem em que passam.
+const CAPA = ['dior-aj1', 'lv-af1', 'ts-aj1'];
+const SEGUNDOS_POR_PAR = 5;
 
 // Colabs que aparecem em cartões grandes na página inicial.
 const COLABS_VITRINE = ['Louis Vuitton', 'Kanye West', 'Dior', 'Travis Scott', 'Off-White', 'Tiffany & Co.'];

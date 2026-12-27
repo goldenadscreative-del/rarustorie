@@ -48,7 +48,7 @@ Nunca coloque neste projeto a chave secreta (`sb_secret_...`) nem a senha do ban
 
 Depois de ligado, os produtos são editados no **Table Editor** do Supabase:
 
-- `produtos`: nome, preço, marca, descrição e fotos. Desmarque `ativo` para esconder um par. A capa usa os três pares da lista `CAPA`, em `js/menu.js`. Preencha `preco_antigo` só se o par já foi vendido por esse preço.
+- `produtos`: nome, preço, marca, descrição e fotos. Desmarque `ativo` para esconder um par. O carrossel principal usa os pares da lista `CAPA`, em `js/menu.js`. Preencha `preco_antigo` só se o par já foi vendido por esse preço.
 - `marcas`: marcas aceitas em `produtos`. Para vender uma marca nova, acrescente o nome dela aqui primeiro.
 - `colab`, em `produtos`, precisa ter o nome do parceiro, como `Nike x Kanye West`, para o par aparecer na página da colab.
 - `estoque`: quantos pares existem de cada tamanho. Com quantidade 0, o tamanho fica indisponível na loja. Acessórios usam o tamanho `Único`.
