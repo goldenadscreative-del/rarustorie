@@ -22,7 +22,7 @@ h2 { font-size: 40px; }
 
 .tarja { margin: 0; padding: 7px 16px; background: var(--preto); color: #ffffff; text-align: center; font-size: 14px; }
 header { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 28px; padding: 10px var(--margem); border-bottom: 1px solid var(--linha); font-weight: 500; }
-.logo { font-size: 34px; }
+.logo { font-size: 34px; white-space: nowrap; }
 nav { display: flex; gap: 0 22px; }
 nav a, .ferramentas a { display: flex; align-items: center; min-height: 44px; white-space: nowrap; }
 .ferramentas { display: flex; align-items: center; justify-content: flex-end; gap: 18px; margin-left: auto; }

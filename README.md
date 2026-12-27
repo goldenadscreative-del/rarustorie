@@ -1,4 +1,4 @@
-# Rarustorie
+# Rarus Storie
 
 Prévia de uma loja virtual de tênis raros e colabs.
 
