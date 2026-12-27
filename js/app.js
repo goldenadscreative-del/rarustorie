@@ -273,6 +273,7 @@ function telaLista(titulo, visiveis = POR_PAGINA) {
 function telaProduto(p) {
   let tamanho = '';
   const fotos = p.fotos?.length ? p.fotos : [p.foto];
+  const tamanhos = ACESSORIOS_MENU.includes(p.marca) ? ['Único'] : TAMANHOS;
   const outros = PRODUTOS.filter((x) => x.id !== p.id).sort((a, b) => (b.marca === p.marca) - (a.marca === p.marca)).slice(0, 8);
   const vistas = p.foto || p.fotos?.length ? fotos.map((f) => `<div class="quadro">${imagem(p, f)}</div>`) : ['', 'espelho', 'bico', 'calcanhar'].map((c) => `<div class="quadro ${c}">${imagem(p)}</div>`);
   tela.innerHTML = `
@@ -283,7 +284,7 @@ function telaProduto(p) {
         <p class="preco grande"><strong>${preco(p.preco)}</strong>${p.precoAntigo > p.preco ? ` <s><span class="oculto">Preço anterior: </span>${preco(p.precoAntigo)}</s>` : ''}</p>
         <dl><div><dt>No Pix</dt><dd><strong>${preco(noPix(p.preco))}</strong> ${CONFIG.descontoPix}% OFF</dd></div><div><dt>No cartão</dt><dd><strong>até ${CONFIG.parcelas}x de ${preco(p.preco / CONFIG.parcelas)}</strong> sem juros</dd></div></dl>
         <div class="linha-tamanho"><span id="rotulo-tamanho">Tamanho</span><a href="#/pagina/ajuda">Guia de tamanhos</a></div>
-        <div class="tamanhos" role="group" aria-labelledby="rotulo-tamanho">${TAMANHOS.map((t) => `<button data-t="${t}" aria-pressed="false"${p.tamanhos.includes(t) ? '' : ' disabled'}>${t}</button>`).join('')}</div>
+        <div class="tamanhos" role="group" aria-labelledby="rotulo-tamanho">${tamanhos.map((t) => `<button data-t="${t}" aria-pressed="false"${p.tamanhos.includes(t) ? '' : ' disabled'}>${t}</button>`).join('')}</div>
         <p role="status" class="erro" id="aviso"></p>
         <div class="comprar"><button class="botao" id="adicionar"${p.tamanhos.length ? '' : ' disabled'}>${p.tamanhos.length ? 'Adicionar ao carrinho' : 'Esgotado'}</button>${coracao(p)}</div>
         <ul class="resumo"><li>Troca em até 7 dias</li><li>Envio com rastreio</li><li>Pix e cartão</li></ul>

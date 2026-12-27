@@ -4,9 +4,13 @@ async function carregarProdutos() {
   if (!url || !chave) return PRODUTOS_EXEMPLO;
 
   const consulta = new URLSearchParams({
-    select: 'id,nome,colab,marca,cano,preco,foto,fundo,cores,destaque,estoque(tamanho)',
+    select: [
+      'id,nome,colab,marca,cano,preco,precoAntigo:preco_antigo,descricao,fundo,cores,destaque',
+      'foto,fotos,fotoCapa:foto_capa,fotoVitrine:foto_vitrine,fotoSobre:foto_sobre',
+      'estoque(tamanho)'
+    ].join(),
     'estoque.quantidade': 'gt.0',
-    order: 'ordem,nome'
+    order: 'ordem,criado_em'
   });
   const resposta = await fetch(`${url.replace(/\/+$/, '')}/rest/v1/produtos?${consulta}`, {
     headers: { apikey: chave }
@@ -14,5 +18,5 @@ async function carregarProdutos() {
   if (!resposta.ok) throw new Error(`O banco respondeu ${resposta.status}: ${await resposta.text()}`);
 
   const produtos = await resposta.json();
-  return produtos.map(({ estoque, ...p }) => ({ ...p, tamanhos: estoque.map((e) => e.tamanho) }));
+  return produtos.map(({ estoque, ...p }) => ({ ...p, foto: p.foto || p.fotos?.[0], tamanhos: estoque.map((e) => e.tamanho) }));
 }
