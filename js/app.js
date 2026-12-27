@@ -193,11 +193,12 @@ function fecharGaveta() {
 
 const cabecaSecao = (titulo, texto, link = '') => `<div class="cabeca"><div><h2>${titulo}</h2>${texto ? `<p>${texto}</p>` : ''}</div>${link ? `<a class="botao contorno" href="${link}">Ver mais</a>` : ''}</div>`;
 
-// Uma foto marcada com "fotoIlustrativa" é de um tênis parecido e não entra no carrossel principal.
+// "fotoIlustrativa" marca a foto de um tênis parecido, que aparece sempre com um aviso.
 function slide(p) {
-  const foto = p.fotoCapa || (p.fotoIlustrativa ? null : p.foto);
+  const foto = p.fotoCapa || p.foto;
   return `<article class="slide" style="background-color:${escapar(p.fundo)}">
-    <div class="slide-imagem${foto ? ' com-foto' : ''}">${foto ? imagem(p, foto) : desenharTenis(p)}</div>
+    <div class="slide-imagem${foto ? ' com-foto' : ''}">${imagem(p, foto)}</div>
+    ${foto && p.fotoIlustrativa ? '<span class="aviso-foto">Foto ilustrativa</span>' : ''}
     <div class="slide-texto"><h2>${escapar(p.colab || p.marca)}</h2><p>${escapar(p.nome)}</p><a class="botao" href="#/tenis/${escapar(p.id)}">Ver o par</a></div>
   </article>`;
 }

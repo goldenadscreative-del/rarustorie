@@ -62,9 +62,11 @@ svg, img { display: block; width: 100%; height: auto; }
 .slides::-webkit-scrollbar { display: none; }
 .slide { position: relative; display: flex; flex: 0 0 100%; align-items: center; overflow: hidden; scroll-snap-align: start; scroll-snap-stop: always; }
 .slide::before { content: ''; position: absolute; inset: 74% 0 0; background: rgb(0 0 0 / 0.07); }
+.slide:has(.com-foto)::before { content: none; }
 .slide-imagem { position: absolute; right: 3%; bottom: 13%; width: min(66%, 118vh); }
 .slide-imagem.com-foto { inset: 0 0 0 auto; width: 66%; }
 .slide-imagem.com-foto img { height: 100%; object-fit: cover; }
+.aviso-foto { position: absolute; right: 20px; bottom: 20px; padding: 4px 10px; background: #ffffff; font-size: 13px; }
 .slide-texto { position: relative; width: 33%; padding: 90px 0 0 clamp(30px, 5vw, 90px); }
 .slide-texto h2 { font-size: clamp(36px, 4.4vw, 72px); line-height: 1.04; }
 .slide-texto p { margin: 16px 0 28px; font-size: 19px; }
@@ -287,6 +289,7 @@ details[open] > summary::after { content: '–'; }
   .slide::before { inset: 47% 0 0; }
   .slide-imagem { right: 0; bottom: 41%; left: 0; width: 100%; padding: 0 6px; }
   .slide-imagem.com-foto { inset: 0 0 42%; width: 100%; padding: 0; }
+  .aviso-foto { right: 12px; bottom: calc(42% + 12px); }
   .slide-texto { width: 100%; padding: 0 20px 84px; text-align: center; }
   .slide-texto p { margin: 8px 0 18px; font-size: 17px; }
   .controles { right: 0; left: 0; bottom: 18px; justify-content: center; }
