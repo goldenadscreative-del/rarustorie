@@ -1,6 +1,6 @@
 # Créditos da imagem da página Sobre
 
-`sobre-2400.jpg` e `sobre-1200.jpg` são uma cena em 3D feita para a Rarus. Não é a foto de um lugar real.
+`sobre-2400.jpg` e `sobre-1200.jpg` são uma cena em 3D feita para a RARU. Não é a foto de um lugar real.
 
 Modelos usados, da coleção [glTF Sample Assets](https://github.com/KhronosGroup/glTF-Sample-Assets), com cores alteradas:
 

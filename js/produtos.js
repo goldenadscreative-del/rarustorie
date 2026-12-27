@@ -529,6 +529,31 @@ const PRODUTOS_EXEMPLO = [
     }
   },
   {
+    "id": "prada-downtown",
+    "nome": "Downtown",
+    "colab": "",
+    "marca": "Prada",
+    "cano": "baixo",
+    "preco": 8900,
+    "tamanhos": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#e9e9e9",
+    "cores": {
+      "base": "#1b1b1d",
+      "reforco": "#121214",
+      "detalhe": "#c9c9cc",
+      "cadarco": "#111113",
+      "sola": "#1b1b1d",
+      "solado": "#121214",
+      "textura": "#232326"
+    }
+  },
+  {
     "id": "miu-530",
     "nome": "530 SL",
     "colab": "New Balance x Miu Miu",

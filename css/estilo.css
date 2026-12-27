@@ -66,6 +66,10 @@ svg, img { display: block; width: 100%; height: auto; }
 .slide-imagem { position: absolute; right: 3%; bottom: 13%; width: min(66%, 118vh); }
 .slide-imagem.com-foto { inset: 0 0 0 auto; width: 66%; }
 .slide-imagem.com-foto img { height: 100%; object-fit: cover; }
+.creditos { display: grid; gap: 18px; margin-top: 28px; list-style: none; }
+.creditos li { display: flex; gap: 14px; align-items: center; font-size: 14px; line-height: 1.5; }
+.creditos img { flex: none; width: 72px; height: 72px; object-fit: cover; }
+.creditos a { text-decoration: underline; overflow-wrap: anywhere; }
 .slide-texto { position: relative; width: 33%; padding: 90px 0 0 clamp(30px, 5vw, 90px); }
 .slide-texto h2 { font-size: clamp(36px, 4.4vw, 72px); line-height: 1.04; }
 .slide-texto p { margin: 16px 0 28px; font-size: 19px; }

@@ -1,10 +1,10 @@
-# Rarus Storie
+# RARU Storie
 
 Prévia de uma loja virtual de colabs raras e edições limitadas, para o mercado de luxo brasileiro.
 
 ## Como abrir
 
-Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso instalar nada.
+Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso instalar nada. Quem tem o Node.js também pode usar `npm run dev`.
 
 ## O que já funciona
 
@@ -22,7 +22,7 @@ Esta loja é uma vitrine: nada está à venda. Quem assumir o projeto precisa tr
 
 - [ ] Produtos, preços, tamanhos e estoque, que são exemplos
 - [ ] Desconto no Pix e número de parcelas, em `js/config.js`
-- [ ] Fotos: nem todas mostram o modelo exato. Troque por fotos próprias ou autorizadas e confira a licença das que ficarem
+- [ ] Fotos: muitas são de um modelo parecido, na lista `PARECIDAS` de `js/fotos.js`. Troque por fotos próprias ou autorizadas. A foto do Prada Downtown é da Farfetch e depende de autorização
 - [ ] Contato, CNPJ, endereço e os textos entre colchetes
 - [ ] Políticas de envio, troca e privacidade, com revisão de um profissional
 - [ ] Forma de pagamento, que ainda não existe
@@ -40,7 +40,8 @@ Quando tudo estiver pronto, mude `previa` para `false` em `js/config.js`, para t
 | Colabs do menu, banner principal e página inicial | `js/menu.js` |
 | Textos de ajuda e políticas | `js/paginas.js` |
 | Endereço e chave pública do banco | `js/config.js` |
-| Tênis, preços, fotos e tamanhos de exemplo | `js/produtos.js` |
+| Tênis, preços e tamanhos de exemplo | `js/produtos.js` |
+| Fotos dos tênis e créditos | `fotos` e `js/fotos.js` |
 | Tabelas do banco | `banco/criar-banco.sql` |
 | Cores e letras | `css/estilo.css` |
 | Imagem da página Sobre | `img/sobre-2400.jpg` e `img/sobre-1200.jpg` |

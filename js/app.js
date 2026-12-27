@@ -119,7 +119,7 @@ function montarMoldura() {
     <div class="colunas">
       <div><h2>Formas de pagamento</h2><p>Escolha na hora de finalizar a compra.</p><p class="meios">${['Pix', 'Visa', 'Mastercard', 'Elo', 'Amex'].map((m) => `<span>${m}</span>`).join('')}</p></div>
       ${coluna(escapar(CONFIG.marca), [[`Sobre a ${escapar(CONFIG.marca)}`, 'pagina/sobre'], ['Fale conosco', 'pagina/contato'], ['Meus pedidos', 'pagina/rastreio'], ['Minha conta', 'pagina/conta'], ['Todas as colabs', 'colecao/todos']])}
-      ${coluna('Políticas', [['Aviso legal', 'pagina/aviso-legal'], ['Privacidade', 'pagina/privacidade'], ['Termos de serviço', 'pagina/termos'], ['Envio', 'pagina/envio'], ['Trocas e devoluções', 'pagina/trocas']])}
+      ${coluna('Políticas', [['Aviso legal', 'pagina/aviso-legal'], ['Privacidade', 'pagina/privacidade'], ['Termos de serviço', 'pagina/termos'], ['Envio', 'pagina/envio'], ['Trocas e devoluções', 'pagina/trocas'], ['Créditos das fotos', 'pagina/creditos']])}
       ${coluna('Colabs', COLABS_VITRINE.map((m) => [m, `colecao/${slug(m)}`]))}
       <div><h2>Fale conosco</h2><p><strong>Horários:</strong> ${emBranco(c.horario)}</p><p><strong>WhatsApp:</strong> ${emBranco(c.whatsapp)}<br><strong>E-mail:</strong> ${emBranco(c.email)}</p><p>CNPJ: ${emBranco(c.cnpj)}<br>${emBranco(c.endereco)}</p>${linkRede()}</div>
     </div>
@@ -193,6 +193,7 @@ function fecharGaveta() {
 
 const cabecaSecao = (titulo, texto, link = '') => `<div class="cabeca"><div><h2>${titulo}</h2>${texto ? `<p>${texto}</p>` : ''}</div>${link ? `<a class="botao contorno" href="${link}">Ver mais</a>` : ''}</div>`;
 
+// "fotoIlustrativa" marca a foto de um tênis parecido, para trocar antes de vender. Não aparece no site.
 function slide(p) {
   const foto = p.fotoCapa || p.foto;
   return `<article class="slide" style="background-color:${escapar(p.fundo)}">
@@ -379,7 +380,7 @@ function telaProduto(p) {
 function telaPagina(pagina) {
   const c = CONFIG.contato;
   if (pagina.historia) {
-    tela.innerHTML = `<div class="banner"><img src="img/sobre-2400.jpg" srcset="img/sobre-1200.jpg 1200w, img/sobre-2400.jpg 2400w" sizes="(max-width: 760px) 125vw, 100vw" width="2400" height="1050" alt="Showroom com uma estante de tênis iluminada, sofá vinho, mesa de mármore e o nome Rarus na parede"></div>
+    tela.innerHTML = `<div class="banner"><img src="img/sobre-2400.jpg" srcset="img/sobre-1200.jpg 1200w, img/sobre-2400.jpg 2400w" sizes="(max-width: 760px) 125vw, 100vw" width="2400" height="1050" alt="Showroom com uma estante de tênis iluminada, sofá vinho, mesa de mármore e o nome RARU na parede"></div>
       <article class="historia"><h1>${escapar(pagina.titulo)}</h1>
         ${pagina.historia.map((t) => (t.startsWith('!') ? `<p class="frase">${escapar(t.slice(1))}</p>` : `<p>${escapar(t)}</p>`)).join('')}
         <a class="botao" href="#/colecao/todos">Ver as colabs</a></article>`;
@@ -388,6 +389,7 @@ function telaPagina(pagina) {
   tela.innerHTML = `<h1 class="titulo">${escapar(pagina.titulo)}</h1><section class="texto">
     ${(pagina.texto || []).map((t) => `<p>${escapar(t)}</p>`).join('')}
     ${(pagina.perguntas || []).map(([q, r]) => `<details><summary>${escapar(q)}</summary><p>${escapar(r)}</p></details>`).join('')}
+    ${pagina.creditos ? `<ul class="creditos">${CREDITOS.map(([arquivo, nome, autor, origem, licenca, link]) => `<li><img src="fotos/${arquivo}.jpg" alt="" loading="lazy"><span><a href="${escapar(origem)}" target="_blank" rel="noopener">${escapar(nome)}</a><br>Autor: ${escapar(autor)}${licenca ? `<br>Licença: <a href="${link}" target="_blank" rel="noopener">${licenca}</a>` : ''}</span></li>`).join('')}</ul>` : ''}
     ${pagina.contato ? `<p><strong>Horários:</strong> ${emBranco(c.horario)}</p><p><strong>WhatsApp:</strong> ${emBranco(c.whatsapp)}</p><p><strong>E-mail:</strong> ${emBranco(c.email)}</p><p><strong>Empresa:</strong> ${emBranco(c.empresa)}</p>` : ''}
     ${pagina.formulario ? `<form data-demonstracao>${pagina.formulario.slice(0, -1).map((r, i) => `<label for="campo-${i}">${r}</label><input id="campo-${i}" autocomplete="off" required>`).join('')}<button class="botao">${pagina.formulario.at(-1)}</button><p role="status"></p></form>` : ''}
   </section>`;

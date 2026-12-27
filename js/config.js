@@ -1,6 +1,6 @@
-// Nome que aparece no logo e na loja, e moeda. O projeto se chama Rarus Storie.
+// Nome que aparece no logo e na loja, e moeda. O projeto se chama RARU Storie.
 const CONFIG = {
-  marca: 'Rarus',
+  marca: 'RARU',
   idioma: 'pt-BR',
   moeda: 'BRL',
 

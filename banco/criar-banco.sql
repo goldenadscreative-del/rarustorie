@@ -1,4 +1,4 @@
--- Banco de dados da loja Rarus Storie (Supabase / PostgreSQL).
+-- Banco de dados da loja RARU Storie (Supabase / PostgreSQL).
 -- Cole tudo no SQL Editor do Supabase e clique em Run, uma vez só.
 -- Se algo falhar, nada é criado pela metade.
 
@@ -127,7 +127,7 @@ create policy "Cliente ve os itens dos proprios pedidos" on public.itens_pedido
 
 insert into public.marcas (nome) values
   ('Nike'), ('Jordan'), ('adidas'), ('Louis Vuitton'), ('Asics'), ('New Balance'), ('Salomon'), ('On'),
-  ('Onitsuka Tiger'), ('Reebok'), ('Puma'),
+  ('Onitsuka Tiger'), ('Reebok'), ('Puma'), ('Prada'),
   ('Meias'), ('Ecobags'), ('Chaveiros');
 
 insert into public.produtos (id, nome, colab, marca, cano, preco, fundo, cores, ordem) values
@@ -154,6 +154,7 @@ insert into public.produtos (id, nome, colab, marca, cano, preco, fundo, cores, 
   ('bj-dunk', 'SB Dunk Low “Chunky Dunky”', 'Nike x Ben & Jerry’s', 'Nike', 'baixo', 15000, '#cfe8f5', '{"base": "#ffffff", "reforco": "#3aa0d8", "detalhe": "#f7c92e", "cadarco": "#ffffff", "sola": "#ffffff", "solado": "#5ea83c", "textura": "url(#pcow)"}', 210),
   ('gucci-gaz', 'Gazelle', 'adidas x Gucci', 'adidas', 'baixo', 7500, '#d3e2d8', '{"base": "#1f5a43", "reforco": "#1f5a43", "detalhe": "#b5232f", "cadarco": "#f4ead2", "sola": "#f4ead2", "solado": "#b98a52", "textura": "url(#pdot)"}', 220),
   ('prada-ss', 'Superstar', 'adidas x Prada', 'adidas', 'baixo', 6900, '#e6e6e6', '{"base": "#ffffff", "reforco": "#ececec", "detalhe": "#ffffff", "cadarco": "#ffffff", "sola": "#ffffff", "solado": "#dcdcdc", "textura": "#17171a"}', 230),
+  ('prada-downtown', 'Downtown', '', 'Prada', 'baixo', 8900, '#e9e9e9', '{"base": "#1b1b1d", "reforco": "#121214", "detalhe": "#c9c9cc", "cadarco": "#111113", "sola": "#1b1b1d", "solado": "#121214", "textura": "#232326"}', 235),
   ('miu-530', '530 SL', 'New Balance x Miu Miu', 'New Balance', 'baixo', 14900, '#efe3d6', '{"base": "#d5bba1", "reforco": "#b98d68", "detalhe": "#e6d5c3", "cadarco": "#f4ece2", "sola": "#f7f1e8", "solado": "#a87a55", "textura": "#c9a888"}', 240),
   ('loewe-cloudtilt', 'Cloudtilt Hi', 'On x Loewe', 'On', 'alto', 7900, '#e4e2d6', '{"base": "#24241f", "reforco": "#17171a", "detalhe": "#6c6a45", "cadarco": "#e6decb", "sola": "#e6decb", "solado": "#6c6a45", "textura": "#3a3a33"}', 250),
   ('mm6-cross', 'Cross Dust', 'Salomon x MM6 Maison Margiela', 'Salomon', 'baixo', 5900, '#e2e2e0', '{"base": "#1d1d1f", "reforco": "#2b2b2e", "detalhe": "#1d1d1f", "cadarco": "#f2f2ef", "sola": "#1d1d1f", "solado": "#0d0d0e", "textura": "#3a3a3e"}', 260),
@@ -207,6 +208,7 @@ insert into public.estoque (produto_id, tamanho, quantidade) values
   ('bj-dunk', '41', 1), ('bj-dunk', '42', 1), ('bj-dunk', '44', 1),
   ('gucci-gaz', '38', 1), ('gucci-gaz', '39', 1), ('gucci-gaz', '40', 1), ('gucci-gaz', '41', 1),
   ('prada-ss', '39', 1), ('prada-ss', '41', 1), ('prada-ss', '42', 1), ('prada-ss', '43', 1), ('prada-ss', '44', 1),
+  ('prada-downtown', '39', 1), ('prada-downtown', '40', 1), ('prada-downtown', '41', 1), ('prada-downtown', '42', 1), ('prada-downtown', '43', 1),
   ('miu-530', '35', 1), ('miu-530', '36', 1), ('miu-530', '37', 1), ('miu-530', '38', 1),
   ('loewe-cloudtilt', '40', 1), ('loewe-cloudtilt', '41', 1), ('loewe-cloudtilt', '42', 1), ('loewe-cloudtilt', '43', 1),
   ('mm6-cross', '39', 1), ('mm6-cross', '40', 1), ('mm6-cross', '42', 1), ('mm6-cross', '43', 1),

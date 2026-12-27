@@ -10,11 +10,11 @@ const PAGINAS = {
       'Mas foi nessa procura que a paixão cresceu. Cada modelo tinha uma história: a colaboração que juntou dois mundos, a cor que saiu uma única vez, o par que lembrava uma época, uma música, uma pessoa. Quanto mais difícil era encontrar, mais valia a pena procurar.',
       'Um dia, a pergunta mudou. Em vez de “onde eu encontro esse tênis?”, ela virou:',
       '!E se todos eles estivessem em um só lugar?',
-      'Assim nasceu a Rarus.',
+      'Assim nasceu a RARU.',
       'Reunimos aqui as edições limitadas, as colaborações e os modelos que somem das prateleiras antes que a maioria consiga ver. Escolhemos cada par com o mesmo olhar de quem já passou noites procurando por ele. E todos são novos: não vendemos nada usado.',
-      'A Rarus é para quem repara nos detalhes, para quem guarda a caixa e para quem sabe que um tênis pode contar uma história antes mesmo do primeiro passo.',
+      'A RARU é para quem repara nos detalhes, para quem guarda a caixa e para quem sabe que um tênis pode contar uma história antes mesmo do primeiro passo.',
       'A sua busca termina aqui.',
-      '!Rarus. O raro encontra você.'
+      '!RARU. O raro encontra você.'
     ]
   },
   ajuda: {
@@ -35,5 +35,6 @@ const PAGINAS = {
   privacidade: { titulo: 'Política de privacidade', texto: ['[Explique quais dados a loja guarda, para que usa e como o cliente pede para apagar. Peça ajuda a um advogado para seguir a LGPD.]'] },
   termos: { titulo: 'Termos de serviço', texto: ['[Regras de uso da loja e condições de compra.]'] },
   envio: { titulo: 'Envio', texto: ['[Transportadoras, prazos, regiões atendidas e valor do frete.]'] },
-  trocas: { titulo: 'Trocas e devoluções', texto: ['Em compras pela internet, você pode desistir em até 7 dias depois de receber o produto.', '[Explique como pedir, como embalar o par e em quanto tempo o dinheiro volta.]'] }
+  trocas: { titulo: 'Trocas e devoluções', texto: ['Em compras pela internet, você pode desistir em até 7 dias depois de receber o produto.', '[Explique como pedir, como embalar o par e em quanto tempo o dinheiro volta.]'] },
+  creditos: { titulo: 'Créditos das fotos', creditos: true, texto: ['Veja de onde vem cada foto da loja e a licença, quando ela é de uso livre. Nós reduzimos o tamanho e recortamos as imagens. As fotos com licença CC BY-SA, com essas mudanças, continuam sob a mesma licença. Os autores não têm ligação com a loja.', 'A imagem da página Sobre é uma cena em 3D criada para a loja, e não a foto de um lugar real. Ela usa, com cores alteradas, os modelos “Materials Variants Shoe” (© Shopify), “Glam Velvet Sofa” (© Wayfair, por Eric Chadwick) e “Diffuse Transmission Plant” (© Darmstadt Graphics Group, por Eric Chadwick, a partir de um modelo de Rico Cilliers), da coleção glTF Sample Assets, com licença CC BY 4.0 (creativecommons.org/licenses/by/4.0).'] }
 };
