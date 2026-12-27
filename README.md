@@ -8,9 +8,11 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso inst
 
 ## O que já funciona
 
-- Página inicial, lista com filtros, busca e ordenação por preço
-- Página do tênis com escolha de tamanho
-- Sacola, que continua salva no navegador da pessoa
+- Menu por marca e modelo, busca, filtros e ordenação
+- Página inicial com mais vendidos, marcas e lançamentos
+- Página do tênis com escolha de tamanho e preço no Pix
+- Carrinho e lista de desejos, que continuam salvos no navegador da pessoa
+- Páginas de ajuda, contato e políticas
 - Versão para celular
 - Ligação com o banco de dados, que passa a valer quando os dados do Supabase entram em `js/config.js`
 
@@ -18,19 +20,22 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso inst
 
 - Os modelos, preços e tamanhos não são estoque real.
 - Os tênis são ilustrações, no lugar das fotos.
-- O pagamento e o pedido de "Não achou o seu?" não enviam nada.
-- Os textos entre colchetes, como autenticidade e entrega, precisam ser escritos.
+- O desconto no Pix, as parcelas e os preços antigos são exemplos.
+- O pagamento, a conta, o rastreio e os formulários não enviam nada.
+- Os textos entre colchetes, como autenticidade e contato, precisam ser escritos.
 
 ## Onde mudar
 
 | O que | Arquivo |
 |---|---|
-| Nome da marca e moeda | `js/config.js` |
+| Nome da marca, moeda, Pix, parcelas e contato | `js/config.js` |
+| Marcas e modelos do menu | `js/menu.js` |
+| Textos de ajuda e políticas | `js/paginas.js` |
 | Endereço e chave pública do banco | `js/config.js` |
 | Tênis, preços e tamanhos de exemplo | `js/produtos.js` |
 | Tabelas do banco | `banco/criar-banco.sql` |
 | Cores e letras | `css/estilo.css` |
-| Páginas da loja | `js/app.js` |
+| Telas da loja | `js/app.js` |
 
 ## Banco de dados (Supabase)
 

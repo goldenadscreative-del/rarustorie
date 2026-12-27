@@ -7,29 +7,25 @@
   <title>Rarus | Tênis raros</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="css/estilo.css">
 </head>
 <body>
   <div id="padroes" aria-hidden="true"></div>
-  <p class="tarja">Prévia: produtos, preços e tamanhos são exemplos</p>
-  <header>
-    <a class="logo" href="#/" data-marca></a>
-    <nav id="menu" aria-label="Principal"></nav>
-    <div class="ferramentas">
-      <input id="busca" type="search" aria-label="Buscar tênis" placeholder="Buscar">
-      <a href="#/sacola">Sacola (<span id="sacola-n">0</span>)</a>
-    </div>
-  </header>
+  <div id="topo"></div>
+  <header id="cabecalho"></header>
   <main id="tela"></main>
-  <footer>
-    <span class="logo" data-marca></span>
-    <p>Loja independente de revenda. Não é afiliada, patrocinada ou autorizada pelas marcas citadas. Os nomes das marcas pertencem aos seus donos e servem só para identificar os produtos.</p>
-  </footer>
+  <footer id="rodape"></footer>
+  <nav id="barra" aria-label="Atalhos"></nav>
+  <div id="fundo" hidden></div>
+  <aside id="gaveta" role="dialog" aria-modal="true" tabindex="-1" hidden></aside>
   <script src="js/config.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/icones.js"></script>
   <script src="js/produtos.js"></script>
   <script src="js/banco.js"></script>
   <script src="js/desenho.js"></script>
+  <script src="js/paginas.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

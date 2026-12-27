@@ -1,216 +1,433 @@
-const FILTROS = ['Todos', 'Nike', 'Jordan', 'adidas', 'Cano alto', 'Cano baixo'];
-const CHAVE_SACOLA = 'rarustorie-sacola';
-const tela = document.getElementById('tela');
-const busca = document.getElementById('busca');
+const CHAVES = { carrinho: 'rarustorie-sacola', favoritos: 'rarustorie-favoritos' };
+const POR_PAGINA = 20;
+const ORDENS = {
+  relevantes: ['Mais relevantes', null],
+  vendidos: ['Mais vendidos', null],
+  az: ['Ordem alfabética, A–Z', (a, b) => nomeCompleto(a).localeCompare(nomeCompleto(b), CONFIG.idioma)],
+  za: ['Ordem alfabética, Z–A', (a, b) => nomeCompleto(b).localeCompare(nomeCompleto(a), CONFIG.idioma)],
+  menor: ['Preço, ordem crescente', (a, b) => a.preco - b.preco],
+  maior: ['Preço, ordem decrescente', (a, b) => b.preco - a.preco]
+};
 
-const formatoPreco = new Intl.NumberFormat(CONFIG.idioma, { style: 'currency', currency: CONFIG.moeda, trailingZeroDisplay: 'stripIfInteger' });
+const el = (id) => document.getElementById(id);
+const tela = el('tela');
+const gaveta = el('gaveta');
+const formatoPreco = new Intl.NumberFormat(CONFIG.idioma, { style: 'currency', currency: CONFIG.moeda });
 const preco = (valor) => formatoPreco.format(valor);
 const porId = (id) => PRODUTOS.find((p) => p.id === id);
+const nomeCompleto = (p) => (p.nome.startsWith(p.marca) ? p.nome : `${p.colab || p.marca} ${p.nome}`);
+const noPix = (valor) => valor * (1 - CONFIG.descontoPix / 100);
+const emBranco = (texto) => escapar(texto || '[a preencher]');
 
 let PRODUTOS = [];
-let sacola = [];
-let ordem = 'destaques';
+let carrinho = [];
+let favoritos = [];
+let filtros = {};
+let ordem = 'vendidos';
+let abriuGaveta = null;
 
 function escapar(texto) {
   return String(texto).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 }
 
-function lerSacola() {
+function ler(chave) {
   try {
-    const itens = JSON.parse(localStorage.getItem(CHAVE_SACOLA)) || [];
-    return itens.filter((i) => porId(i.id)?.tamanhos.includes(i.tamanho));
+    const itens = JSON.parse(localStorage.getItem(chave));
+    return Array.isArray(itens) ? itens : [];
   } catch {
     return [];
   }
 }
 
-function salvarSacola() {
-  try { localStorage.setItem(CHAVE_SACOLA, JSON.stringify(sacola)); } catch { /* navegador sem armazenamento */ }
-  document.getElementById('sacola-n').textContent = sacola.length;
+function guardar(chave, itens) {
+  try { localStorage.setItem(chave, JSON.stringify(itens)); } catch { /* navegador sem armazenamento */ }
 }
 
-const imagem = (p) => p.foto
-  ? `<img src="${escapar(p.foto)}" alt="${escapar(`${p.colab} ${p.nome}`)}">`
-  : desenharTenis(p);
+// Peças ------------------------------------------------------------------
+
+const imagem = (p, foto = p.foto) => (foto
+  ? `<img src="${escapar(foto)}" alt="${escapar(nomeCompleto(p))}" loading="lazy">`
+  : desenharTenis(p));
+
+const coracao = (p) => {
+  const marcado = favoritos.includes(p.id);
+  return `<button class="favorito" data-favorito="${escapar(p.id)}" aria-pressed="${marcado}" aria-label="Lista de desejos: ${escapar(nomeCompleto(p))}">${icone('coracao')}</button>`;
+};
+
+const precos = (p) => `
+  <p class="preco"><strong>${preco(p.preco)}</strong>${p.precoAntigo > p.preco ? ` <s><span class="oculto">Preço anterior: </span>${preco(p.precoAntigo)}</s>` : ''}</p>
+  <p class="pix">${preco(noPix(p.preco))} no Pix</p>`;
 
 const cartao = (p) => `
-  <a class="cartao" href="#/tenis/${p.id}">
-    <span class="quadro" style="background:${p.fundo}">${imagem(p)}</span>
-    <strong>${escapar(p.nome)}</strong>
-    <span class="suave">${escapar(p.colab)}</span>
-    <strong class="valor">${preco(p.preco)}</strong>
-  </a>`;
+  <article class="cartao">
+    <div class="quadro">
+      <a href="#/tenis/${escapar(p.id)}" tabindex="-1" aria-hidden="true">${imagem(p)}</a>
+      ${p.precoAntigo > p.preco ? `<span class="selo">${Math.round((1 - p.preco / p.precoAntigo) * 100)}% OFF</span>` : ''}
+      ${coracao(p)}
+    </div>
+    <h3><a href="#/tenis/${escapar(p.id)}">${escapar(nomeCompleto(p))}</a></h3>
+    ${precos(p)}
+  </article>`;
 
-const linkFiltro = (f) => `#/lista/${encodeURIComponent(f)}`;
+const carrossel = (id, conteudo, classe = '') => `
+  <div class="carrossel ${classe}" id="${id}" tabindex="0" role="group" aria-label="Role para o lado">${conteudo}</div>
+  <div class="setas">
+    <button data-rolar="${id}" data-lado="-1" aria-label="Anterior">${icone('esquerda')}</button>
+    <button data-rolar="${id}" data-lado="1" aria-label="Próximo">${icone('direita')}</button>
+  </div>`;
 
-function passaNoFiltro(p, filtro) {
-  if (filtro === 'Todos') return true;
-  if (filtro === 'Cano alto') return p.cano === 'alto';
-  if (filtro === 'Cano baixo') return p.cano === 'baixo';
-  return p.marca === filtro;
+const linkRede = () => (CONFIG.contato.instagram
+  ? `<a href="https://www.instagram.com/${encodeURIComponent(CONFIG.contato.instagram)}/" target="_blank" rel="noopener" aria-label="Instagram">${icone('instagram')}</a>`
+  : '');
+
+// Cabeçalho, rodapé e barra do celular -------------------------------------
+
+function montarMoldura() {
+  document.title = `${CONFIG.marca} | Tênis raros`;
+  el('padroes').innerHTML = PADROES_SVG;
+  el('topo').innerHTML = `
+    ${CONFIG.previa ? '<p>Prévia: produtos, preços e condições são exemplos</p>' : ''}
+    <div><a href="#/pagina/rastreio">Acompanhe seu pedido</a><a href="#/pagina/ajuda">Ajuda</a><a href="#/pagina/conta">Entrar</a>${linkRede()}</div>`;
+  el('cabecalho').innerHTML = `
+    <div class="caixa">
+      <button class="so-celular" data-abrir="menu" aria-label="Abrir menu">${icone('menu')}</button>
+      <a class="logo" href="#/">${escapar(CONFIG.marca)}</a>
+      <nav class="so-computador" aria-label="Principal">
+        <a href="#/colecao/novidades">Novidades</a>
+        <div class="com-painel"><a href="#/colecao/todos">Tênis</a><button aria-expanded="false" aria-controls="painel-tenis" aria-label="Abrir o menu Tênis">${icone('baixo')}</button>
+          <div class="painel" id="painel-tenis">${MARCAS_MENU.map((m) => `
+            <div><a href="#/colecao/${slug(m.nome)}"><strong>${m.nome}</strong></a>${m.modelos.map((x) => `<a href="#/colecao/${slug(x)}">${x}</a>`).join('')}</div>`).join('')}</div></div>
+        <a href="#/pagina/sobre">Sobre a ${escapar(CONFIG.marca)}</a>
+        <div class="com-painel pequeno"><a href="#/colecao/acessorios">${escapar(CONFIG.marca)}</a><button aria-expanded="false" aria-controls="painel-marca" aria-label="Abrir o menu ${escapar(CONFIG.marca)}">${icone('baixo')}</button>
+          <div class="painel" id="painel-marca">${ACESSORIOS_MENU.map((a) => `<a href="#/colecao/${slug(a)}">${a}</a>`).join('')}</div></div>
+      </nav>
+      <form class="busca so-computador" role="search"><input type="search" name="termo" aria-label="Procurar produtos" placeholder="Procurar produtos"><button aria-label="Procurar">${icone('busca')}</button></form>
+      <div class="acoes">
+        <button class="so-celular" data-abrir="busca" aria-label="Procurar">${icone('busca')}</button>
+        <a class="so-computador" href="#/pagina/conta" aria-label="Minha conta">${icone('conta')}</a>
+        <a class="so-computador" href="#/favoritos" aria-label="Lista de desejos">${icone('coracao')}</a>
+        <button data-abrir="carrinho" aria-label="Abrir carrinho">${icone('carrinho')}<span class="contador"></span></button>
+      </div>
+    </div>`;
+  el('barra').innerHTML = `
+    <a href="#/" aria-label="Início">${icone('casa')}</a>
+    <a href="#/colecao/todos" aria-label="Todos os tênis">${icone('grade')}</a>
+    <button data-abrir="carrinho" aria-label="Abrir carrinho">${icone('carrinho')}<span class="contador"></span></button>
+    <button data-abrir="busca" aria-label="Procurar">${icone('busca')}</button>`;
+  const c = CONFIG.contato;
+  const coluna = (titulo, links) => `<div><h2>${titulo}</h2>${links.map(([t, h]) => `<a href="#/${h}">${t}</a>`).join('')}</div>`;
+  el('rodape').innerHTML = `
+    <span class="logo">${escapar(CONFIG.marca)}</span>
+    <div class="colunas">
+      <div><h2>Formas de pagamento</h2><p>Escolha na hora de finalizar a compra.</p><p class="meios">${['Pix', 'Visa', 'Mastercard', 'Elo', 'Amex'].map((m) => `<span>${m}</span>`).join('')}</p></div>
+      ${coluna(escapar(CONFIG.marca), [[`Sobre a ${escapar(CONFIG.marca)}`, 'pagina/sobre'], ['Fale conosco', 'pagina/contato'], ['Meus pedidos', 'pagina/rastreio'], ['Minha conta', 'pagina/conta'], ['Todos os tênis', 'colecao/todos']])}
+      ${coluna('Políticas', [['Aviso legal', 'pagina/aviso-legal'], ['Privacidade', 'pagina/privacidade'], ['Termos de serviço', 'pagina/termos'], ['Envio', 'pagina/envio'], ['Trocas e devoluções', 'pagina/trocas']])}
+      ${coluna('Marcas', ['Adidas', 'Air Jordan', 'New Balance', 'Nike', 'Onitsuka Tiger', 'On Running'].map((m) => [m, `colecao/${slug(m)}`]))}
+      <div><h2>Fale conosco</h2><p><strong>Horários:</strong> ${emBranco(c.horario)}</p><p><strong>WhatsApp:</strong> ${emBranco(c.whatsapp)}<br><strong>E-mail:</strong> ${emBranco(c.email)}</p><p>CNPJ: ${emBranco(c.cnpj)}<br>${emBranco(c.endereco)}</p>${linkRede()}</div>
+    </div>
+    <div class="pedido"><h2>Onde está o seu pedido?</h2><a class="botao contorno claro" href="#/pagina/rastreio">Acompanhar pedido</a></div>
+    <p class="aviso">Loja independente de revenda. Não é afiliada, patrocinada ou autorizada pelas marcas citadas. Os nomes das marcas pertencem aos seus donos e servem só para identificar os produtos.</p>`;
 }
 
-function telaAviso(titulo, texto) {
-  tela.innerHTML = `<section class="faixa"><h1>${titulo}</h1><p>${texto}</p></section>`;
+function atualizarContador() {
+  document.querySelectorAll('.contador').forEach((c) => { c.textContent = carrinho.length || ''; });
 }
+
+// Gavetas: menu, busca, carrinho e filtros ---------------------------------
+
+const GAVETAS = {
+  menu: () => ({
+    titulo: 'Menu', lado: 'esquerda', html: `
+      <nav class="lista-menu">
+        <a href="#/colecao/novidades">Novidades</a>
+        <details><summary>Tênis</summary><a href="#/colecao/todos">Ver todos</a>${MARCAS_MENU.map((m) => (m.modelos.length ? `
+          <details><summary>${m.nome}</summary><a href="#/colecao/${slug(m.nome)}">Ver tudo de ${m.nome}</a>${m.modelos.map((x) => `<a href="#/colecao/${slug(x)}">${x}</a>`).join('')}</details>` : `<a href="#/colecao/${slug(m.nome)}">${m.nome}</a>`)).join('')}</details>
+        <a href="#/pagina/sobre">Sobre a ${escapar(CONFIG.marca)}</a>
+        <details><summary>${escapar(CONFIG.marca)}</summary>${ACESSORIOS_MENU.map((a) => `<a href="#/colecao/${slug(a)}">${a}</a>`).join('')}</details>
+        <a href="#/favoritos">Lista de desejos</a><a href="#/pagina/conta">Minha conta</a><a href="#/pagina/rastreio">Acompanhe seu pedido</a><a href="#/pagina/ajuda">Ajuda</a>
+      </nav>` }),
+  busca: () => ({ titulo: 'Procurar', lado: 'direita', html: `<form class="busca" role="search"><input type="search" name="termo" aria-label="Procurar produtos" placeholder="Procurar produtos"><button aria-label="Procurar">${icone('busca')}</button></form>` }),
+  carrinho: () => ({
+    titulo: `Carrinho (${carrinho.length})`, lado: 'direita', html: carrinho.length ? `
+      <div class="itens">${carrinho.map((i, n) => { const p = porId(i.id); return `
+        <div class="item"><a class="quadro" href="#/tenis/${escapar(p.id)}">${imagem(p)}</a>
+          <div><strong>${escapar(nomeCompleto(p))}</strong><span>Tamanho ${escapar(i.tamanho)}</span><strong>${preco(p.preco)}</strong><button class="link" data-remover="${n}">Remover</button></div></div>`; }).join('')}</div>
+      <div class="total"><p><span>Total</span><strong>${preco(somaCarrinho())}</strong></p><p class="pix">${preco(noPix(somaCarrinho()))} no Pix</p><p>Frete calculado no pagamento.</p>
+        <button class="botao" data-finalizar>Finalizar compra</button><p role="status"></p></div>`
+      : '<p>Seu carrinho está vazio.</p><a class="botao" href="#/colecao/todos">Ver os tênis</a>' }),
+  filtro: () => {
+    const base = produtosDaRota();
+    const opcoes = (campo, valores) => valores.map((v) => `<label><input type="checkbox" name="${campo}" value="${escapar(v)}"${filtros[campo]?.includes(v) ? ' checked' : ''}> ${escapar(v)}</label>`).join('');
+    const marcas = [...new Set(base.map((p) => p.marca))].sort();
+    const tamanhos = [...new Set(base.flatMap((p) => p.tamanhos))].sort((a, b) => a - b);
+    return { titulo: 'Filtros', lado: 'esquerda', html: `
+      <form id="form-filtro">
+        <details open><summary>Disponibilidade</summary><label><input type="checkbox" name="estoque" value="sim"${filtros.estoque ? ' checked' : ''}> Em estoque</label></details>
+        <details open><summary>Marca</summary>${opcoes('marca', marcas)}</details>
+        <details open><summary>Tamanho</summary><div class="tres">${opcoes('tamanho', tamanhos)}</div></details>
+        <details open><summary>Preço</summary><div class="faixa-preco"><label>De <input type="number" name="min" min="0" inputmode="numeric" placeholder="0" value="${filtros.min ?? ''}"></label><label>Para <input type="number" name="max" min="0" inputmode="numeric" placeholder="${Math.max(0, ...base.map((p) => p.preco))}" value="${filtros.max ?? ''}"></label></div></details>
+        <button class="botao">Aplicar</button><button class="botao contorno" type="button" data-limpar>Limpar filtros</button>
+      </form>` };
+  }
+};
+
+const somaCarrinho = () => carrinho.reduce((soma, i) => soma + porId(i.id).preco, 0);
+
+function abrirGaveta(nome) {
+  if (gaveta.hidden) abriuGaveta = document.activeElement;
+  const { titulo, lado, html } = GAVETAS[nome]();
+  gaveta.className = lado;
+  gaveta.setAttribute('aria-label', titulo);
+  gaveta.innerHTML = `<div class="gaveta-topo"><h2>${titulo}</h2><button data-fechar aria-label="Fechar">${icone('fechar')}</button></div>${html}`;
+  gaveta.hidden = el('fundo').hidden = false;
+  document.body.classList.add('travado');
+  (nome === 'busca' ? gaveta.querySelector('input') : gaveta).focus();
+}
+
+function fecharGaveta() {
+  if (gaveta.hidden) return;
+  gaveta.hidden = el('fundo').hidden = true;
+  document.body.classList.remove('travado');
+  if (abriuGaveta?.isConnected) abriuGaveta.focus();
+}
+
+// Telas --------------------------------------------------------------------
+
+const cabecaSecao = (titulo, texto, link = '') => `<div class="cabeca"><div><h2>${titulo}</h2>${texto ? `<p>${texto}</p>` : ''}</div>${link ? `<a class="botao contorno" href="${link}">Ver mais</a>` : ''}</div>`;
 
 function telaInicio() {
-  if (!PRODUTOS.length) {
-    telaAviso('Nenhum par à venda agora', 'Volte em breve para ver as novidades.');
-    return;
-  }
-  const marcados = PRODUTOS.filter((p) => p.destaque);
-  const [destaque, ...outros] = marcados.length ? marcados : PRODUTOS;
-  const emDestaque = outros.slice(0, 4);
-  const canoAlto = PRODUTOS.find((p) => p.cano === 'alto');
-  const canoBaixo = PRODUTOS.findLast((p) => p.cano === 'baixo');
+  const destaques = PRODUTOS.filter((p) => p.destaque);
+  const capa = destaques.length ? destaques : PRODUTOS;
+  const abas = [...new Set(PRODUTOS.map((p) => p.marca))];
+  const vitrines = PRODUTOS.filter((p, i) => PRODUTOS.findIndex((x) => x.marca === p.marca) === i);
   tela.innerHTML = `
     <section class="capa">
-      <div class="capa-texto">
-        <h1>Quase impossível de achar</h1>
-        <p>Colabs e edições limitadas das marcas que você já conhece, em um só lugar.</p>
-        <div class="acoes">
-          <a class="botao" href="${linkFiltro('Todos')}">Ver todos os pares</a>
-          <a class="botao claro" href="#/tenis/${destaque.id}">Ver este tênis</a>
-        </div>
-      </div>
-      <div class="capa-imagem">${imagem(destaque)}</div>
+      <div class="cena">${capa.slice(0, 3).map((p) => `<div>${imagem(p, p.fotoCapa || p.foto)}</div>`).join('')}</div>
+      <div class="capa-texto"><h1>Raridade em cada passo.</h1><div><a class="botao contorno claro" href="#/colecao/todos">Ver os pares</a><a class="botao contorno claro" href="#/colecao/novidades">Ver lançamentos</a></div></div>
     </section>
-    ${emDestaque.length ? `<section class="faixa"><h2>Em destaque</h2><div class="grade">${emDestaque.map(cartao).join('')}</div></section>` : ''}
-    <section class="dupla">
-      <a class="bloco vermelho" href="${linkFiltro('Cano alto')}"><h2>Cano alto</h2>${canoAlto ? imagem(canoAlto) : ''}<span>Ver modelos</span></a>
-      <a class="bloco agua" href="${linkFiltro('Cano baixo')}"><h2>Cano baixo</h2>${canoBaixo ? imagem(canoBaixo) : ''}<span>Ver modelos</span></a>
+    <ul class="vantagens">
+      <li>${icone('cartao')}<div><strong>Pagamento facilitado</strong>${CONFIG.parcelas}x sem juros · ${CONFIG.descontoPix}% OFF no Pix</div></li>
+      <li>${icone('caminhao')}<div><strong>Envio para todo o Brasil</strong>Com código de rastreio</div></li>
+      <li>${icone('troca')}<div><strong>Troca facilitada</strong>Até 7 dias após a entrega</div></li>
+    </ul>
+    <section class="secao">
+      ${cabecaSecao('Mais vendidos', 'Os pares mais procurados da loja, separados por marca.', '#/colecao/mais-vendidos')}
+      <div class="abas" role="group" aria-label="Marcas">${['Todas', ...abas].map((a, i) => `<button data-aba="${escapar(a)}" aria-pressed="${i === 0}">${escapar(a)}</button>`).join('')}</div>
+      <div class="grade quatro" id="mais-vendidos">${PRODUTOS.slice(0, 8).map(cartao).join('')}</div>
     </section>
-    <section class="faixa"><h2>Compre por marca</h2><div class="marcas">${['Nike', 'Jordan', 'adidas'].map((m) => `
-      <a href="${linkFiltro(m)}"><strong>${m}</strong><span>${PRODUTOS.filter((p) => p.marca === m).length} pares</span></a>`).join('')}</div></section>
-    <section class="faixa escura"><div class="pedido">
-      <div><h2>Não achou o seu?</h2><p>Diga qual par você procura e o seu tamanho. A loja avisa quando encontrar.</p></div>
-      <form id="form-pedido">
-        <label for="pedido">Modelo e tamanho</label>
-        <input id="pedido" placeholder="Ex.: Air Jordan 1 High, 42" autocomplete="off">
-        <button class="botao destaque">Pedir este par</button>
-        <p role="status" id="pedido-aviso"></p>
-      </form>
-    </div></section>`;
-  document.getElementById('form-pedido').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const campo = document.getElementById('pedido');
-    const temTexto = campo.value.trim() !== '';
-    document.getElementById('pedido-aviso').textContent = temTexto
-      ? 'Nesta prévia, o pedido não é enviado.'
-      : 'Escreva o modelo que você procura.';
-    if (temTexto) campo.value = '';
-  });
+    <section class="secao">
+      ${cabecaSecao('As marcas do momento')}
+      ${carrossel('marcas', vitrines.map((p) => { const m = MARCAS_MENU.find((x) => x.marca === p.marca); return `
+        <a class="vitrine" style="background-color:${escapar(p.fundo)}" href="#/colecao/${slug(m ? m.nome : p.marca)}">${imagem(p, p.fotoVitrine || p.foto)}<span><strong>${escapar(m ? m.nome : p.marca)}</strong><small>Ver mais</small></span></a>`; }).join(''), 'vitrines')}
+    </section>
+    <section class="secao">
+      ${cabecaSecao('Lançamentos', 'Os pares que acabaram de chegar.', '#/colecao/novidades')}
+      ${carrossel('lancamentos', [...PRODUTOS].reverse().slice(0, 8).map(cartao).join(''))}
+    </section>
+    <section class="secao avaliacoes"><h2>Avaliações dos clientes</h2><p>As avaliações aparecem aqui depois das primeiras vendas.</p></section>
+    <section class="secao duas">
+      <div><h2>Sobre nós</h2><div class="sobre-imagem">${imagem(capa[0], capa[0].fotoSobre || capa[0].foto)}</div><p>Tênis raros e colabs, escolhidos par a par.</p><a class="botao" href="#/pagina/sobre">Conheça a ${escapar(CONFIG.marca)}</a></div>
+      <div><h2>Novidades, sem spam</h2><p class="carta">${icone('carta')}<span>Lançamentos em primeira mão.<br>Ofertas exclusivas.<br>Aviso de reposição.</span></p>
+        <form data-demonstracao><input type="email" required aria-label="Seu e-mail" placeholder="Seu e-mail"><button class="botao">Assinar</button><p role="status"></p></form></div>
+    </section>
+    <ul class="garantias">
+      ${[['selo', 'Autenticidade', '[Como você verifica cada par]', 'sobre'], ['troca', 'Trocas e devoluções', 'Até 7 dias após a entrega.', 'trocas'], ['cadeado', 'Compra protegida', '[Seu meio de pagamento]', 'termos'], ['duvida', 'Perguntas frequentes', 'Respostas para as suas dúvidas.', 'ajuda'], ['conversa', 'Precisa de ajuda?', 'Fale com a nossa equipe.', 'contato']].map(([i, t, d, h]) => `<li><a href="#/pagina/${h}">${icone(i)}<span><strong>${t}</strong>${d}</span></a></li>`).join('')}
+    </ul>`;
 }
 
-function telaLista(filtro) {
-  const termo = busca.value.trim().toLowerCase();
-  const lista = PRODUTOS.filter((p) => passaNoFiltro(p, filtro) && `${p.nome} ${p.colab}`.toLowerCase().includes(termo));
-  if (ordem === 'menor') lista.sort((a, b) => a.preco - b.preco);
-  if (ordem === 'maior') lista.sort((a, b) => b.preco - a.preco);
-  const titulo = termo ? 'Busca' : filtro === 'Todos' ? 'Todos os pares' : filtro;
+const rota = () => location.hash.replace(/^#\/?/, '').split('/').map((x) => { try { return decodeURIComponent(x); } catch { return x; } });
+
+function produtosDaRota() {
+  const [tipo, valor = ''] = rota();
+  if (tipo === 'favoritos') return PRODUTOS.filter((p) => favoritos.includes(p.id));
+  if (tipo === 'busca') {
+    const termos = palavras(valor);
+    return PRODUTOS.filter((p) => { const texto = [...palavrasDoTenis(p)].join(' '); return termos.every((t) => texto.includes(t)); });
+  }
+  const colecao = COLECOES[valor] || COLECOES.todos;
+  const lista = PRODUTOS.filter(colecao.filtro);
+  return colecao.inverter ? lista.reverse() : lista;
+}
+
+function telaLista(titulo, visiveis = POR_PAGINA) {
+  const lista = produtosDaRota().filter((p) => (!filtros.estoque || p.tamanhos.length)
+    && (!filtros.marca || filtros.marca.includes(p.marca))
+    && (!filtros.tamanho || p.tamanhos.some((t) => filtros.tamanho.includes(t)))
+    && (filtros.min === undefined || p.preco >= filtros.min)
+    && (filtros.max === undefined || p.preco <= filtros.max));
+  if (ORDENS[ordem][1]) lista.sort(ORDENS[ordem][1]);
+  const ativos = Object.keys(filtros).length;
   tela.innerHTML = `
-    <section class="faixa">
-      <h1>${titulo} (${lista.length})</h1>
-      <div class="filtros">
-        ${FILTROS.map((f) => `<a href="${linkFiltro(f)}"${f === filtro ? ' aria-current="true"' : ''}>${f}</a>`).join('')}
-        <label for="ordem">Ordenar</label>
-        <select id="ordem">${[['destaques', 'Destaques'], ['menor', 'Menor preço'], ['maior', 'Maior preço']].map(([v, t]) => `<option value="${v}"${v === ordem ? ' selected' : ''}>${t}</option>`).join('')}</select>
-      </div>
-      ${lista.length ? `<div class="grade">${lista.map(cartao).join('')}</div>` : '<p>Nenhum par encontrado. Tente outra marca ou limpe a busca.</p>'}
+    <h1 class="titulo">${escapar(titulo)}</h1>
+    <section class="secao lista">
+      <div class="ferramentas"><button data-abrir="filtro">Filtro${ativos ? ` (${ativos})` : ''} ${icone('baixo')}</button>
+        <label class="ordenar"><span class="oculto">Ordenar</span><select id="ordem">${Object.entries(ORDENS).map(([v, [t]]) => `<option value="${v}"${v === ordem ? ' selected' : ''}>${t}</option>`).join('')}</select>${icone('baixo')}</label>
+        <span class="quantos" role="status">${lista.length} ${lista.length === 1 ? 'produto' : 'produtos'}</span></div>
+      ${lista.length ? `<div class="grade">${lista.slice(0, visiveis).map(cartao).join('')}</div>` : `<div class="vazio"><p>${ativos ? 'Nenhum par com esses filtros.' : 'Nenhum par aqui por enquanto.'}</p>${ativos ? '<button class="botao" data-limpar>Limpar filtros</button>' : '<a class="botao" href="#/colecao/todos">Ver todos os tênis</a>'}</div>`}
+      ${lista.length > visiveis ? '<button class="botao contorno mais" id="mais">Carregue mais</button>' : ''}
     </section>`;
-  document.getElementById('ordem').addEventListener('change', (e) => { ordem = e.target.value; telaLista(filtro); });
+  el('ordem').addEventListener('change', (e) => { ordem = e.target.value; telaLista(titulo); el('ordem').focus(); });
+  el('mais')?.addEventListener('click', () => telaLista(titulo, visiveis + POR_PAGINA));
 }
 
 function telaProduto(p) {
   let tamanho = '';
+  const fotos = p.fotos?.length ? p.fotos : [p.foto];
+  const outros = PRODUTOS.filter((x) => x.id !== p.id).sort((a, b) => (b.marca === p.marca) - (a.marca === p.marca)).slice(0, 8);
+  const vistas = p.foto || p.fotos?.length ? fotos.map((f) => `<div class="quadro">${imagem(p, f)}</div>`) : ['', 'espelho', 'bico', 'calcanhar'].map((c) => `<div class="quadro ${c}">${imagem(p)}</div>`);
   tela.innerHTML = `
     <div class="produto">
-      <div class="produto-imagem" style="background:${p.fundo}">${imagem(p)}</div>
-      <div class="produto-info">
-        <p class="suave">${escapar(p.colab)}</p>
-        <h1>${escapar(p.nome)}</h1>
-        <p class="produto-preco">${preco(p.preco)}</p>
-        <strong id="rotulo-tamanho">Escolha o tamanho (BR)</strong>
-        <div class="tamanhos" role="group" aria-labelledby="rotulo-tamanho">
-          ${TAMANHOS.map((t) => `<button type="button" data-t="${t}" aria-pressed="false"${p.tamanhos.includes(t) ? '' : ' disabled'}>${t}</button>`).join('')}
-        </div>
+      <div class="galeria">${vistas.join('')}</div>
+      <div class="ficha">
+        <h1>${escapar(nomeCompleto(p))}</h1>
+        <p class="preco grande"><strong>${preco(p.preco)}</strong>${p.precoAntigo > p.preco ? ` <s><span class="oculto">Preço anterior: </span>${preco(p.precoAntigo)}</s>` : ''}</p>
+        <dl><div><dt>No Pix</dt><dd><strong>${preco(noPix(p.preco))}</strong> ${CONFIG.descontoPix}% OFF</dd></div><div><dt>No cartão</dt><dd><strong>até ${CONFIG.parcelas}x de ${preco(p.preco / CONFIG.parcelas)}</strong> sem juros</dd></div></dl>
+        <div class="linha-tamanho"><span id="rotulo-tamanho">Tamanho</span><a href="#/pagina/ajuda">Guia de tamanhos</a></div>
+        <div class="tamanhos" role="group" aria-labelledby="rotulo-tamanho">${TAMANHOS.map((t) => `<button data-t="${t}" aria-pressed="false"${p.tamanhos.includes(t) ? '' : ' disabled'}>${t}</button>`).join('')}</div>
         <p role="status" class="erro" id="aviso"></p>
-        <button class="botao largo" id="adicionar">Adicionar à sacola</button>
-        <details open><summary>Autenticidade</summary><p>[Como você verifica cada par]</p></details>
-        <details><summary>Estado e caixa</summary><p>[Novo ou usado, com caixa original, observações]</p></details>
-        <details><summary>Entrega e trocas</summary><p>[Prazo, custo de envio e regra de troca]</p></details>
+        <div class="comprar"><button class="botao" id="adicionar"${p.tamanhos.length ? '' : ' disabled'}>${p.tamanhos.length ? 'Adicionar ao carrinho' : 'Esgotado'}</button>${coracao(p)}</div>
+        <ul class="resumo"><li>Troca em até 7 dias</li><li>Envio com rastreio</li><li>Pix e cartão</li></ul>
+        <details><summary>Descrição</summary><p>${p.descricao ? escapar(p.descricao) : '[Conte a história do par, os materiais, o estado e o que vem na caixa.]'}</p></details>
+        <details><summary>Autenticidade</summary><p>[Explique como você verifica cada par.]</p></details>
+        <details><summary>Trocas e devoluções</summary><p>Você pode desistir em até 7 dias depois de receber o produto. <a href="#/pagina/trocas">Ver a política completa</a></p></details>
       </div>
-    </div>`;
-  const aviso = document.getElementById('aviso');
+    </div>
+    ${outros.length ? `<section class="secao">${cabecaSecao('Leve o próximo par')}${carrossel('proximos', outros.map(cartao).join(''))}</section>` : ''}`;
   const botoes = tela.querySelectorAll('.tamanhos button');
   botoes.forEach((b) => b.addEventListener('click', () => {
     tamanho = b.dataset.t;
-    aviso.textContent = '';
+    el('aviso').textContent = '';
     botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
   }));
-  document.getElementById('adicionar').addEventListener('click', () => {
-    if (!tamanho) { aviso.textContent = 'Escolha um tamanho antes de adicionar.'; return; }
-    sacola.push({ id: p.id, tamanho });
-    salvarSacola();
-    location.hash = '#/sacola';
+  el('adicionar').addEventListener('click', () => {
+    if (!tamanho) { el('aviso').textContent = 'Escolha um tamanho antes de adicionar.'; return; }
+    carrinho.push({ id: p.id, tamanho });
+    guardar(CHAVES.carrinho, carrinho);
+    atualizarContador();
+    abrirGaveta('carrinho');
   });
 }
 
-function telaSacola() {
-  if (!sacola.length) {
-    tela.innerHTML = `<section class="faixa"><h1>Sacola</h1><p>Sua sacola está vazia.</p><a class="botao" href="${linkFiltro('Todos')}">Ver todos os pares</a></section>`;
-    return;
-  }
-  const total = sacola.reduce((soma, i) => soma + porId(i.id).preco, 0);
-  tela.innerHTML = `
-    <section class="faixa"><h1>Sacola</h1><div class="sacola">
-      <div>${sacola.map((i, n) => { const p = porId(i.id); return `
-        <div class="item">
-          <span class="quadro" style="background:${p.fundo}">${imagem(p)}</span>
-          <div><strong>${escapar(p.nome)}</strong><br>${escapar(p.colab)}<br>Tamanho ${i.tamanho}<br><strong>${preco(p.preco)}</strong></div>
-          <button class="link" data-remover="${n}" aria-label="Remover ${escapar(p.nome)}">Remover</button>
-        </div>`; }).join('')}</div>
-      <div class="resumo">
-        <p class="total"><span>Total</span><span>${preco(total)}</span></p>
-        <p>Frete calculado no pagamento.</p>
-        <button class="botao largo" id="finalizar">Finalizar compra</button>
-        <p role="status" id="aviso-pagamento"></p>
-      </div>
-    </div></section>`;
-  tela.querySelectorAll('[data-remover]').forEach((b) => b.addEventListener('click', () => {
-    sacola.splice(Number(b.dataset.remover), 1);
-    salvarSacola();
-    telaSacola();
-  }));
-  document.getElementById('finalizar').addEventListener('click', () => {
-    document.getElementById('aviso-pagamento').textContent = 'O pagamento ainda não está ligado nesta prévia.';
-  });
+function telaPagina(pagina) {
+  const c = CONFIG.contato;
+  tela.innerHTML = `<h1 class="titulo">${escapar(pagina.titulo)}</h1><section class="texto">
+    ${(pagina.texto || []).map((t) => `<p>${escapar(t)}</p>`).join('')}
+    ${(pagina.perguntas || []).map(([q, r]) => `<details><summary>${escapar(q)}</summary><p>${escapar(r)}</p></details>`).join('')}
+    ${pagina.contato ? `<p><strong>Horários:</strong> ${emBranco(c.horario)}</p><p><strong>WhatsApp:</strong> ${emBranco(c.whatsapp)}</p><p><strong>E-mail:</strong> ${emBranco(c.email)}</p><p><strong>Empresa:</strong> ${emBranco(c.empresa)}</p>` : ''}
+    ${pagina.formulario ? `<form data-demonstracao>${pagina.formulario.slice(0, -1).map((r, i) => `<label for="campo-${i}">${r}</label><input id="campo-${i}" autocomplete="off" required>`).join('')}<button class="botao">${pagina.formulario.at(-1)}</button><p role="status"></p></form>` : ''}
+  </section>`;
+}
+
+function telaAviso(titulo, texto) {
+  tela.innerHTML = `<h1 class="titulo">${titulo}</h1><section class="texto"><p>${texto}</p></section>`;
+}
+
+function desenhar() {
+  const [tipo, valor = ''] = rota();
+  document.body.classList.toggle('na-capa', !tipo && PRODUTOS.length > 0);
+  if (tipo === 'colecao') telaLista((COLECOES[valor] || COLECOES.todos).titulo);
+  else if (tipo === 'busca') telaLista(`Busca: ${valor}`);
+  else if (tipo === 'favoritos') telaLista('Lista de desejos');
+  else if (tipo === 'tenis' && porId(valor)) telaProduto(porId(valor));
+  else if (tipo === 'pagina' && PAGINAS[valor]) telaPagina(PAGINAS[valor]);
+  else if (tipo) telaAviso('Página não encontrada', '<a href="#/">Voltar para o início</a>');
+  else if (PRODUTOS.length) telaInicio();
+  else telaAviso('Nenhum par à venda agora', 'Volte em breve para ver as novidades.');
 }
 
 function abrirRota() {
-  const [rota, valor = ''] = location.hash.replace(/^#\//, '').split('/');
-  const parametro = decodeURIComponent(valor);
-  if (rota !== 'lista') busca.value = '';
-  if (rota === 'lista') telaLista(FILTROS.includes(parametro) ? parametro : 'Todos');
-  else if (rota === 'tenis' && porId(parametro)) telaProduto(porId(parametro));
-  else if (rota === 'sacola') telaSacola();
-  else telaInicio();
+  filtros = {};
+  ordem = 'vendidos';
+  fecharGaveta();
+  fecharPaineis();
+  desenhar();
   window.scrollTo(0, 0);
 }
 
-document.title = `${CONFIG.marca} | Tênis raros`;
-document.querySelectorAll('[data-marca]').forEach((el) => { el.textContent = CONFIG.marca; });
-document.getElementById('padroes').innerHTML = PADROES_SVG;
-document.getElementById('menu').innerHTML = FILTROS.slice(0, 5).map((f) => `<a href="${linkFiltro(f)}">${f}</a>`).join('');
-document.getElementById('menu').addEventListener('click', () => { busca.value = ''; });
-busca.addEventListener('input', () => {
-  if (!PRODUTOS.length) return;
-  if (location.hash === linkFiltro('Todos')) telaLista('Todos');
-  else location.hash = linkFiltro('Todos');
+function fecharPaineis() {
+  document.querySelectorAll('.com-painel').forEach((x) => { x.classList.remove('aberto'); x.querySelector('button').setAttribute('aria-expanded', 'false'); });
+  if (document.activeElement?.closest?.('.com-painel')) document.activeElement.blur();
+}
+
+// Depois de escolher um link, o painel só volta a abrir quando o mouse sai do menu e entra de novo.
+function recolherPainel(link) {
+  const caixa = link.closest('.com-painel');
+  if (!caixa) return;
+  caixa.classList.add('recolhido');
+  caixa.addEventListener('mouseleave', () => caixa.classList.remove('recolhido'), { once: true });
+}
+
+// Cliques e formulários ------------------------------------------------------
+
+document.addEventListener('click', (e) => {
+  const alvo = e.target.closest('button, a, #fundo');
+  if (!alvo) { if (!e.target.closest('.painel')) fecharPaineis(); return; }
+  const d = alvo.dataset;
+  if (alvo.matches('a')) recolherPainel(alvo);
+  if (alvo.id === 'fundo' || 'fechar' in d) fecharGaveta();
+  else if (d.abrir) abrirGaveta(d.abrir);
+  else if (alvo.matches('a') && alvo.hash === location.hash && alvo.hash) { fecharGaveta(); fecharPaineis(); }
+  else if (alvo.parentElement.matches('.com-painel')) {
+    const caixa = alvo.parentElement;
+    const abrir = alvo.matches('button') && !caixa.classList.contains('aberto');
+    fecharPaineis();
+    if (abrir) { caixa.classList.add('aberto'); alvo.setAttribute('aria-expanded', 'true'); }
+  } else if (d.favorito) {
+    const id = d.favorito;
+    favoritos = favoritos.includes(id) ? favoritos.filter((x) => x !== id) : [...favoritos, id];
+    guardar(CHAVES.favoritos, favoritos);
+    if (rota()[0] === 'favoritos') desenhar();
+    else document.querySelectorAll('[data-favorito]').forEach((b) => b.setAttribute('aria-pressed', String(favoritos.includes(b.dataset.favorito))));
+  } else if (d.remover) {
+    carrinho.splice(Number(d.remover), 1);
+    guardar(CHAVES.carrinho, carrinho);
+    atualizarContador();
+    abrirGaveta('carrinho');
+  } else if ('finalizar' in d) alvo.nextElementSibling.textContent = 'O pagamento ainda não está ligado nesta prévia.';
+  else if ('limpar' in d) { filtros = {}; fecharGaveta(); desenhar(); }
+  else if (d.rolar) {
+    const trilho = el(d.rolar);
+    trilho.scrollBy({ left: Number(d.lado) * trilho.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  } else if (d.aba) {
+    tela.querySelectorAll('[data-aba]').forEach((b) => b.setAttribute('aria-pressed', String(b === alvo)));
+    el('mais-vendidos').innerHTML = PRODUTOS.filter((p) => d.aba === 'Todas' || p.marca === d.aba).slice(0, 8).map(cartao).join('');
+  }
 });
 
+document.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const form = e.target;
+  if (form.matches('.busca')) {
+    const termo = form.elements.termo.value.trim();
+    if (!termo) return;
+    const destino = `#/busca/${encodeURIComponent(termo)}`;
+    if (location.hash === destino) fecharGaveta(); else location.hash = destino;
+  } else if (form.id === 'form-filtro') {
+    const dados = new FormData(form);
+    const numero = (campo) => (dados.get(campo) === '' ? undefined : Number(dados.get(campo)));
+    const lista = (campo) => (dados.getAll(campo).length ? dados.getAll(campo) : undefined);
+    filtros = Object.fromEntries(Object.entries({ estoque: dados.get('estoque') || undefined, marca: lista('marca'), tamanho: lista('tamanho'), min: numero('min'), max: numero('max') }).filter(([, v]) => v !== undefined));
+    fecharGaveta();
+    desenhar();
+  } else if ('demonstracao' in form.dataset) {
+    form.querySelector('[role=status]').textContent = 'Nesta prévia, nada é enviado.';
+    form.reset();
+  }
+});
+
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') { fecharGaveta(); fecharPaineis(); }
+  if (e.key !== 'Tab' || gaveta.hidden) return;
+  const focaveis = [...gaveta.querySelectorAll('a, button, input, summary')].filter((x) => x.offsetParent);
+  const [primeiro, ultimo] = [focaveis[0], focaveis.at(-1)];
+  if (e.shiftKey && (document.activeElement === primeiro || document.activeElement === gaveta)) { e.preventDefault(); ultimo.focus(); }
+  else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+});
+
+window.addEventListener('scroll', () => document.body.classList.toggle('rolou', window.scrollY > 60), { passive: true });
+
 async function iniciar() {
+  montarMoldura();
   telaAviso('Carregando', 'Buscando os pares disponíveis.');
   try {
     PRODUTOS = await carregarProdutos();
@@ -219,8 +436,10 @@ async function iniciar() {
     telaAviso('Não foi possível carregar a loja', 'Verifique sua internet e atualize a página.');
     return;
   }
-  sacola = lerSacola();
-  salvarSacola();
+  carrinho = ler(CHAVES.carrinho).filter((i) => porId(i?.id)?.tamanhos.includes(i.tamanho));
+  favoritos = ler(CHAVES.favoritos).filter(porId);
+  guardar(CHAVES.carrinho, carrinho);
+  atualizarContador();
   window.addEventListener('hashchange', abrirRota);
   abrirRota();
 }

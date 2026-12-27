@@ -1,5 +1,6 @@
 // Produtos, preços (em reais) e tamanhos de EXEMPLO.
 // Só aparecem enquanto o banco de dados não estiver ligado em js/config.js.
+// precoAntigo é opcional: só use se o par já foi vendido por esse preço.
 const PRODUTOS_EXEMPLO = [
   {
     "id": "lv-af1",
@@ -8,6 +9,7 @@ const PRODUTOS_EXEMPLO = [
     "marca": "Nike",
     "cano": "baixo",
     "preco": 9800,
+    "precoAntigo": 11400,
     "destaque": true,
     "tamanhos": [
       "41",
@@ -55,6 +57,7 @@ const PRODUTOS_EXEMPLO = [
     "marca": "Jordan",
     "cano": "baixo",
     "preco": 2100,
+    "precoAntigo": 2450,
     "destaque": true,
     "tamanhos": [
       "39",
@@ -104,6 +107,7 @@ const PRODUTOS_EXEMPLO = [
     "marca": "Nike",
     "cano": "baixo",
     "preco": 2400,
+    "precoAntigo": 2800,
     "destaque": true,
     "tamanhos": [
       "41",
@@ -128,6 +132,7 @@ const PRODUTOS_EXEMPLO = [
     "marca": "Nike",
     "cano": "baixo",
     "preco": 1900,
+    "precoAntigo": 2190,
     "destaque": true,
     "tamanhos": [
       "40",
@@ -153,6 +158,7 @@ const PRODUTOS_EXEMPLO = [
     "marca": "adidas",
     "cano": "baixo",
     "preco": 1350,
+    "precoAntigo": 1590,
     "tamanhos": [
       "38",
       "39",
@@ -193,6 +199,55 @@ const PRODUTOS_EXEMPLO = [
       "sola": "#ffffff",
       "solado": "#dcdcdc",
       "textura": "#17171a"
+    }
+  },
+  {
+    "id": "ald-550",
+    "nome": "550",
+    "colab": "New Balance x Aimé Leon Dore",
+    "marca": "New Balance",
+    "cano": "baixo",
+    "preco": 1490,
+    "precoAntigo": 1690,
+    "tamanhos": [
+      "38",
+      "39",
+      "41",
+      "42"
+    ],
+    "fundo": "#e4e9e2",
+    "cores": {
+      "base": "#fbfaf5",
+      "reforco": "#e6e4da",
+      "detalhe": "#1f6b4a",
+      "cadarco": "#ffffff",
+      "sola": "#f6f2e6",
+      "solado": "#1f6b4a",
+      "textura": "#d9e4dc"
+    }
+  },
+  {
+    "id": "jjj-kayano",
+    "nome": "Gel-Kayano 14",
+    "colab": "Asics x JJJJound",
+    "marca": "Asics",
+    "cano": "baixo",
+    "preco": 1790,
+    "tamanhos": [
+      "40",
+      "41",
+      "43",
+      "44"
+    ],
+    "fundo": "#e3e6ea",
+    "cores": {
+      "base": "#eef0f1",
+      "reforco": "#b8bec4",
+      "detalhe": "#d5d9dc",
+      "cadarco": "#ffffff",
+      "sola": "#ffffff",
+      "solado": "#3c4248",
+      "textura": "url(#pdot)"
     }
   }
 ];
