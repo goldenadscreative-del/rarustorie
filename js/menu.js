@@ -1,13 +1,17 @@
 // Menu da loja. Cada item vira uma página com os tênis que têm todas as palavras do nome.
 // Grupos com "marca" mostram só os tênis dessa marca, que precisa ter o mesmo nome no banco de dados.
 const COLABS_MENU = [
-  { nome: 'Grifes', itens: ['Louis Vuitton', 'Dior', 'Off-White', 'Gucci', 'Prada', 'Miu Miu', 'Loewe', 'Maison Margiela', 'Tiffany & Co.'] },
-  { nome: 'Artistas e criadores', itens: ['Kanye West', 'Travis Scott', 'Fragment', 'Wales Bonner', 'A Ma Maniére', 'Joe Freshgoods', 'Cecilie Bahnsen', 'Supreme', 'Skepta', 'Nigo', 'Staple'] },
+  { nome: 'Grifes', itens: ['Louis Vuitton', 'Dior', 'Off-White', 'Gucci', 'Prada', 'Miu Miu', 'Celine', 'Versace', 'Jil Sander', 'Loewe', 'Maison Margiela', 'Tiffany & Co.'] },
+  { nome: 'Artistas e criadores', itens: ['Kanye West', 'Travis Scott', 'Fragment', 'Wales Bonner', 'A Ma Maniére', 'Joe Freshgoods', 'Cecilie Bahnsen', 'Sandy Liang', 'Supreme', 'Skepta', 'Nigo', 'Staple'] },
   { nome: 'Nike', marca: 'Nike', itens: ['Air Yeezy', 'Air Force 1', 'Air Max', 'SB Dunk', 'Mag'] },
-  { nome: 'Air Jordan', marca: 'Jordan', itens: ['Air Jordan 1 High', 'Air Jordan 1 Low', 'Air Jordan 4', 'Air Jordan 6'] },
+  { nome: 'Air Jordan', marca: 'Jordan', itens: ['Air Jordan 1 High', 'Air Jordan 1 Low', 'Air Jordan 3', 'Air Jordan 4', 'Air Jordan 5', 'Air Jordan 6'] },
   { nome: 'Adidas', marca: 'adidas', itens: ['Gazelle', 'Samba', 'Superstar'] },
-  { nome: 'Outras marcas', itens: ['New Balance', 'Asics', 'Salomon', 'On'] }
+  { nome: 'Outras marcas', itens: ['New Balance', 'Asics', 'Salomon', 'On', 'Onitsuka Tiger', 'Puma', 'Reebok'] }
 ];
+
+// Os três pares do banner principal, pelo id. O primeiro fica no meio, maior.
+// As fotos só entram quando os três têm foto; até lá, os três aparecem como desenho.
+const CAPA = ['ye-red', 'lv-af1', 'dior-aj1'];
 
 // Colabs que aparecem em cartões grandes na página inicial.
 const COLABS_VITRINE = ['Louis Vuitton', 'Kanye West', 'Dior', 'Travis Scott', 'Off-White', 'Tiffany & Co.'];
@@ -30,6 +34,7 @@ const palavrasDoTenis = (p) => new Set([...palavras(`${p.marca} ${p.nome} ${p.co
 const COLECOES = {
   todos: { titulo: 'Todas as colabs', filtro: () => true },
   novidades: { titulo: 'Novidades', filtro: () => true, inverter: true },
+  'do-34-ao-37': { titulo: 'Tamanhos do 34 ao 37', filtro: (p) => p.tamanhos.some((t) => t >= '34' && t <= '37') },
   acessorios: { titulo: `Acessórios ${CONFIG.marca}`, filtro: (p) => ACESSORIOS_MENU.includes(p.marca) }
 };
 ACESSORIOS_MENU.forEach((a) => { COLECOES[slug(a)] = { titulo: a, filtro: (p) => p.marca === a }; });

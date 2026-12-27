@@ -9,7 +9,6 @@ const PRODUTOS_EXEMPLO = [
     "marca": "Nike",
     "cano": "alto",
     "preco": 24900,
-    "destaque": true,
     "tamanhos": [
       "41",
       "42",
@@ -33,7 +32,6 @@ const PRODUTOS_EXEMPLO = [
     "marca": "Nike",
     "cano": "baixo",
     "preco": 19800,
-    "destaque": true,
     "tamanhos": [
       "41",
       "42"
@@ -56,7 +54,6 @@ const PRODUTOS_EXEMPLO = [
     "marca": "Nike",
     "cano": "alto",
     "preco": 189000,
-    "destaque": true,
     "tamanhos": [
       "42"
     ],
@@ -260,7 +257,6 @@ const PRODUTOS_EXEMPLO = [
     "marca": "Nike",
     "cano": "alto",
     "preco": 78000,
-    "destaque": true,
     "tamanhos": [
       "41",
       "42"
@@ -283,7 +279,6 @@ const PRODUTOS_EXEMPLO = [
     "marca": "Nike",
     "cano": "baixo",
     "preco": 48000,
-    "destaque": true,
     "tamanhos": [
       "41",
       "42",
@@ -307,7 +302,6 @@ const PRODUTOS_EXEMPLO = [
     "marca": "Jordan",
     "cano": "alto",
     "preco": 65000,
-    "destaque": true,
     "tamanhos": [
       "42",
       "44"
@@ -542,9 +536,10 @@ const PRODUTOS_EXEMPLO = [
     "cano": "baixo",
     "preco": 14900,
     "tamanhos": [
-      "38",
-      "39",
-      "40"
+      "35",
+      "36",
+      "37",
+      "38"
     ],
     "fundo": "#efe3d6",
     "cores": {
@@ -637,9 +632,10 @@ const PRODUTOS_EXEMPLO = [
     "cano": "baixo",
     "preco": 3200,
     "tamanhos": [
-      "38",
-      "39",
-      "40"
+      "34",
+      "35",
+      "36",
+      "37"
     ],
     "fundo": "#f6e4e4",
     "cores": {
@@ -867,7 +863,347 @@ const PRODUTOS_EXEMPLO = [
       "solado": "#6c7146",
       "textura": "#f3ecdb"
     }
+  },
+  {
+    "id": "sandy-whisper",
+    "nome": "XT-Whisper “Fairy Tale”",
+    "colab": "Salomon x Sandy Liang",
+    "marca": "Salomon",
+    "cano": "baixo",
+    "preco": 3900,
+    "tamanhos": [
+      "34",
+      "35",
+      "36",
+      "37"
+    ],
+    "fundo": "#f3e6ee",
+    "cores": {
+      "base": "#e9dfe6",
+      "reforco": "#c9ccd4",
+      "detalhe": "#f4cfdc",
+      "cadarco": "#ffffff",
+      "sola": "#f7f4f5",
+      "solado": "#bfc4cd",
+      "textura": "#dfe3ea"
+    }
+  },
+  {
+    "id": "amm-aj3",
+    "nome": "Air Jordan 3 “While You Were Sleeping”",
+    "colab": "Jordan x A Ma Maniére",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 2500,
+    "tamanhos": [
+      "34",
+      "35",
+      "36",
+      "37",
+      "38"
+    ],
+    "fundo": "#e4dfe6",
+    "cores": {
+      "base": "#1d1c1f",
+      "reforco": "#39363d",
+      "detalhe": "#1d1c1f",
+      "cadarco": "#2a282d",
+      "sola": "#8a8790",
+      "solado": "#4a3a52",
+      "textura": "#5b5561"
+    }
+  },
+  {
+    "id": "amm-aj5",
+    "nome": "Air Jordan 5 “Dawn”",
+    "colab": "Jordan x A Ma Maniére",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 2900,
+    "tamanhos": [
+      "35",
+      "36",
+      "37",
+      "39"
+    ],
+    "fundo": "#e2e6ea",
+    "cores": {
+      "base": "#d9d8d2",
+      "reforco": "#b9c4cc",
+      "detalhe": "#1d1d20",
+      "cadarco": "#f1ece0",
+      "sola": "#f1ece0",
+      "solado": "#a9bccb",
+      "textura": "#c8d3da"
+    }
+  },
+  {
+    "id": "ts-pink",
+    "nome": "Air Jordan 1 Low “Tropical Pink”",
+    "colab": "Jordan x Travis Scott",
+    "marca": "Jordan",
+    "cano": "baixo",
+    "preco": 4900,
+    "tamanhos": [
+      "35",
+      "36",
+      "38",
+      "40",
+      "42"
+    ],
+    "fundo": "#f8e2e6",
+    "cores": {
+      "base": "#f5f0e3",
+      "reforco": "#f2b3bf",
+      "detalhe": "#f5f0e3",
+      "cadarco": "#f5f0e3",
+      "sola": "#f5f0e3",
+      "solado": "#f2b3bf",
+      "textura": "#f8d5db"
+    }
+  },
+  {
+    "id": "versace-taichi",
+    "nome": "TAI-CHI Sakura",
+    "colab": "Onitsuka Tiger x Versace",
+    "marca": "Onitsuka Tiger",
+    "cano": "baixo",
+    "preco": 9900,
+    "tamanhos": [
+      "35",
+      "36",
+      "37",
+      "38",
+      "40",
+      "42"
+    ],
+    "fundo": "#e3e8dd",
+    "cores": {
+      "base": "#6f8a5f",
+      "reforco": "#5c774d",
+      "detalhe": "#6f8a5f",
+      "cadarco": "#e7dfc9",
+      "sola": "#f3ecdb",
+      "solado": "#c79a4a",
+      "textura": "#89a279"
+    }
+  },
+  {
+    "id": "celine-freestyle",
+    "nome": "Freestyle Lo",
+    "colab": "Reebok x Celine",
+    "marca": "Reebok",
+    "cano": "baixo",
+    "preco": 9900,
+    "tamanhos": [
+      "35",
+      "36",
+      "37",
+      "39",
+      "41",
+      "43"
+    ],
+    "fundo": "#ecdcdc",
+    "cores": {
+      "base": "#5a1a22",
+      "reforco": "#4c141b",
+      "detalhe": "#5a1a22",
+      "cadarco": "#6b232c",
+      "sola": "#f6f1e6",
+      "solado": "#e8ddc9",
+      "textura": "#65202a"
+    }
+  },
+  {
+    "id": "jil-kstreet",
+    "nome": "K-Street",
+    "colab": "Puma x Jil Sander",
+    "marca": "Puma",
+    "cano": "baixo",
+    "preco": 6900,
+    "tamanhos": [
+      "37",
+      "39",
+      "41",
+      "43"
+    ],
+    "fundo": "#dfe2ea",
+    "cores": {
+      "base": "#1f2a44",
+      "reforco": "#18213a",
+      "detalhe": "#1f2a44",
+      "cadarco": "#27345a",
+      "sola": "#efe6d2",
+      "solado": "#b58a57",
+      "textura": "#2a3757"
+    }
+  },
+  {
+    "id": "ovo-aj4",
+    "nome": "Air Jordan 4 “Raptors”",
+    "colab": "Jordan x Drake OVO",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 6900,
+    "tamanhos": [
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "fundo": "#e6dfec",
+    "cores": {
+      "base": "#1a1a1d",
+      "reforco": "#232327",
+      "detalhe": "#1a1a1d",
+      "cadarco": "#2a2a2e",
+      "sola": "#c3202c",
+      "solado": "#4c2f7a",
+      "textura": "#37373c"
+    }
+  },
+  {
+    "id": "tr-aj5",
+    "nome": "Air Jordan 5 “Ice Blue”",
+    "colab": "Jordan x Trophy Room",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 6900,
+    "tamanhos": [
+      "40",
+      "42",
+      "43"
+    ],
+    "fundo": "#dcebf2",
+    "cores": {
+      "base": "#a9d2e4",
+      "reforco": "#94c3d8",
+      "detalhe": "#a9d2e4",
+      "cadarco": "#f4efe2",
+      "sola": "#f7f3e8",
+      "solado": "#cde4ec",
+      "textura": "#bfe0ee"
+    }
+  },
+  {
+    "id": "und-aj4",
+    "nome": "Air Jordan 4 “Undefeated”",
+    "colab": "Jordan x Undefeated",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 3900,
+    "tamanhos": [
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#e3e6da",
+    "cores": {
+      "base": "#4a5a3f",
+      "reforco": "#3d4b34",
+      "detalhe": "#17171a",
+      "cadarco": "#e8762c",
+      "sola": "#f1ead9",
+      "solado": "#17171a",
+      "textura": "#5b6c4e"
+    }
+  },
+  {
+    "id": "ns-aj4",
+    "nome": "Air Jordan 4 “Brick by Brick”",
+    "colab": "Jordan x Nigel Sylvester",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 6900,
+    "tamanhos": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "fundo": "#f5ddd0",
+    "cores": {
+      "base": "#c4482a",
+      "reforco": "#b03c21",
+      "detalhe": "#c4482a",
+      "cadarco": "#f1e6d3",
+      "sola": "#f3e8d5",
+      "solado": "#b03c21",
+      "textura": "#d25a3a"
+    }
+  },
+  {
+    "id": "gta-af1",
+    "nome": "Air Force 1 Low “GTA 6”",
+    "colab": "Nike x Travis Scott x Rockstar Games",
+    "marca": "Nike",
+    "cano": "baixo",
+    "preco": 5900,
+    "tamanhos": [
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#fae0ec",
+    "cores": {
+      "base": "#ffffff",
+      "reforco": "#f6f6f6",
+      "detalhe": "#ffffff",
+      "cadarco": "#ffffff",
+      "sola": "#ffffff",
+      "solado": "#f2599c",
+      "textura": "#fbd3e4"
+    }
+  },
+  {
+    "id": "ts-phantom",
+    "nome": "Air Jordan 1 Low “Black Phantom”",
+    "colab": "Jordan x Travis Scott",
+    "marca": "Jordan",
+    "cano": "baixo",
+    "preco": 12900,
+    "tamanhos": [
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#dededf",
+    "cores": {
+      "base": "#1b1b1d",
+      "reforco": "#151517",
+      "detalhe": "#1b1b1d",
+      "cadarco": "#f1f1ee",
+      "sola": "#1b1b1d",
+      "solado": "#151517",
+      "textura": "#222225"
+    }
+  },
+  {
+    "id": "ts-high",
+    "nome": "Air Jordan 1 High “Mocha”",
+    "colab": "Jordan x Travis Scott",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 14900,
+    "tamanhos": [
+      "41",
+      "42",
+      "44"
+    ],
+    "fundo": "#e8dccf",
+    "cores": {
+      "base": "#f4eee1",
+      "reforco": "#5a3d2b",
+      "detalhe": "#17171a",
+      "cadarco": "#f4eee1",
+      "sola": "#f4eee1",
+      "solado": "#5a3d2b",
+      "textura": "#f4eee1"
+    }
   }
 ];
 
-const TAMANHOS = ["38", "39", "40", "41", "42", "43", "44"];
+const TAMANHOS = ["34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44"];

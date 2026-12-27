@@ -94,7 +94,7 @@ function montarMoldura() {
         <a href="#/colecao/novidades">Novidades</a>
         <div class="com-painel"><a href="#/colecao/todos">Colabs</a><button aria-expanded="false" aria-controls="painel-colabs" aria-label="Abrir o menu Colabs">${icone('baixo')}</button>
           <div class="painel" id="painel-colabs">${COLABS_MENU.map((m) => `
-            <div><a href="#/colecao/${slug(m.nome)}"><strong>${m.nome}</strong></a>${m.itens.map((x) => `<a href="#/colecao/${slug(x)}">${x}</a>`).join('')}</div>`).join('')}</div></div>
+            <div><a href="#/colecao/${slug(m.nome)}"><strong>${m.nome}</strong></a>${m.itens.map((x) => `<a href="#/colecao/${slug(x)}">${x}</a>`).join('')}</div>`).join('')}<a class="painel-fim" href="#/colecao/do-34-ao-37"><strong>Tamanhos do 34 ao 37</strong></a></div></div>
         <a href="#/pagina/sobre">Sobre a ${escapar(CONFIG.marca)}</a>
         <div class="com-painel pequeno"><a href="#/colecao/acessorios">${escapar(CONFIG.marca)}</a><button aria-expanded="false" aria-controls="painel-marca" aria-label="Abrir o menu ${escapar(CONFIG.marca)}">${icone('baixo')}</button>
           <div class="painel" id="painel-marca">${ACESSORIOS_MENU.map((a) => `<a href="#/colecao/${slug(a)}">${a}</a>`).join('')}</div></div>
@@ -138,7 +138,7 @@ const GAVETAS = {
     titulo: 'Menu', lado: 'esquerda', html: `
       <nav class="lista-menu">
         <a href="#/colecao/novidades">Novidades</a>
-        <details><summary>Colabs</summary><a href="#/colecao/todos">Ver todos</a>${COLABS_MENU.map((m) => `
+        <details><summary>Colabs</summary><a href="#/colecao/todos">Ver todas</a><a href="#/colecao/do-34-ao-37">Tamanhos do 34 ao 37</a>${COLABS_MENU.map((m) => `
           <details><summary>${m.nome}</summary><a href="#/colecao/${slug(m.nome)}">Ver tudo</a>${m.itens.map((x) => `<a href="#/colecao/${slug(x)}">${x}</a>`).join('')}</details>`).join('')}</details>
         <a href="#/pagina/sobre">Sobre a ${escapar(CONFIG.marca)}</a>
         <details><summary>${escapar(CONFIG.marca)}</summary>${ACESSORIOS_MENU.map((a) => `<a href="#/colecao/${slug(a)}">${a}</a>`).join('')}</details>
@@ -194,15 +194,16 @@ function fecharGaveta() {
 const cabecaSecao = (titulo, texto, link = '') => `<div class="cabeca"><div><h2>${titulo}</h2>${texto ? `<p>${texto}</p>` : ''}</div>${link ? `<a class="botao contorno" href="${link}">Ver mais</a>` : ''}</div>`;
 
 function telaInicio() {
-  const destaques = PRODUTOS.filter((p) => p.destaque);
-  const capa = destaques.length ? destaques : PRODUTOS;
+  const escolhidos = CAPA.map(porId).filter(Boolean);
+  const capa = escolhidos.length === CAPA.length ? escolhidos : PRODUTOS.slice(0, 3);
+  const capaComFoto = capa.every((p) => p.fotoCapa || p.foto);
   const abas = [...new Set(PRODUTOS.map((p) => p.marca))];
   const parDa = (colab) => PRODUTOS.find(COLECOES[slug(colab)].filtro);
   const vitrines = COLABS_VITRINE.map((nome) => ({ nome, p: parDa(nome) })).filter((v) => v.p);
   const estrela = parDa(COLAB_DESTAQUE.nome);
   tela.innerHTML = `
     <section class="capa">
-      <div class="cena">${capa.slice(0, 3).map((p) => `<div>${imagem(p, p.fotoCapa || p.foto)}</div>`).join('')}</div>
+      <div class="cena">${capa.slice(0, 3).map((p) => `<div>${capaComFoto ? imagem(p, p.fotoCapa || p.foto) : desenharTenis(p)}</div>`).join('')}</div>
       <div class="capa-texto"><h1>Raridade em cada passo.</h1><p>Colabs e edições limitadas que você não encontra nas lojas comuns.</p><div><a class="botao contorno claro" href="#/colecao/todos">Ver os pares</a><a class="botao contorno claro" href="#/colecao/novidades">Ver novidades</a></div></div>
     </section>
     <ul class="vantagens">
