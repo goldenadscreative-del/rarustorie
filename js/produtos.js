@@ -1,0 +1,195 @@
+// Produtos, preços (em reais) e tamanhos de EXEMPLO. Troque pelos seus pares.
+// Para usar uma foto, acrescente: foto: 'img/arquivo.jpg'
+const PRODUTOS = [
+  {
+    "id": "lv-af1",
+    "nome": "Air Force 1 Low",
+    "colab": "Nike x Louis Vuitton",
+    "marca": "Nike",
+    "cano": "baixo",
+    "preco": 9800,
+    "tamanhos": [
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#f1e4cd",
+    "cores": {
+      "base": "#c79a63",
+      "reforco": "#6b4426",
+      "detalhe": "#e9d3ae",
+      "cadarco": "#ffffff",
+      "sola": "#f7f3ea",
+      "solado": "#6b4426",
+      "textura": "url(#pchk)"
+    }
+  },
+  {
+    "id": "dior-aj1",
+    "nome": "Air Jordan 1 High",
+    "colab": "Jordan x Dior",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 11500,
+    "tamanhos": [
+      "42",
+      "44"
+    ],
+    "fundo": "#dfe5ea",
+    "cores": {
+      "base": "#ffffff",
+      "reforco": "#a9b4c0",
+      "detalhe": "#ffffff",
+      "cadarco": "#a9b4c0",
+      "sola": "#ffffff",
+      "solado": "#b9c6d2",
+      "textura": "url(#pdot)"
+    }
+  },
+  {
+    "id": "ts-aj1",
+    "nome": "Air Jordan 1 Low",
+    "colab": "Jordan x Travis Scott",
+    "marca": "Jordan",
+    "cano": "baixo",
+    "preco": 2100,
+    "tamanhos": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#e2d6c5",
+    "cores": {
+      "base": "#f3ead9",
+      "reforco": "#6b4a35",
+      "detalhe": "#1c1a19",
+      "cadarco": "#f3ead9",
+      "sola": "#f3ead9",
+      "solado": "#6b4a35",
+      "textura": "#f3ead9"
+    }
+  },
+  {
+    "id": "ow-aj1",
+    "nome": "Air Jordan 1 “Chicago”",
+    "colab": "Jordan x Off-White",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 7900,
+    "tamanhos": [
+      "40",
+      "42",
+      "43"
+    ],
+    "fundo": "#f3d5d2",
+    "cores": {
+      "base": "#ffffff",
+      "reforco": "#c8202c",
+      "detalhe": "#ffffff",
+      "cadarco": "#ffffff",
+      "sola": "#ffffff",
+      "solado": "#c8202c",
+      "textura": "#15151a"
+    }
+  },
+  {
+    "id": "bj-dunk",
+    "nome": "SB Dunk Low “Chunky Dunky”",
+    "colab": "Nike x Ben & Jerry’s",
+    "marca": "Nike",
+    "cano": "baixo",
+    "preco": 2400,
+    "tamanhos": [
+      "41",
+      "42",
+      "44"
+    ],
+    "fundo": "#cfe8f5",
+    "cores": {
+      "base": "#ffffff",
+      "reforco": "#3aa0d8",
+      "detalhe": "#f7c92e",
+      "cadarco": "#ffffff",
+      "sola": "#ffffff",
+      "solado": "#5ea83c",
+      "textura": "url(#pcow)"
+    }
+  },
+  {
+    "id": "tif-af1",
+    "nome": "Air Force 1 Low “1837”",
+    "colab": "Nike x Tiffany & Co.",
+    "marca": "Nike",
+    "cano": "baixo",
+    "preco": 1900,
+    "tamanhos": [
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#c9ece7",
+    "cores": {
+      "base": "#1b1b1d",
+      "reforco": "#1b1b1d",
+      "detalhe": "#1b1b1d",
+      "cadarco": "#74d1c6",
+      "sola": "#1b1b1d",
+      "solado": "#1b1b1d",
+      "textura": "#74d1c6"
+    }
+  },
+  {
+    "id": "gucci-gaz",
+    "nome": "Gazelle",
+    "colab": "adidas x Gucci",
+    "marca": "adidas",
+    "cano": "baixo",
+    "preco": 1350,
+    "tamanhos": [
+      "38",
+      "39",
+      "40",
+      "41"
+    ],
+    "fundo": "#d3e2d8",
+    "cores": {
+      "base": "#1f5a43",
+      "reforco": "#1f5a43",
+      "detalhe": "#b5232f",
+      "cadarco": "#f4ead2",
+      "sola": "#f4ead2",
+      "solado": "#b98a52",
+      "textura": "url(#pdot)"
+    }
+  },
+  {
+    "id": "prada-ss",
+    "nome": "Superstar",
+    "colab": "adidas x Prada",
+    "marca": "adidas",
+    "cano": "baixo",
+    "preco": 890,
+    "tamanhos": [
+      "39",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "fundo": "#e6e6e6",
+    "cores": {
+      "base": "#ffffff",
+      "reforco": "#ececec",
+      "detalhe": "#ffffff",
+      "cadarco": "#ffffff",
+      "sola": "#ffffff",
+      "solado": "#dcdcdc",
+      "textura": "#17171a"
+    }
+  }
+];
+
+const TAMANHOS = ["38", "39", "40", "41", "42", "43", "44"];
