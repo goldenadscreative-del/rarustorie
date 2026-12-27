@@ -206,7 +206,7 @@ function telaInicio() {
       <div class="capa-texto"><h1>Raridade em cada passo.</h1><p>Colabs e edições limitadas que você não encontra nas lojas comuns.</p><div><a class="botao contorno claro" href="#/colecao/todos">Ver os pares</a><a class="botao contorno claro" href="#/colecao/novidades">Ver novidades</a></div></div>
     </section>
     <ul class="vantagens">
-      <li>${icone('selo')}<div><strong>Só colabs e edições limitadas</strong>Escolhidas par a par</div></li>
+      <li>${icone('selo')}<div><strong>Todos os pares são novos</strong>Só colabs e edições limitadas</div></li>
       <li>${icone('caminhao')}<div><strong>Envio para todo o Brasil</strong>Com código de rastreio</div></li>
       <li>${icone('cartao')}<div><strong>Pix ou cartão</strong>Em até ${CONFIG.parcelas}x sem juros</div></li>
     </ul>
@@ -279,7 +279,12 @@ function telaProduto(p) {
   const fotos = p.fotos?.length ? p.fotos : [p.foto];
   const tamanhos = ACESSORIOS_MENU.includes(p.marca) ? ['Único'] : TAMANHOS;
   const outros = PRODUTOS.filter((x) => x.id !== p.id).sort((a, b) => (b.marca === p.marca) - (a.marca === p.marca)).slice(0, 8);
-  const vistas = p.foto || p.fotos?.length ? fotos.map((f) => `<div class="quadro">${imagem(p, f)}</div>`) : ['', 'espelho', 'bico', 'calcanhar'].map((c) => `<div class="quadro ${c}">${imagem(p)}</div>`);
+  // Todo modelo tem quatro quadros. Quando faltam fotos, os outros são detalhes da primeira.
+  const detalhes = fotos[0] ? ['bico', 'calcanhar', 'meio'] : ['espelho', 'bico', 'calcanhar'];
+  const vistas = [
+    ...fotos.map((f) => ({ f, classe: '' })),
+    ...detalhes.map((classe) => ({ f: fotos[0], classe })).slice(0, Math.max(0, 4 - fotos.length))
+  ].map(({ f, classe }) => `<div class="quadro ${classe}">${imagem(p, f)}</div>`);
   tela.innerHTML = `
     <div class="produto">
       <div class="galeria">${vistas.join('')}</div>
@@ -291,7 +296,7 @@ function telaProduto(p) {
         <div class="tamanhos" role="group" aria-labelledby="rotulo-tamanho">${tamanhos.map((t) => `<button data-t="${t}" aria-pressed="false"${p.tamanhos.includes(t) ? '' : ' disabled'}>${t}</button>`).join('')}</div>
         <p role="status" class="erro" id="aviso"></p>
         <div class="comprar"><button class="botao" id="adicionar"${p.tamanhos.length ? '' : ' disabled'}>${p.tamanhos.length ? 'Adicionar ao carrinho' : 'Esgotado'}</button>${coracao(p)}</div>
-        <ul class="resumo"><li>Troca em até 7 dias</li><li>Envio com rastreio</li><li>Pix e cartão</li></ul>
+        <ul class="resumo"><li>Par novo, nunca usado</li><li>Troca em até 7 dias</li><li>Envio com rastreio</li><li>Pix e cartão</li></ul>
         <details><summary>Descrição</summary><p>${p.descricao ? escapar(p.descricao) : '[Conte a história do par, os materiais, o estado e o que vem na caixa.]'}</p></details>
         <details><summary>Autenticidade</summary><p>[Explique como você verifica cada par.]</p></details>
         <details><summary>Trocas e devoluções</summary><p>Você pode desistir em até 7 dias depois de receber o produto. <a href="#/pagina/trocas">Ver a política completa</a></p></details>
@@ -315,6 +320,13 @@ function telaProduto(p) {
 
 function telaPagina(pagina) {
   const c = CONFIG.contato;
+  if (pagina.historia) {
+    tela.innerHTML = `<div class="banner">${desenharShowroom(PRODUTOS)}</div>
+      <article class="historia"><h1>${escapar(pagina.titulo)}</h1>
+        ${pagina.historia.map((t) => (t.startsWith('!') ? `<p class="frase">${escapar(t.slice(1))}</p>` : `<p>${escapar(t)}</p>`)).join('')}
+        <a class="botao" href="#/colecao/todos">Ver as colabs</a></article>`;
+    return;
+  }
   tela.innerHTML = `<h1 class="titulo">${escapar(pagina.titulo)}</h1><section class="texto">
     ${(pagina.texto || []).map((t) => `<p>${escapar(t)}</p>`).join('')}
     ${(pagina.perguntas || []).map(([q, r]) => `<details><summary>${escapar(q)}</summary><p>${escapar(r)}</p></details>`).join('')}

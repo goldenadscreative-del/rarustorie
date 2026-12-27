@@ -1,11 +1,12 @@
 // Menu da loja. Cada item vira uma página com os tênis que têm todas as palavras do nome.
 // Grupos com "marca" mostram só os tênis dessa marca, que precisa ter o mesmo nome no banco de dados.
 const COLABS_MENU = [
-  { nome: 'Grifes', itens: ['Louis Vuitton', 'Dior', 'Off-White', 'Gucci', 'Prada', 'Tiffany & Co.'] },
-  { nome: 'Artistas e criadores', itens: ['Kanye West', 'Travis Scott', 'Fragment'] },
+  { nome: 'Grifes', itens: ['Louis Vuitton', 'Dior', 'Off-White', 'Gucci', 'Prada', 'Miu Miu', 'Loewe', 'Maison Margiela', 'Tiffany & Co.'] },
+  { nome: 'Artistas e criadores', itens: ['Kanye West', 'Travis Scott', 'Fragment', 'Wales Bonner', 'A Ma Maniére', 'Joe Freshgoods', 'Cecilie Bahnsen'] },
   { nome: 'Nike', marca: 'Nike', itens: ['Air Yeezy', 'Air Force 1', 'SB Dunk'] },
-  { nome: 'Air Jordan', marca: 'Jordan', itens: ['Air Jordan 1 High', 'Air Jordan 1 Low'] },
-  { nome: 'Adidas', marca: 'adidas', itens: ['Gazelle', 'Superstar'] }
+  { nome: 'Air Jordan', marca: 'Jordan', itens: ['Air Jordan 1 High', 'Air Jordan 1 Low', 'Air Jordan 4', 'Air Jordan 6'] },
+  { nome: 'Adidas', marca: 'adidas', itens: ['Gazelle', 'Samba', 'Superstar'] },
+  { nome: 'Outras marcas', itens: ['New Balance', 'Asics', 'Salomon', 'On'] }
 ];
 
 // Colabs que aparecem em cartões grandes na página inicial.

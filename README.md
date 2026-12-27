@@ -35,6 +35,7 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso inst
 | Tênis, preços e tamanhos de exemplo | `js/produtos.js` |
 | Tabelas do banco | `banco/criar-banco.sql` |
 | Cores e letras | `css/estilo.css` |
+| Ilustração do banner da página Sobre | `js/showroom.js` |
 | Telas da loja | `js/app.js` |
 
 ## Banco de dados (Supabase)
@@ -56,3 +57,5 @@ Depois de ligado, os produtos são editados no **Table Editor** do Supabase:
 ## Fotos
 
 Para usar uma foto, crie a pasta `img`, coloque o arquivo nela e escreva `img/arquivo.jpg` no campo `foto` do produto. Use fotos suas, porque as fotos e os logos das marcas são protegidos.
+
+A página do tênis sempre mostra quatro imagens. Para usar quatro fotos diferentes, coloque os endereços na lista `fotos`. Com menos de quatro, a loja completa com detalhes da primeira.

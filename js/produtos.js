@@ -282,6 +282,340 @@ const PRODUTOS_EXEMPLO = [
       "solado": "#dcdcdc",
       "textura": "#17171a"
     }
+  },
+  {
+    "id": "miu-530",
+    "nome": "530 SL",
+    "colab": "New Balance x Miu Miu",
+    "marca": "New Balance",
+    "cano": "baixo",
+    "preco": 14900,
+    "tamanhos": [
+      "38",
+      "39",
+      "40"
+    ],
+    "fundo": "#efe3d6",
+    "cores": {
+      "base": "#d5bba1",
+      "reforco": "#b98d68",
+      "detalhe": "#e6d5c3",
+      "cadarco": "#f4ece2",
+      "sola": "#f7f1e8",
+      "solado": "#a87a55",
+      "textura": "#c9a888"
+    }
+  },
+  {
+    "id": "loewe-cloudtilt",
+    "nome": "Cloudtilt Hi",
+    "colab": "On x Loewe",
+    "marca": "On",
+    "cano": "alto",
+    "preco": 7900,
+    "tamanhos": [
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#e4e2d6",
+    "cores": {
+      "base": "#24241f",
+      "reforco": "#17171a",
+      "detalhe": "#6c6a45",
+      "cadarco": "#e6decb",
+      "sola": "#e6decb",
+      "solado": "#6c6a45",
+      "textura": "#3a3a33"
+    }
+  },
+  {
+    "id": "mm6-cross",
+    "nome": "Cross Dust",
+    "colab": "Salomon x MM6 Maison Margiela",
+    "marca": "Salomon",
+    "cano": "baixo",
+    "preco": 5900,
+    "tamanhos": [
+      "39",
+      "40",
+      "42",
+      "43"
+    ],
+    "fundo": "#e2e2e0",
+    "cores": {
+      "base": "#1d1d1f",
+      "reforco": "#2b2b2e",
+      "detalhe": "#1d1d1f",
+      "cadarco": "#f2f2ef",
+      "sola": "#1d1d1f",
+      "solado": "#0d0d0e",
+      "textura": "#3a3a3e"
+    }
+  },
+  {
+    "id": "wb-samba",
+    "nome": "Samba “Silver”",
+    "colab": "adidas x Wales Bonner",
+    "marca": "adidas",
+    "cano": "baixo",
+    "preco": 6900,
+    "tamanhos": [
+      "38",
+      "39",
+      "41",
+      "42"
+    ],
+    "fundo": "#e6e8ea",
+    "cores": {
+      "base": "#c9ced3",
+      "reforco": "#a8afb6",
+      "detalhe": "#eef0f1",
+      "cadarco": "#f4efe2",
+      "sola": "#f1e9d6",
+      "solado": "#b8793f",
+      "textura": "#dfe3e6"
+    }
+  },
+  {
+    "id": "cb-quantum",
+    "nome": "Gel-Quantum 360 I “Sakuragai”",
+    "colab": "Asics x Cecilie Bahnsen",
+    "marca": "Asics",
+    "cano": "baixo",
+    "preco": 3200,
+    "tamanhos": [
+      "38",
+      "39",
+      "40"
+    ],
+    "fundo": "#f6e4e4",
+    "cores": {
+      "base": "#f3d5d5",
+      "reforco": "#eac0c1",
+      "detalhe": "#f8e6e5",
+      "cadarco": "#ffffff",
+      "sola": "#fbf0ef",
+      "solado": "#e5b1b3",
+      "textura": "#f7dedd"
+    }
+  },
+  {
+    "id": "jfg-9060",
+    "nome": "9060 “Penny Cookie Pink”",
+    "colab": "New Balance x Joe Freshgoods",
+    "marca": "New Balance",
+    "cano": "baixo",
+    "preco": 2900,
+    "tamanhos": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#f7dfe1",
+    "cores": {
+      "base": "#f0b4bb",
+      "reforco": "#b98a6a",
+      "detalhe": "#f4c6cb",
+      "cadarco": "#fff4ec",
+      "sola": "#fbf3e4",
+      "solado": "#7fa081",
+      "textura": "#f7d3d6"
+    }
+  },
+  {
+    "id": "amm-aj4",
+    "nome": "Air Jordan 4 “Violet Ore”",
+    "colab": "Jordan x A Ma Maniére",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 2900,
+    "tamanhos": [
+      "39",
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#e3dde2",
+    "cores": {
+      "base": "#8d7f8a",
+      "reforco": "#75666f",
+      "detalhe": "#a4969f",
+      "cadarco": "#e9e2da",
+      "sola": "#efe7da",
+      "solado": "#5d2f3a",
+      "textura": "#9c8e98"
+    }
+  },
+  {
+    "id": "ow-aj4",
+    "nome": "Air Jordan 4 “Sail”",
+    "colab": "Jordan x Off-White",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 5900,
+    "tamanhos": [
+      "38",
+      "39",
+      "40"
+    ],
+    "fundo": "#efe9dc",
+    "cores": {
+      "base": "#f1e9d8",
+      "reforco": "#e6dcc6",
+      "detalhe": "#f5efe2",
+      "cadarco": "#ffffff",
+      "sola": "#f5efe2",
+      "solado": "#e0d4ba",
+      "textura": "#ece2cd"
+    }
+  },
+  {
+    "id": "ow-dunk50",
+    "nome": "Dunk Low “Lot 50”",
+    "colab": "Nike x Off-White",
+    "marca": "Nike",
+    "cano": "baixo",
+    "preco": 6900,
+    "tamanhos": [
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#dddde2",
+    "cores": {
+      "base": "#1d1d20",
+      "reforco": "#121214",
+      "detalhe": "#2a2a2e",
+      "cadarco": "#6f4aa8",
+      "sola": "#1d1d20",
+      "solado": "#121214",
+      "textura": "#b9bcc2"
+    }
+  },
+  {
+    "id": "ts-aj6",
+    "nome": "Air Jordan 6 “British Khaki”",
+    "colab": "Jordan x Travis Scott",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 3900,
+    "tamanhos": [
+      "40",
+      "41",
+      "42",
+      "43",
+      "44"
+    ],
+    "fundo": "#ebe1cf",
+    "cores": {
+      "base": "#c8b08a",
+      "reforco": "#ab9068",
+      "detalhe": "#d8c5a4",
+      "cadarco": "#e9dcc4",
+      "sola": "#f1e8d6",
+      "solado": "#8c2f2b",
+      "textura": "#bda377"
+    }
+  },
+  {
+    "id": "ts-aj4",
+    "nome": "Air Jordan 4 “Cactus Jack”",
+    "colab": "Jordan x Travis Scott",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 9900,
+    "tamanhos": [
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#d5e4f1",
+    "cores": {
+      "base": "#8bb8dc",
+      "reforco": "#6fa3cd",
+      "detalhe": "#1b1b1e",
+      "cadarco": "#17171a",
+      "sola": "#ffffff",
+      "solado": "#17171a",
+      "textura": "#a5c9e6"
+    }
+  },
+  {
+    "id": "ts-frag-low",
+    "nome": "Air Jordan 1 Low “Sail Military Blue”",
+    "colab": "Jordan x Travis Scott x Fragment",
+    "marca": "Jordan",
+    "cano": "baixo",
+    "preco": 5900,
+    "tamanhos": [
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#dbe2f0",
+    "cores": {
+      "base": "#f5f0e3",
+      "reforco": "#27519f",
+      "detalhe": "#f5f0e3",
+      "cadarco": "#f5f0e3",
+      "sola": "#f5f0e3",
+      "solado": "#27519f",
+      "textura": "#f5f0e3"
+    }
+  },
+  {
+    "id": "ts-velvet",
+    "nome": "Air Jordan 1 Low “Velvet Brown”",
+    "colab": "Jordan x Travis Scott",
+    "marca": "Jordan",
+    "cano": "baixo",
+    "preco": 8900,
+    "tamanhos": [
+      "39",
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#e6d9ce",
+    "cores": {
+      "base": "#4a3027",
+      "reforco": "#38231c",
+      "detalhe": "#4a3027",
+      "cadarco": "#17171a",
+      "sola": "#f0e6d4",
+      "solado": "#38231c",
+      "textura": "#17171a"
+    }
+  },
+  {
+    "id": "ts-olive",
+    "nome": "Air Jordan 1 Low “Medium Olive”",
+    "colab": "Jordan x Travis Scott",
+    "marca": "Jordan",
+    "cano": "baixo",
+    "preco": 5900,
+    "tamanhos": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "44"
+    ],
+    "fundo": "#e1e3d3",
+    "cores": {
+      "base": "#f3ecdb",
+      "reforco": "#6c7146",
+      "detalhe": "#1c1a19",
+      "cadarco": "#f3ecdb",
+      "sola": "#f3ecdb",
+      "solado": "#6c7146",
+      "textura": "#f3ecdb"
+    }
   }
 ];
 

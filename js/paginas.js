@@ -1,12 +1,26 @@
 // Textos das páginas de ajuda. Complete tudo o que está entre colchetes antes de abrir a loja.
 const PAGINAS = {
+  // As frases que começam com "!" aparecem em destaque.
   sobre: {
     titulo: `Sobre a ${CONFIG.marca}`,
-    texto: [`A ${CONFIG.marca} reúne colabs e edições limitadas para o mercado de luxo brasileiro: pares criados por grifes, artistas e marcas de tênis, que saíram em pouca quantidade.`, 'Modelos comuns, que estão em qualquer loja, não entram na seleção.', '[Conte aqui a história da loja: quem é você, como começou e como encontra os pares.]']
+    historia: [
+      '!Tudo começou com um par que esgotou.',
+      'Era uma edição limitada, daquelas que a gente espera durante meses. Despertador ligado, página aberta, cartão na mão. Em poucos segundos, a tela mudou: esgotado.',
+      'Quem ama tênis conhece essa sensação. Depois dela vem a busca: grupos de mensagem, lojas do outro lado do mundo, anúncios sem resposta, o tamanho que nunca é o seu. Cada par raro parecia estar em um lugar diferente, e chegar até ele dependia de sorte.',
+      'Mas foi nessa procura que a paixão cresceu. Cada modelo tinha uma história: a colaboração que juntou dois mundos, a cor que saiu uma única vez, o par que lembrava uma época, uma música, uma pessoa. Quanto mais difícil era encontrar, mais valia a pena procurar.',
+      'Um dia, a pergunta mudou. Em vez de “onde eu encontro esse tênis?”, ela virou:',
+      '!E se todos eles estivessem em um só lugar?',
+      'Assim nasceu a Rarus.',
+      'Reunimos aqui as edições limitadas, as colaborações e os modelos que somem das prateleiras antes que a maioria consiga ver. Escolhemos cada par com o mesmo olhar de quem já passou noites procurando por ele. E todos são novos: não vendemos nada usado.',
+      'A Rarus é para quem repara nos detalhes, para quem guarda a caixa e para quem sabe que um tênis pode contar uma história antes mesmo do primeiro passo.',
+      'A sua busca termina aqui.',
+      '!Rarus. O raro encontra você.'
+    ]
   },
   ajuda: {
     titulo: 'Perguntas frequentes',
     perguntas: [
+      ['Os tênis são novos?', 'Sim. Todos os pares são novos. Não vendemos nada usado.'],
       ['Os tênis são originais?', '[Explique como você verifica cada par e que prova o cliente recebe.]'],
       ['Como escolho o tamanho?', 'Os tamanhos da loja seguem a numeração brasileira. [Acrescente uma tabela com a medida em centímetros.]'],
       ['Quais são as formas de pagamento?', '[Liste os meios de pagamento que você vai aceitar.]'],
