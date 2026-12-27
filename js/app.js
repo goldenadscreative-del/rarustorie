@@ -3,11 +3,12 @@ const CHAVE_SACOLA = 'rarustorie-sacola';
 const tela = document.getElementById('tela');
 const busca = document.getElementById('busca');
 
-const formatoPreco = new Intl.NumberFormat(CONFIG.idioma, { style: 'currency', currency: CONFIG.moeda, maximumFractionDigits: 0 });
+const formatoPreco = new Intl.NumberFormat(CONFIG.idioma, { style: 'currency', currency: CONFIG.moeda, trailingZeroDisplay: 'stripIfInteger' });
 const preco = (valor) => formatoPreco.format(valor);
 const porId = (id) => PRODUTOS.find((p) => p.id === id);
 
-let sacola = lerSacola();
+let PRODUTOS = [];
+let sacola = [];
 let ordem = 'destaques';
 
 function escapar(texto) {
@@ -17,7 +18,7 @@ function escapar(texto) {
 function lerSacola() {
   try {
     const itens = JSON.parse(localStorage.getItem(CHAVE_SACOLA)) || [];
-    return itens.filter((i) => porId(i.id) && TAMANHOS.includes(i.tamanho));
+    return itens.filter((i) => porId(i.id)?.tamanhos.includes(i.tamanho));
   } catch {
     return [];
   }
@@ -49,9 +50,20 @@ function passaNoFiltro(p, filtro) {
   return p.marca === filtro;
 }
 
+function telaAviso(titulo, texto) {
+  tela.innerHTML = `<section class="faixa"><h1>${titulo}</h1><p>${texto}</p></section>`;
+}
+
 function telaInicio() {
-  const destaque = porId('lv-af1');
-  const emDestaque = ['dior-aj1', 'ts-aj1', 'bj-dunk', 'tif-af1'].map(porId);
+  if (!PRODUTOS.length) {
+    telaAviso('Nenhum par à venda agora', 'Volte em breve para ver as novidades.');
+    return;
+  }
+  const marcados = PRODUTOS.filter((p) => p.destaque);
+  const [destaque, ...outros] = marcados.length ? marcados : PRODUTOS;
+  const emDestaque = outros.slice(0, 4);
+  const canoAlto = PRODUTOS.find((p) => p.cano === 'alto');
+  const canoBaixo = PRODUTOS.findLast((p) => p.cano === 'baixo');
   tela.innerHTML = `
     <section class="capa">
       <div class="capa-texto">
@@ -64,10 +76,10 @@ function telaInicio() {
       </div>
       <div class="capa-imagem">${imagem(destaque)}</div>
     </section>
-    <section class="faixa"><h2>Em destaque</h2><div class="grade">${emDestaque.map(cartao).join('')}</div></section>
+    ${emDestaque.length ? `<section class="faixa"><h2>Em destaque</h2><div class="grade">${emDestaque.map(cartao).join('')}</div></section>` : ''}
     <section class="dupla">
-      <a class="bloco vermelho" href="${linkFiltro('Cano alto')}"><h2>Cano alto</h2>${imagem(porId('dior-aj1'))}<span>Ver modelos</span></a>
-      <a class="bloco agua" href="${linkFiltro('Cano baixo')}"><h2>Cano baixo</h2>${imagem(porId('prada-ss'))}<span>Ver modelos</span></a>
+      <a class="bloco vermelho" href="${linkFiltro('Cano alto')}"><h2>Cano alto</h2>${canoAlto ? imagem(canoAlto) : ''}<span>Ver modelos</span></a>
+      <a class="bloco agua" href="${linkFiltro('Cano baixo')}"><h2>Cano baixo</h2>${canoBaixo ? imagem(canoBaixo) : ''}<span>Ver modelos</span></a>
     </section>
     <section class="faixa"><h2>Compre por marca</h2><div class="marcas">${['Nike', 'Jordan', 'adidas'].map((m) => `
       <a href="${linkFiltro(m)}"><strong>${m}</strong><span>${PRODUTOS.filter((p) => p.marca === m).length} pares</span></a>`).join('')}</div></section>
@@ -193,9 +205,24 @@ document.getElementById('padroes').innerHTML = PADROES_SVG;
 document.getElementById('menu').innerHTML = FILTROS.slice(0, 5).map((f) => `<a href="${linkFiltro(f)}">${f}</a>`).join('');
 document.getElementById('menu').addEventListener('click', () => { busca.value = ''; });
 busca.addEventListener('input', () => {
+  if (!PRODUTOS.length) return;
   if (location.hash === linkFiltro('Todos')) telaLista('Todos');
   else location.hash = linkFiltro('Todos');
 });
-window.addEventListener('hashchange', abrirRota);
-salvarSacola();
-abrirRota();
+
+async function iniciar() {
+  telaAviso('Carregando', 'Buscando os pares disponíveis.');
+  try {
+    PRODUTOS = await carregarProdutos();
+  } catch (erro) {
+    console.error(erro);
+    telaAviso('Não foi possível carregar a loja', 'Verifique sua internet e atualize a página.');
+    return;
+  }
+  sacola = lerSacola();
+  salvarSacola();
+  window.addEventListener('hashchange', abrirRota);
+  abrirRota();
+}
+
+iniciar();

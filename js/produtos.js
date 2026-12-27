@@ -1,6 +1,6 @@
-// Produtos, preços (em reais) e tamanhos de EXEMPLO. Troque pelos seus pares.
-// Para usar uma foto, acrescente: foto: 'img/arquivo.jpg'
-const PRODUTOS = [
+// Produtos, preços (em reais) e tamanhos de EXEMPLO.
+// Só aparecem enquanto o banco de dados não estiver ligado em js/config.js.
+const PRODUTOS_EXEMPLO = [
   {
     "id": "lv-af1",
     "nome": "Air Force 1 Low",
@@ -8,6 +8,7 @@ const PRODUTOS = [
     "marca": "Nike",
     "cano": "baixo",
     "preco": 9800,
+    "destaque": true,
     "tamanhos": [
       "41",
       "42",
@@ -31,6 +32,7 @@ const PRODUTOS = [
     "marca": "Jordan",
     "cano": "alto",
     "preco": 11500,
+    "destaque": true,
     "tamanhos": [
       "42",
       "44"
@@ -53,6 +55,7 @@ const PRODUTOS = [
     "marca": "Jordan",
     "cano": "baixo",
     "preco": 2100,
+    "destaque": true,
     "tamanhos": [
       "39",
       "40",
@@ -101,6 +104,7 @@ const PRODUTOS = [
     "marca": "Nike",
     "cano": "baixo",
     "preco": 2400,
+    "destaque": true,
     "tamanhos": [
       "41",
       "42",
@@ -124,6 +128,7 @@ const PRODUTOS = [
     "marca": "Nike",
     "cano": "baixo",
     "preco": 1900,
+    "destaque": true,
     "tamanhos": [
       "40",
       "41",
