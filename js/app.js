@@ -230,7 +230,7 @@ function telaInicio() {
     </section>
     <section class="secao encomenda"><h2>Procura um par específico?</h2><p>Diga o modelo, a colab e o seu tamanho.</p><a class="botao" href="#/pagina/contato">Fale com a gente</a></section>
     <section class="secao duas">
-      <div><h2>Sobre nós</h2><div class="sobre-imagem">${imagem(capa[0], capa[0].fotoSobre || capa[0].foto)}</div><p>Uma seleção de colabs entre grifes, artistas e marcas de tênis.</p><a class="botao" href="#/pagina/sobre">Conheça a ${escapar(CONFIG.marca)}</a></div>
+      <div><h2>Sobre nós</h2><div class="sobre-imagem">${imagem(capa[0])}</div><p>Uma seleção de colabs entre grifes, artistas e marcas de tênis.</p><a class="botao" href="#/pagina/sobre">Conheça a ${escapar(CONFIG.marca)}</a></div>
       <div><h2>Saiba antes</h2><p class="carta">${icone('carta')}<span>Aviso quando chega um par novo.<br>Poucos e-mails, só sobre colabs.</span></p>
         <form data-demonstracao><input type="email" required aria-label="Seu e-mail" placeholder="Seu e-mail"><button class="botao">Assinar</button><p role="status"></p></form></div>
     </section>
