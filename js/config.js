@@ -1,6 +1,6 @@
-// Nome e moeda da loja. Mude aqui e a troca vale para a loja inteira.
+// Nome que aparece no logo e na loja, e moeda. O projeto se chama Rarus Storie.
 const CONFIG = {
-  marca: 'Rarus Storie',
+  marca: 'Rarus',
   idioma: 'pt-BR',
   moeda: 'BRL'
 };
