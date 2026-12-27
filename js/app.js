@@ -1,5 +1,5 @@
 const FILTROS = ['Todos', 'Nike', 'Jordan', 'adidas', 'Cano alto', 'Cano baixo'];
-const CHAVE_SACOLA = 'loja-tenis-sacola';
+const CHAVE_SACOLA = 'rarustorie-sacola';
 const tela = document.getElementById('tela');
 const busca = document.getElementById('busca');
 

@@ -1,6 +1,6 @@
-# Loja de tênis raros
+# Rarustorie
 
-Prévia de uma loja virtual de tênis raros e colabs. O nome da marca ainda não foi escolhido, por isso o projeto usa um nome provisório e a loja mostra "SUA MARCA".
+Prévia de uma loja virtual de tênis raros e colabs.
 
 ## Como abrir
 

@@ -1,6 +1,6 @@
-// O nome da marca ainda não foi escolhido. Mude aqui e ele troca na loja inteira.
+// Nome e moeda da loja. Mude aqui e a troca vale para a loja inteira.
 const CONFIG = {
-  marca: 'SUA MARCA',
+  marca: 'Rarustorie',
   idioma: 'pt-BR',
   moeda: 'BRL'
 };
