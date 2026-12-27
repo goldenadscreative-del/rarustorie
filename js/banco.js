@@ -5,7 +5,7 @@ async function carregarProdutos() {
 
   const consulta = new URLSearchParams({
     select: [
-      'id,nome,colab,marca,cano,preco,precoAntigo:preco_antigo,descricao,fundo,cores,destaque',
+      'id,nome,colab,marca,cano,preco,precoAntigo:preco_antigo,descricao,fundo,cores',
       'foto,fotos,fotoCapa:foto_capa,fotoVitrine:foto_vitrine',
       'estoque(tamanho)'
     ].join(),
