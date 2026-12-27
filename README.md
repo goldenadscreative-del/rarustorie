@@ -16,13 +16,21 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso inst
 - Versão para celular
 - Ligação com o banco de dados, que passa a valer quando os dados do Supabase entram em `js/config.js`
 
-## O que ainda é exemplo
+## Antes de começar a vender
 
-- Os modelos, preços e tamanhos não são estoque real.
-- Os tênis são ilustrações, no lugar das fotos.
-- O desconto no Pix e as parcelas são exemplos.
-- O pagamento, a conta, o rastreio e os formulários não enviam nada.
-- Os textos entre colchetes, como autenticidade e contato, precisam ser escritos.
+Esta loja é uma vitrine: nada está à venda. Quem assumir o projeto precisa trocar ou completar:
+
+- [ ] Produtos, preços, tamanhos e estoque, que são exemplos
+- [ ] Desconto no Pix e número de parcelas, em `js/config.js`
+- [ ] Fotos: nem todas mostram o modelo exato. Troque por fotos próprias ou autorizadas e confira a licença das que ficarem
+- [ ] Contato, CNPJ, endereço e os textos entre colchetes
+- [ ] Políticas de envio, troca e privacidade, com revisão de um profissional
+- [ ] Forma de pagamento, que ainda não existe
+- [ ] Conta do cliente, rastreio e formulários, que ainda não enviam nada
+- [ ] Banco de dados, com um projeto próprio no Supabase
+- [ ] Autorização para vender e anunciar as marcas citadas
+
+Quando tudo estiver pronto, mude `previa` para `false` em `js/config.js`, para tirar o aviso "Site em construção". Para aparecer no Google, apague a linha `noindex` do `index.html` e o bloco `headers` do `vercel.json`.
 
 ## Onde mudar
 
@@ -32,7 +40,7 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso inst
 | Colabs do menu, banner principal e página inicial | `js/menu.js` |
 | Textos de ajuda e políticas | `js/paginas.js` |
 | Endereço e chave pública do banco | `js/config.js` |
-| Tênis, preços e tamanhos de exemplo | `js/produtos.js` |
+| Tênis, preços, fotos e tamanhos de exemplo | `js/produtos.js` |
 | Tabelas do banco | `banco/criar-banco.sql` |
 | Cores e letras | `css/estilo.css` |
 | Imagem da página Sobre | `img/sobre-2400.jpg` e `img/sobre-1200.jpg` |
@@ -56,6 +64,6 @@ Depois de ligado, os produtos são editados no **Table Editor** do Supabase:
 
 ## Fotos
 
-Para usar uma foto, crie a pasta `img`, coloque o arquivo nela e escreva `img/arquivo.jpg` no campo `foto` do produto. Use fotos suas, porque as fotos e os logos das marcas são protegidos.
+Para usar uma foto, coloque o arquivo na pasta `img` e escreva `img/arquivo.jpg` no campo `foto` do produto. Use fotos suas, porque as fotos e os logos das marcas são protegidos.
 
 A página do tênis sempre mostra quatro imagens. Para usar quatro fotos diferentes, coloque os endereços na lista `fotos`. Com menos de quatro, a loja completa com detalhes da primeira.
