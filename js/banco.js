@@ -1,7 +1,7 @@
 // Busca os produtos no Supabase. Sem banco configurado em js/config.js, usa os de exemplo.
 async function carregarProdutos() {
   const { url, chave } = CONFIG.banco;
-  if (!url || !chave) return PRODUTOS_EXEMPLO;
+  if (!url || !chave) return comFotos(PRODUTOS_EXEMPLO);
 
   const consulta = new URLSearchParams({
     select: [
@@ -18,5 +18,5 @@ async function carregarProdutos() {
   if (!resposta.ok) throw new Error(`O banco respondeu ${resposta.status}: ${await resposta.text()}`);
 
   const produtos = await resposta.json();
-  return produtos.map(({ estoque, ...p }) => ({ ...p, foto: p.foto || p.fotos?.[0], tamanhos: estoque.map((e) => e.tamanho) }));
+  return comFotos(produtos.map(({ estoque, ...p }) => ({ ...p, foto: p.foto || p.fotos?.[0], tamanhos: estoque.map((e) => e.tamanho) })));
 }

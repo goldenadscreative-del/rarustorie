@@ -1,0 +1,10 @@
+{
+  "name": "rarustorie",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prévia de uma loja virtual de tênis raros e colabs",
+  "scripts": {
+    "dev": "node servidor.js",
+    "start": "node servidor.js"
+  }
+}

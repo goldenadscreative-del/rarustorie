@@ -4,7 +4,7 @@ Prévia de uma loja virtual de colabs raras e edições limitadas, para o mercad
 
 ## Como abrir
 
-Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso instalar nada.
+Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso instalar nada. Quem tem o Node.js também pode usar `npm run dev`.
 
 ## O que já funciona
 
@@ -19,7 +19,7 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso inst
 ## O que ainda é exemplo
 
 - Os modelos, preços e tamanhos não são estoque real.
-- Os tênis são ilustrações, no lugar das fotos.
+- Muitas fotos são de um modelo parecido. A lista está em `PARECIDAS`, no arquivo `js/fotos.js`, e precisa ser trocada antes de vender.
 - O desconto no Pix e as parcelas são exemplos.
 - O pagamento, a conta, o rastreio e os formulários não enviam nada.
 - Os textos entre colchetes, como autenticidade e contato, precisam ser escritos.
@@ -33,6 +33,7 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso inst
 | Textos de ajuda e políticas | `js/paginas.js` |
 | Endereço e chave pública do banco | `js/config.js` |
 | Tênis, preços e tamanhos de exemplo | `js/produtos.js` |
+| Fotos dos tênis e créditos | `fotos` e `js/fotos.js` |
 | Tabelas do banco | `banco/criar-banco.sql` |
 | Cores e letras | `css/estilo.css` |
 | Ilustração do banner da página Sobre | `js/showroom.js` |
