@@ -35,7 +35,7 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso inst
 | Tênis, preços e tamanhos de exemplo | `js/produtos.js` |
 | Tabelas do banco | `banco/criar-banco.sql` |
 | Cores e letras | `css/estilo.css` |
-| Ilustração do banner da página Sobre | `js/showroom.js` |
+| Imagem da página Sobre | `img/sobre-2400.jpg` e `img/sobre-1200.jpg` |
 | Telas da loja | `js/app.js` |
 
 ## Banco de dados (Supabase)

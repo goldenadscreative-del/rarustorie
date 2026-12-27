@@ -84,7 +84,7 @@ function montarMoldura() {
   document.title = `${CONFIG.marca} | Colabs e edições limitadas`;
   el('padroes').innerHTML = PADROES_SVG;
   el('topo').innerHTML = `
-    ${CONFIG.previa ? '<p>Prévia: produtos, preços e condições são exemplos</p>' : ''}
+    ${CONFIG.previa ? '<p>Site em construção: fotos e preços são exemplos</p>' : ''}
     <div><a href="#/pagina/rastreio">Acompanhe seu pedido</a><a href="#/pagina/ajuda">Ajuda</a><a href="#/pagina/conta">Entrar</a>${linkRede()}</div>`;
   el('cabecalho').innerHTML = `
     <div class="caixa">
@@ -193,12 +193,10 @@ function fecharGaveta() {
 
 const cabecaSecao = (titulo, texto, link = '') => `<div class="cabeca"><div><h2>${titulo}</h2>${texto ? `<p>${texto}</p>` : ''}</div>${link ? `<a class="botao contorno" href="${link}">Ver mais</a>` : ''}</div>`;
 
-// "fotoIlustrativa" marca a foto de um tênis parecido, que aparece sempre com um aviso.
 function slide(p) {
   const foto = p.fotoCapa || p.foto;
   return `<article class="slide" style="background-color:${escapar(p.fundo)}">
     <div class="slide-imagem${foto ? ' com-foto' : ''}">${imagem(p, foto)}</div>
-    ${foto && p.fotoIlustrativa ? '<span class="aviso-foto">Foto ilustrativa</span>' : ''}
     <div class="slide-texto"><h2>${escapar(p.colab || p.marca)}</h2><p>${escapar(p.nome)}</p><a class="botao" href="#/tenis/${escapar(p.id)}">Ver o par</a></div>
   </article>`;
 }
@@ -381,7 +379,7 @@ function telaProduto(p) {
 function telaPagina(pagina) {
   const c = CONFIG.contato;
   if (pagina.historia) {
-    tela.innerHTML = `<div class="banner">${desenharShowroom(PRODUTOS)}</div>
+    tela.innerHTML = `<div class="banner"><img src="img/sobre-2400.jpg" srcset="img/sobre-1200.jpg 1200w, img/sobre-2400.jpg 2400w" sizes="(max-width: 760px) 125vw, 100vw" width="2400" height="1050" alt="Showroom com uma estante de tênis iluminada, sofá vinho, mesa de mármore e o nome Rarus na parede"></div>
       <article class="historia"><h1>${escapar(pagina.titulo)}</h1>
         ${pagina.historia.map((t) => (t.startsWith('!') ? `<p class="frase">${escapar(t.slice(1))}</p>` : `<p>${escapar(t)}</p>`)).join('')}
         <a class="botao" href="#/colecao/todos">Ver as colabs</a></article>`;

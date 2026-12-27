@@ -4,7 +4,7 @@ const CONFIG = {
   idioma: 'pt-BR',
   moeda: 'BRL',
 
-  // Mostra a tarja de prévia no topo. Mude para false quando os produtos forem reais.
+  // Mostra o aviso "Site em construção" no topo. Mude para false quando os produtos forem reais.
   previa: true,
 
   // Condições de EXEMPLO. Confirme com o seu meio de pagamento antes de vender.
