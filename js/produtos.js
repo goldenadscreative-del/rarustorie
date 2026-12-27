@@ -3,6 +3,257 @@
 // precoAntigo é opcional: só use se o par já foi vendido por esse preço.
 const PRODUTOS_EXEMPLO = [
   {
+    "id": "air-yeezy",
+    "nome": "Air Yeezy “Net Tan”",
+    "colab": "Nike x Kanye West",
+    "marca": "Nike",
+    "cano": "alto",
+    "preco": 24900,
+    "destaque": true,
+    "tamanhos": [
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#eee3d3",
+    "cores": {
+      "base": "#c9a27a",
+      "reforco": "#b98d63",
+      "detalhe": "#d8c7ad",
+      "cadarco": "#c9b79a",
+      "sola": "#eef0e2",
+      "solado": "#8b8a88",
+      "textura": "#d8c7ad"
+    }
+  },
+  {
+    "id": "mca-af1",
+    "nome": "Air Force 1 Low “MCA”",
+    "colab": "Nike x Off-White",
+    "marca": "Nike",
+    "cano": "baixo",
+    "preco": 19800,
+    "destaque": true,
+    "tamanhos": [
+      "41",
+      "42"
+    ],
+    "fundo": "#dbe6f4",
+    "cores": {
+      "base": "#7fa6d9",
+      "reforco": "#7fa6d9",
+      "detalhe": "#8db1e0",
+      "cadarco": "#ffffff",
+      "sola": "#7fa6d9",
+      "solado": "#6b93c8",
+      "textura": "#c3c7cb"
+    }
+  },
+  {
+    "id": "nike-mag",
+    "nome": "Mag",
+    "colab": "Nike x De Volta para o Futuro",
+    "marca": "Nike",
+    "cano": "alto",
+    "preco": 189000,
+    "destaque": true,
+    "tamanhos": [
+      "42"
+    ],
+    "fundo": "#dde6e8",
+    "cores": {
+      "base": "#a7a59f",
+      "reforco": "#8f8e8a",
+      "detalhe": "#b9b7b0",
+      "cadarco": "#d9d8d2",
+      "sola": "#8d8f8c",
+      "solado": "#5f7f86",
+      "textura": "#9b9a94"
+    }
+  },
+  {
+    "id": "skepta-97",
+    "nome": "Air Max 97 Ultra",
+    "colab": "Nike x Skepta",
+    "marca": "Nike",
+    "cano": "baixo",
+    "preco": 3900,
+    "tamanhos": [
+      "40",
+      "41",
+      "43"
+    ],
+    "fundo": "#efddd6",
+    "cores": {
+      "base": "#b9705f",
+      "reforco": "#3b3f52",
+      "detalhe": "#1d1d20",
+      "cadarco": "#1d1d20",
+      "sola": "#1d1d20",
+      "solado": "#2a2a2c",
+      "textura": "#8a9a4a"
+    }
+  },
+  {
+    "id": "cojp-aj1",
+    "nome": "Air Jordan 1 High “CO.JP”",
+    "colab": "Edição Japão",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 4900,
+    "tamanhos": [
+      "40",
+      "42",
+      "43"
+    ],
+    "fundo": "#e6e9ec",
+    "cores": {
+      "base": "#d9dcdf",
+      "reforco": "#b4b9be",
+      "detalhe": "#c8ccd0",
+      "cadarco": "#e6e8ea",
+      "sola": "#ffffff",
+      "solado": "#b4b9be",
+      "textura": "#eceeef"
+    }
+  },
+  {
+    "id": "supreme-blazer",
+    "nome": "SB Blazer",
+    "colab": "Nike x Supreme",
+    "marca": "Nike",
+    "cano": "alto",
+    "preco": 6900,
+    "tamanhos": [
+      "41",
+      "42"
+    ],
+    "fundo": "#f0d6d6",
+    "cores": {
+      "base": "#a3202a",
+      "reforco": "#a3202a",
+      "detalhe": "#8c1a23",
+      "cadarco": "#1b1b1d",
+      "sola": "#f1ece0",
+      "solado": "#d9d2c2",
+      "textura": "#23242b"
+    }
+  },
+  {
+    "id": "afew-koi",
+    "nome": "Gel-Lyte III “Koi”",
+    "colab": "Asics x Afew",
+    "marca": "Asics",
+    "cano": "baixo",
+    "preco": 5900,
+    "tamanhos": [
+      "41",
+      "43"
+    ],
+    "fundo": "#eee6d8",
+    "cores": {
+      "base": "#e6e6e4",
+      "reforco": "#a3202c",
+      "detalhe": "#f2f2f0",
+      "cadarco": "#ffffff",
+      "sola": "#ffffff",
+      "solado": "#2a2a2c",
+      "textura": "#1b1b1d"
+    }
+  },
+  {
+    "id": "nigo-preto",
+    "nome": "Superstar “Bearfoot” preto",
+    "colab": "adidas x Nigo",
+    "marca": "adidas",
+    "cano": "baixo",
+    "preco": 2900,
+    "tamanhos": [
+      "39",
+      "40",
+      "41",
+      "42"
+    ],
+    "fundo": "#e4e3e0",
+    "cores": {
+      "base": "#1b1b1d",
+      "reforco": "#1b1b1d",
+      "detalhe": "#1b1b1d",
+      "cadarco": "#ffffff",
+      "sola": "#ffffff",
+      "solado": "#e9e9e7",
+      "textura": "#ffffff"
+    }
+  },
+  {
+    "id": "don-af1",
+    "nome": "Air Force 1 High",
+    "colab": "Nike x Just Don",
+    "marca": "Nike",
+    "cano": "alto",
+    "preco": 3400,
+    "tamanhos": [
+      "41",
+      "42",
+      "44"
+    ],
+    "fundo": "#dfe5ea",
+    "cores": {
+      "base": "#ffffff",
+      "reforco": "#f4f4f2",
+      "detalhe": "#ffffff",
+      "cadarco": "#ffffff",
+      "sola": "#ffffff",
+      "solado": "#ececea",
+      "textura": "#efefec"
+    }
+  },
+  {
+    "id": "staple-dunk",
+    "nome": "SB Dunk Low “Pigeon”",
+    "colab": "Nike x Staple",
+    "marca": "Nike",
+    "cano": "baixo",
+    "preco": 12900,
+    "tamanhos": [
+      "42",
+      "43"
+    ],
+    "fundo": "#e6e4e8",
+    "cores": {
+      "base": "#a9a8ad",
+      "reforco": "#77767d",
+      "detalhe": "#d9d8da",
+      "cadarco": "#e9e8ea",
+      "sola": "#ffffff",
+      "solado": "#e27a5f",
+      "textura": "#c9c8cc"
+    }
+  },
+  {
+    "id": "nigo-branco",
+    "nome": "Superstar “Bearfoot” branco",
+    "colab": "adidas x Nigo",
+    "marca": "adidas",
+    "cano": "baixo",
+    "preco": 2900,
+    "tamanhos": [
+      "38",
+      "39",
+      "40"
+    ],
+    "fundo": "#e8e4dc",
+    "cores": {
+      "base": "#ffffff",
+      "reforco": "#f4f4f2",
+      "detalhe": "#ffffff",
+      "cadarco": "#ffffff",
+      "sola": "#ffffff",
+      "solado": "#ececea",
+      "textura": "#1b1b1d"
+    }
+  },
+  {
     "id": "ye-red",
     "nome": "Air Yeezy 2 “Red October”",
     "colab": "Nike x Kanye West",

@@ -2,8 +2,8 @@
 // Grupos com "marca" mostram só os tênis dessa marca, que precisa ter o mesmo nome no banco de dados.
 const COLABS_MENU = [
   { nome: 'Grifes', itens: ['Louis Vuitton', 'Dior', 'Off-White', 'Gucci', 'Prada', 'Miu Miu', 'Loewe', 'Maison Margiela', 'Tiffany & Co.'] },
-  { nome: 'Artistas e criadores', itens: ['Kanye West', 'Travis Scott', 'Fragment', 'Wales Bonner', 'A Ma Maniére', 'Joe Freshgoods', 'Cecilie Bahnsen'] },
-  { nome: 'Nike', marca: 'Nike', itens: ['Air Yeezy', 'Air Force 1', 'SB Dunk'] },
+  { nome: 'Artistas e criadores', itens: ['Kanye West', 'Travis Scott', 'Fragment', 'Wales Bonner', 'A Ma Maniére', 'Joe Freshgoods', 'Cecilie Bahnsen', 'Supreme', 'Skepta', 'Nigo', 'Staple'] },
+  { nome: 'Nike', marca: 'Nike', itens: ['Air Yeezy', 'Air Force 1', 'Air Max', 'SB Dunk', 'Mag'] },
   { nome: 'Air Jordan', marca: 'Jordan', itens: ['Air Jordan 1 High', 'Air Jordan 1 Low', 'Air Jordan 4', 'Air Jordan 6'] },
   { nome: 'Adidas', marca: 'adidas', itens: ['Gazelle', 'Samba', 'Superstar'] },
   { nome: 'Outras marcas', itens: ['New Balance', 'Asics', 'Salomon', 'On'] }
@@ -16,7 +16,7 @@ const COLABS_VITRINE = ['Louis Vuitton', 'Kanye West', 'Dior', 'Travis Scott', '
 const COLAB_DESTAQUE = {
   nome: 'Kanye West',
   titulo: 'Nike x Kanye West',
-  texto: 'O Air Yeezy 2 “Red October” saiu em 2014 e foi o último tênis da parceria.'
+  texto: 'Do primeiro Air Yeezy, em 2009, ao “Red October”, em 2014.'
 };
 
 const ACESSORIOS_MENU = ['Meias', 'Ecobags', 'Chaveiros'];
