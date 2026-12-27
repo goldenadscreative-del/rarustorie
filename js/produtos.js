@@ -3,13 +3,35 @@
 // precoAntigo é opcional: só use se o par já foi vendido por esse preço.
 const PRODUTOS_EXEMPLO = [
   {
+    "id": "ye-red",
+    "nome": "Air Yeezy 2 “Red October”",
+    "colab": "Nike x Kanye West",
+    "marca": "Nike",
+    "cano": "alto",
+    "preco": 78000,
+    "destaque": true,
+    "tamanhos": [
+      "41",
+      "42"
+    ],
+    "fundo": "#f0d3d0",
+    "cores": {
+      "base": "#c4161c",
+      "reforco": "#a80f16",
+      "detalhe": "#c4161c",
+      "cadarco": "#d8232a",
+      "sola": "#c4161c",
+      "solado": "#a80f16",
+      "textura": "#8f0c12"
+    }
+  },
+  {
     "id": "lv-af1",
     "nome": "Air Force 1 Low",
     "colab": "Nike x Louis Vuitton",
     "marca": "Nike",
     "cano": "baixo",
-    "preco": 9800,
-    "precoAntigo": 11400,
+    "preco": 48000,
     "destaque": true,
     "tamanhos": [
       "41",
@@ -33,7 +55,7 @@ const PRODUTOS_EXEMPLO = [
     "colab": "Jordan x Dior",
     "marca": "Jordan",
     "cano": "alto",
-    "preco": 11500,
+    "preco": 65000,
     "destaque": true,
     "tamanhos": [
       "42",
@@ -51,14 +73,35 @@ const PRODUTOS_EXEMPLO = [
     }
   },
   {
+    "id": "ow-aj1",
+    "nome": "Air Jordan 1 “Chicago”",
+    "colab": "Jordan x Off-White",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 42000,
+    "tamanhos": [
+      "40",
+      "42",
+      "43"
+    ],
+    "fundo": "#f3d5d2",
+    "cores": {
+      "base": "#ffffff",
+      "reforco": "#c8202c",
+      "detalhe": "#ffffff",
+      "cadarco": "#ffffff",
+      "sola": "#ffffff",
+      "solado": "#c8202c",
+      "textura": "#15151a"
+    }
+  },
+  {
     "id": "ts-aj1",
     "nome": "Air Jordan 1 Low",
     "colab": "Jordan x Travis Scott",
     "marca": "Jordan",
     "cano": "baixo",
-    "preco": 2100,
-    "precoAntigo": 2450,
-    "destaque": true,
+    "preco": 12000,
     "tamanhos": [
       "39",
       "40",
@@ -78,51 +121,47 @@ const PRODUTOS_EXEMPLO = [
     }
   },
   {
-    "id": "ow-aj1",
-    "nome": "Air Jordan 1 “Chicago”",
-    "colab": "Jordan x Off-White",
-    "marca": "Jordan",
+    "id": "lv-don",
+    "nome": "Don",
+    "colab": "Louis Vuitton x Kanye West",
+    "marca": "Louis Vuitton",
     "cano": "alto",
-    "preco": 7900,
+    "preco": 45000,
     "tamanhos": [
-      "40",
-      "42",
+      "41",
       "43"
     ],
-    "fundo": "#f3d5d2",
+    "fundo": "#eadfd3",
     "cores": {
-      "base": "#ffffff",
-      "reforco": "#c8202c",
-      "detalhe": "#ffffff",
+      "base": "#efe6d8",
+      "reforco": "#b08a5e",
+      "detalhe": "#efe6d8",
       "cadarco": "#ffffff",
       "sola": "#ffffff",
-      "solado": "#c8202c",
-      "textura": "#15151a"
+      "solado": "#b08a5e",
+      "textura": "#e3d3bb"
     }
   },
   {
-    "id": "bj-dunk",
-    "nome": "SB Dunk Low “Chunky Dunky”",
-    "colab": "Nike x Ben & Jerry’s",
+    "id": "ye-zen",
+    "nome": "Air Yeezy 1 “Zen Grey”",
+    "colab": "Nike x Kanye West",
     "marca": "Nike",
-    "cano": "baixo",
-    "preco": 2400,
-    "precoAntigo": 2800,
-    "destaque": true,
+    "cano": "alto",
+    "preco": 35000,
     "tamanhos": [
-      "41",
       "42",
-      "44"
+      "43"
     ],
-    "fundo": "#cfe8f5",
+    "fundo": "#e4e2dd",
     "cores": {
-      "base": "#ffffff",
-      "reforco": "#3aa0d8",
-      "detalhe": "#f7c92e",
-      "cadarco": "#ffffff",
-      "sola": "#ffffff",
-      "solado": "#5ea83c",
-      "textura": "url(#pcow)"
+      "base": "#b9b6ae",
+      "reforco": "#8f8c86",
+      "detalhe": "#d6d3cb",
+      "cadarco": "#e9e6de",
+      "sola": "#e9e6de",
+      "solado": "#f0b7bd",
+      "textura": "#77746f"
     }
   },
   {
@@ -131,9 +170,7 @@ const PRODUTOS_EXEMPLO = [
     "colab": "Nike x Tiffany & Co.",
     "marca": "Nike",
     "cano": "baixo",
-    "preco": 1900,
-    "precoAntigo": 2190,
-    "destaque": true,
+    "preco": 9500,
     "tamanhos": [
       "40",
       "41",
@@ -152,13 +189,58 @@ const PRODUTOS_EXEMPLO = [
     }
   },
   {
+    "id": "ts-frag",
+    "nome": "Air Jordan 1 High",
+    "colab": "Jordan x Travis Scott x Fragment",
+    "marca": "Jordan",
+    "cano": "alto",
+    "preco": 24000,
+    "tamanhos": [
+      "40",
+      "42",
+      "44"
+    ],
+    "fundo": "#d6dff0",
+    "cores": {
+      "base": "#ffffff",
+      "reforco": "#1f4fa3",
+      "detalhe": "#17171a",
+      "cadarco": "#ffffff",
+      "sola": "#f6f1e4",
+      "solado": "#1f4fa3",
+      "textura": "#17171a"
+    }
+  },
+  {
+    "id": "bj-dunk",
+    "nome": "SB Dunk Low “Chunky Dunky”",
+    "colab": "Nike x Ben & Jerry’s",
+    "marca": "Nike",
+    "cano": "baixo",
+    "preco": 15000,
+    "tamanhos": [
+      "41",
+      "42",
+      "44"
+    ],
+    "fundo": "#cfe8f5",
+    "cores": {
+      "base": "#ffffff",
+      "reforco": "#3aa0d8",
+      "detalhe": "#f7c92e",
+      "cadarco": "#ffffff",
+      "sola": "#ffffff",
+      "solado": "#5ea83c",
+      "textura": "url(#pcow)"
+    }
+  },
+  {
     "id": "gucci-gaz",
     "nome": "Gazelle",
     "colab": "adidas x Gucci",
     "marca": "adidas",
     "cano": "baixo",
-    "preco": 1350,
-    "precoAntigo": 1590,
+    "preco": 7500,
     "tamanhos": [
       "38",
       "39",
@@ -182,7 +264,7 @@ const PRODUTOS_EXEMPLO = [
     "colab": "adidas x Prada",
     "marca": "adidas",
     "cano": "baixo",
-    "preco": 890,
+    "preco": 6900,
     "tamanhos": [
       "39",
       "41",
@@ -199,55 +281,6 @@ const PRODUTOS_EXEMPLO = [
       "sola": "#ffffff",
       "solado": "#dcdcdc",
       "textura": "#17171a"
-    }
-  },
-  {
-    "id": "ald-550",
-    "nome": "550",
-    "colab": "New Balance x Aimé Leon Dore",
-    "marca": "New Balance",
-    "cano": "baixo",
-    "preco": 1490,
-    "precoAntigo": 1690,
-    "tamanhos": [
-      "38",
-      "39",
-      "41",
-      "42"
-    ],
-    "fundo": "#e4e9e2",
-    "cores": {
-      "base": "#fbfaf5",
-      "reforco": "#e6e4da",
-      "detalhe": "#1f6b4a",
-      "cadarco": "#ffffff",
-      "sola": "#f6f2e6",
-      "solado": "#1f6b4a",
-      "textura": "#d9e4dc"
-    }
-  },
-  {
-    "id": "jjj-kayano",
-    "nome": "Gel-Kayano 14",
-    "colab": "Asics x JJJJound",
-    "marca": "Asics",
-    "cano": "baixo",
-    "preco": 1790,
-    "tamanhos": [
-      "40",
-      "41",
-      "43",
-      "44"
-    ],
-    "fundo": "#e3e6ea",
-    "cores": {
-      "base": "#eef0f1",
-      "reforco": "#b8bec4",
-      "detalhe": "#d5d9dc",
-      "cadarco": "#ffffff",
-      "sola": "#ffffff",
-      "solado": "#3c4248",
-      "textura": "url(#pdot)"
     }
   }
 ];

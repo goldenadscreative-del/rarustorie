@@ -2,7 +2,7 @@
 const PAGINAS = {
   sobre: {
     titulo: `Sobre a ${CONFIG.marca}`,
-    texto: ['Tênis raros, colabs e edições limitadas, escolhidos para quem coleciona e para quem quer usar um par diferente.', '[Conte aqui a história da loja: quem é você, como começou e como encontra os pares.]']
+    texto: [`A ${CONFIG.marca} reúne colabs e edições limitadas para o mercado de luxo brasileiro: pares criados por grifes, artistas e marcas de tênis, que saíram em pouca quantidade.`, 'Modelos comuns, que estão em qualquer loja, não entram na seleção.', '[Conte aqui a história da loja: quem é você, como começou e como encontra os pares.]']
   },
   ajuda: {
     titulo: 'Perguntas frequentes',

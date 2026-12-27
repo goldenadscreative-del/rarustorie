@@ -1,6 +1,6 @@
 # Rarus Storie
 
-Prévia de uma loja virtual de tênis raros e colabs.
+Prévia de uma loja virtual de colabs raras e edições limitadas, para o mercado de luxo brasileiro.
 
 ## Como abrir
 
@@ -8,8 +8,8 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso inst
 
 ## O que já funciona
 
-- Menu por marca e modelo, busca, filtros e ordenação
-- Página inicial com mais vendidos, marcas e lançamentos
+- Menu por grife, artista e marca, busca, filtros e ordenação
+- Página inicial com os mais raros, as colabs e as novidades
 - Página do tênis com escolha de tamanho e preço no Pix
 - Carrinho e lista de desejos, que continuam salvos no navegador da pessoa
 - Páginas de ajuda, contato e políticas
@@ -20,7 +20,7 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso inst
 
 - Os modelos, preços e tamanhos não são estoque real.
 - Os tênis são ilustrações, no lugar das fotos.
-- O desconto no Pix, as parcelas e os preços antigos são exemplos.
+- O desconto no Pix e as parcelas são exemplos.
 - O pagamento, a conta, o rastreio e os formulários não enviam nada.
 - Os textos entre colchetes, como autenticidade e contato, precisam ser escritos.
 
@@ -29,7 +29,7 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso inst
 | O que | Arquivo |
 |---|---|
 | Nome da marca, moeda, Pix, parcelas e contato | `js/config.js` |
-| Marcas e modelos do menu | `js/menu.js` |
+| Colabs do menu e da página inicial | `js/menu.js` |
 | Textos de ajuda e políticas | `js/paginas.js` |
 | Endereço e chave pública do banco | `js/config.js` |
 | Tênis, preços e tamanhos de exemplo | `js/produtos.js` |

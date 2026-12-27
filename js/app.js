@@ -1,8 +1,7 @@
 const CHAVES = { carrinho: 'rarustorie-sacola', favoritos: 'rarustorie-favoritos' };
 const POR_PAGINA = 20;
 const ORDENS = {
-  relevantes: ['Mais relevantes', null],
-  vendidos: ['Mais vendidos', null],
+  selecao: ['Seleção da loja', null],
   az: ['Ordem alfabética, A–Z', (a, b) => nomeCompleto(a).localeCompare(nomeCompleto(b), CONFIG.idioma)],
   za: ['Ordem alfabética, Z–A', (a, b) => nomeCompleto(b).localeCompare(nomeCompleto(a), CONFIG.idioma)],
   menor: ['Preço, ordem crescente', (a, b) => a.preco - b.preco],
@@ -23,7 +22,7 @@ let PRODUTOS = [];
 let carrinho = [];
 let favoritos = [];
 let filtros = {};
-let ordem = 'vendidos';
+let ordem = 'selecao';
 let abriuGaveta = null;
 
 function escapar(texto) {
@@ -55,8 +54,7 @@ const coracao = (p) => {
 };
 
 const precos = (p) => `
-  <p class="preco"><strong>${preco(p.preco)}</strong>${p.precoAntigo > p.preco ? ` <s><span class="oculto">Preço anterior: </span>${preco(p.precoAntigo)}</s>` : ''}</p>
-  <p class="pix">${preco(noPix(p.preco))} no Pix</p>`;
+  <p class="preco"><strong>${preco(p.preco)}</strong>${p.precoAntigo > p.preco ? ` <s><span class="oculto">Preço anterior: </span>${preco(p.precoAntigo)}</s>` : ''}</p>`;
 
 const cartao = (p) => `
   <article class="cartao">
@@ -65,7 +63,7 @@ const cartao = (p) => `
       ${p.precoAntigo > p.preco ? `<span class="selo">${Math.round((1 - p.preco / p.precoAntigo) * 100)}% OFF</span>` : ''}
       ${coracao(p)}
     </div>
-    <h3><a href="#/tenis/${escapar(p.id)}">${escapar(nomeCompleto(p))}</a></h3>
+    <h3><a href="#/tenis/${escapar(p.id)}"><strong>${escapar(p.colab || p.marca)}</strong> ${escapar(p.nome)}</a></h3>
     ${precos(p)}
   </article>`;
 
@@ -83,7 +81,7 @@ const linkRede = () => (CONFIG.contato.instagram
 // Cabeçalho, rodapé e barra do celular -------------------------------------
 
 function montarMoldura() {
-  document.title = `${CONFIG.marca} | Tênis raros`;
+  document.title = `${CONFIG.marca} | Colabs e edições limitadas`;
   el('padroes').innerHTML = PADROES_SVG;
   el('topo').innerHTML = `
     ${CONFIG.previa ? '<p>Prévia: produtos, preços e condições são exemplos</p>' : ''}
@@ -94,9 +92,9 @@ function montarMoldura() {
       <a class="logo" href="#/">${escapar(CONFIG.marca)}</a>
       <nav class="so-computador" aria-label="Principal">
         <a href="#/colecao/novidades">Novidades</a>
-        <div class="com-painel"><a href="#/colecao/todos">Tênis</a><button aria-expanded="false" aria-controls="painel-tenis" aria-label="Abrir o menu Tênis">${icone('baixo')}</button>
-          <div class="painel" id="painel-tenis">${MARCAS_MENU.map((m) => `
-            <div><a href="#/colecao/${slug(m.nome)}"><strong>${m.nome}</strong></a>${m.modelos.map((x) => `<a href="#/colecao/${slug(x)}">${x}</a>`).join('')}</div>`).join('')}</div></div>
+        <div class="com-painel"><a href="#/colecao/todos">Colabs</a><button aria-expanded="false" aria-controls="painel-colabs" aria-label="Abrir o menu Colabs">${icone('baixo')}</button>
+          <div class="painel" id="painel-colabs">${COLABS_MENU.map((m) => `
+            <div><a href="#/colecao/${slug(m.nome)}"><strong>${m.nome}</strong></a>${m.itens.map((x) => `<a href="#/colecao/${slug(x)}">${x}</a>`).join('')}</div>`).join('')}</div></div>
         <a href="#/pagina/sobre">Sobre a ${escapar(CONFIG.marca)}</a>
         <div class="com-painel pequeno"><a href="#/colecao/acessorios">${escapar(CONFIG.marca)}</a><button aria-expanded="false" aria-controls="painel-marca" aria-label="Abrir o menu ${escapar(CONFIG.marca)}">${icone('baixo')}</button>
           <div class="painel" id="painel-marca">${ACESSORIOS_MENU.map((a) => `<a href="#/colecao/${slug(a)}">${a}</a>`).join('')}</div></div>
@@ -111,7 +109,7 @@ function montarMoldura() {
     </div>`;
   el('barra').innerHTML = `
     <a href="#/" aria-label="Início">${icone('casa')}</a>
-    <a href="#/colecao/todos" aria-label="Todos os tênis">${icone('grade')}</a>
+    <a href="#/colecao/todos" aria-label="Todas as colabs">${icone('grade')}</a>
     <button data-abrir="carrinho" aria-label="Abrir carrinho">${icone('carrinho')}<span class="contador"></span></button>
     <button data-abrir="busca" aria-label="Procurar">${icone('busca')}</button>`;
   const c = CONFIG.contato;
@@ -120,9 +118,9 @@ function montarMoldura() {
     <span class="logo">${escapar(CONFIG.marca)}</span>
     <div class="colunas">
       <div><h2>Formas de pagamento</h2><p>Escolha na hora de finalizar a compra.</p><p class="meios">${['Pix', 'Visa', 'Mastercard', 'Elo', 'Amex'].map((m) => `<span>${m}</span>`).join('')}</p></div>
-      ${coluna(escapar(CONFIG.marca), [[`Sobre a ${escapar(CONFIG.marca)}`, 'pagina/sobre'], ['Fale conosco', 'pagina/contato'], ['Meus pedidos', 'pagina/rastreio'], ['Minha conta', 'pagina/conta'], ['Todos os tênis', 'colecao/todos']])}
+      ${coluna(escapar(CONFIG.marca), [[`Sobre a ${escapar(CONFIG.marca)}`, 'pagina/sobre'], ['Fale conosco', 'pagina/contato'], ['Meus pedidos', 'pagina/rastreio'], ['Minha conta', 'pagina/conta'], ['Todas as colabs', 'colecao/todos']])}
       ${coluna('Políticas', [['Aviso legal', 'pagina/aviso-legal'], ['Privacidade', 'pagina/privacidade'], ['Termos de serviço', 'pagina/termos'], ['Envio', 'pagina/envio'], ['Trocas e devoluções', 'pagina/trocas']])}
-      ${coluna('Marcas', ['Adidas', 'Air Jordan', 'New Balance', 'Nike', 'Onitsuka Tiger', 'On Running'].map((m) => [m, `colecao/${slug(m)}`]))}
+      ${coluna('Colabs', COLABS_VITRINE.map((m) => [m, `colecao/${slug(m)}`]))}
       <div><h2>Fale conosco</h2><p><strong>Horários:</strong> ${emBranco(c.horario)}</p><p><strong>WhatsApp:</strong> ${emBranco(c.whatsapp)}<br><strong>E-mail:</strong> ${emBranco(c.email)}</p><p>CNPJ: ${emBranco(c.cnpj)}<br>${emBranco(c.endereco)}</p>${linkRede()}</div>
     </div>
     <div class="pedido"><h2>Onde está o seu pedido?</h2><a class="botao contorno claro" href="#/pagina/rastreio">Acompanhar pedido</a></div>
@@ -140,8 +138,8 @@ const GAVETAS = {
     titulo: 'Menu', lado: 'esquerda', html: `
       <nav class="lista-menu">
         <a href="#/colecao/novidades">Novidades</a>
-        <details><summary>Tênis</summary><a href="#/colecao/todos">Ver todos</a>${MARCAS_MENU.map((m) => (m.modelos.length ? `
-          <details><summary>${m.nome}</summary><a href="#/colecao/${slug(m.nome)}">Ver tudo de ${m.nome}</a>${m.modelos.map((x) => `<a href="#/colecao/${slug(x)}">${x}</a>`).join('')}</details>` : `<a href="#/colecao/${slug(m.nome)}">${m.nome}</a>`)).join('')}</details>
+        <details><summary>Colabs</summary><a href="#/colecao/todos">Ver todos</a>${COLABS_MENU.map((m) => `
+          <details><summary>${m.nome}</summary><a href="#/colecao/${slug(m.nome)}">Ver tudo</a>${m.itens.map((x) => `<a href="#/colecao/${slug(x)}">${x}</a>`).join('')}</details>`).join('')}</details>
         <a href="#/pagina/sobre">Sobre a ${escapar(CONFIG.marca)}</a>
         <details><summary>${escapar(CONFIG.marca)}</summary>${ACESSORIOS_MENU.map((a) => `<a href="#/colecao/${slug(a)}">${a}</a>`).join('')}</details>
         <a href="#/favoritos">Lista de desejos</a><a href="#/pagina/conta">Minha conta</a><a href="#/pagina/rastreio">Acompanhe seu pedido</a><a href="#/pagina/ajuda">Ajuda</a>
@@ -154,7 +152,7 @@ const GAVETAS = {
           <div><strong>${escapar(nomeCompleto(p))}</strong><span>Tamanho ${escapar(i.tamanho)}</span><strong>${preco(p.preco)}</strong><button class="link" data-remover="${n}">Remover</button></div></div>`; }).join('')}</div>
       <div class="total"><p><span>Total</span><strong>${preco(somaCarrinho())}</strong></p><p class="pix">${preco(noPix(somaCarrinho()))} no Pix</p><p>Frete calculado no pagamento.</p>
         <button class="botao" data-finalizar>Finalizar compra</button><p role="status"></p></div>`
-      : '<p>Seu carrinho está vazio.</p><a class="botao" href="#/colecao/todos">Ver os tênis</a>' }),
+      : '<p>Seu carrinho está vazio.</p><a class="botao" href="#/colecao/todos">Ver as colabs</a>' }),
   filtro: () => {
     const base = produtosDaRota();
     const opcoes = (campo, valores) => valores.map((v) => `<label><input type="checkbox" name="${campo}" value="${escapar(v)}"${filtros[campo]?.includes(v) ? ' checked' : ''}> ${escapar(v)}</label>`).join('');
@@ -199,35 +197,41 @@ function telaInicio() {
   const destaques = PRODUTOS.filter((p) => p.destaque);
   const capa = destaques.length ? destaques : PRODUTOS;
   const abas = [...new Set(PRODUTOS.map((p) => p.marca))];
-  const vitrines = PRODUTOS.filter((p, i) => PRODUTOS.findIndex((x) => x.marca === p.marca) === i);
+  const parDa = (colab) => PRODUTOS.find(COLECOES[slug(colab)].filtro);
+  const vitrines = COLABS_VITRINE.map((nome) => ({ nome, p: parDa(nome) })).filter((v) => v.p);
+  const estrela = parDa(COLAB_DESTAQUE.nome);
   tela.innerHTML = `
     <section class="capa">
       <div class="cena">${capa.slice(0, 3).map((p) => `<div>${imagem(p, p.fotoCapa || p.foto)}</div>`).join('')}</div>
-      <div class="capa-texto"><h1>Raridade em cada passo.</h1><div><a class="botao contorno claro" href="#/colecao/todos">Ver os pares</a><a class="botao contorno claro" href="#/colecao/novidades">Ver lançamentos</a></div></div>
+      <div class="capa-texto"><h1>Raridade em cada passo.</h1><p>Colabs e edições limitadas que você não encontra nas lojas comuns.</p><div><a class="botao contorno claro" href="#/colecao/todos">Ver os pares</a><a class="botao contorno claro" href="#/colecao/novidades">Ver novidades</a></div></div>
     </section>
     <ul class="vantagens">
-      <li>${icone('cartao')}<div><strong>Pagamento facilitado</strong>${CONFIG.parcelas}x sem juros · ${CONFIG.descontoPix}% OFF no Pix</div></li>
+      <li>${icone('selo')}<div><strong>Só colabs e edições limitadas</strong>Escolhidas par a par</div></li>
       <li>${icone('caminhao')}<div><strong>Envio para todo o Brasil</strong>Com código de rastreio</div></li>
-      <li>${icone('troca')}<div><strong>Troca facilitada</strong>Até 7 dias após a entrega</div></li>
+      <li>${icone('cartao')}<div><strong>Pix ou cartão</strong>Em até ${CONFIG.parcelas}x sem juros</div></li>
     </ul>
     <section class="secao">
-      ${cabecaSecao('Mais vendidos', 'Os pares mais procurados da loja, separados por marca.', '#/colecao/mais-vendidos')}
+      ${cabecaSecao('A seleção', 'Pares de colab que saíram em pouca quantidade, escolhidos um a um.', '#/colecao/todos')}
       <div class="abas" role="group" aria-label="Marcas">${['Todas', ...abas].map((a, i) => `<button data-aba="${escapar(a)}" aria-pressed="${i === 0}">${escapar(a)}</button>`).join('')}</div>
-      <div class="grade quatro" id="mais-vendidos">${PRODUTOS.slice(0, 8).map(cartao).join('')}</div>
+      <div class="grade quatro" id="mais-raros">${PRODUTOS.slice(0, 8).map(cartao).join('')}</div>
     </section>
     <section class="secao">
-      ${cabecaSecao('As marcas do momento')}
-      ${carrossel('marcas', vitrines.map((p) => { const m = MARCAS_MENU.find((x) => x.marca === p.marca); return `
-        <a class="vitrine" style="background-color:${escapar(p.fundo)}" href="#/colecao/${slug(m ? m.nome : p.marca)}">${imagem(p, p.fotoVitrine || p.foto)}<span><strong>${escapar(m ? m.nome : p.marca)}</strong><small>Ver mais</small></span></a>`; }).join(''), 'vitrines')}
+      ${cabecaSecao('As colabs que fizeram história')}
+      ${carrossel('colabs', vitrines.map(({ nome, p }) => `
+        <a class="vitrine" style="background-color:${escapar(p.fundo)}" href="#/colecao/${slug(nome)}">${imagem(p, p.fotoVitrine || p.foto)}<span><strong>${nome}</strong><small>Ver pares</small></span></a>`).join(''), 'vitrines')}
     </section>
+    ${estrela ? `<section class="estrela">
+      <div class="estrela-imagem">${imagem(estrela)}</div>
+      <div><h2>${COLAB_DESTAQUE.titulo}</h2><p>${COLAB_DESTAQUE.texto}</p><a class="botao contorno claro" href="#/colecao/${slug(COLAB_DESTAQUE.nome)}">Ver a colab</a></div>
+    </section>` : ''}
     <section class="secao">
-      ${cabecaSecao('Lançamentos', 'Os pares que acabaram de chegar.', '#/colecao/novidades')}
+      ${cabecaSecao('Novidades', 'Os últimos pares que entraram na seleção.', '#/colecao/novidades')}
       ${carrossel('lancamentos', [...PRODUTOS].reverse().slice(0, 8).map(cartao).join(''))}
     </section>
-    <section class="secao avaliacoes"><h2>Avaliações dos clientes</h2><p>As avaliações aparecem aqui depois das primeiras vendas.</p></section>
+    <section class="secao encomenda"><h2>Procura um par específico?</h2><p>Diga o modelo, a colab e o seu tamanho.</p><a class="botao" href="#/pagina/contato">Fale com a gente</a></section>
     <section class="secao duas">
-      <div><h2>Sobre nós</h2><div class="sobre-imagem">${imagem(capa[0], capa[0].fotoSobre || capa[0].foto)}</div><p>Tênis raros e colabs, escolhidos par a par.</p><a class="botao" href="#/pagina/sobre">Conheça a ${escapar(CONFIG.marca)}</a></div>
-      <div><h2>Novidades, sem spam</h2><p class="carta">${icone('carta')}<span>Lançamentos em primeira mão.<br>Ofertas exclusivas.<br>Aviso de reposição.</span></p>
+      <div><h2>Sobre nós</h2><div class="sobre-imagem">${imagem(capa[0], capa[0].fotoSobre || capa[0].foto)}</div><p>Uma seleção de colabs entre grifes, artistas e marcas de tênis.</p><a class="botao" href="#/pagina/sobre">Conheça a ${escapar(CONFIG.marca)}</a></div>
+      <div><h2>Saiba antes</h2><p class="carta">${icone('carta')}<span>Aviso quando chega um par novo.<br>Poucos e-mails, só sobre colabs.</span></p>
         <form data-demonstracao><input type="email" required aria-label="Seu e-mail" placeholder="Seu e-mail"><button class="botao">Assinar</button><p role="status"></p></form></div>
     </section>
     <ul class="garantias">
@@ -263,7 +267,7 @@ function telaLista(titulo, visiveis = POR_PAGINA) {
       <div class="ferramentas"><button data-abrir="filtro">Filtro${ativos ? ` (${ativos})` : ''} ${icone('baixo')}</button>
         <label class="ordenar"><span class="oculto">Ordenar</span><select id="ordem">${Object.entries(ORDENS).map(([v, [t]]) => `<option value="${v}"${v === ordem ? ' selected' : ''}>${t}</option>`).join('')}</select>${icone('baixo')}</label>
         <span class="quantos" role="status">${lista.length} ${lista.length === 1 ? 'produto' : 'produtos'}</span></div>
-      ${lista.length ? `<div class="grade">${lista.slice(0, visiveis).map(cartao).join('')}</div>` : `<div class="vazio"><p>${ativos ? 'Nenhum par com esses filtros.' : 'Nenhum par aqui por enquanto.'}</p>${ativos ? '<button class="botao" data-limpar>Limpar filtros</button>' : '<a class="botao" href="#/colecao/todos">Ver todos os tênis</a>'}</div>`}
+      ${lista.length ? `<div class="grade">${lista.slice(0, visiveis).map(cartao).join('')}</div>` : `<div class="vazio"><p>${ativos ? 'Nenhum par com esses filtros.' : 'Nenhum par aqui por enquanto.'}</p>${ativos ? '<button class="botao" data-limpar>Limpar filtros</button>' : '<a class="botao" href="#/colecao/todos">Ver todas as colabs</a>'}</div>`}
       ${lista.length > visiveis ? '<button class="botao contorno mais" id="mais">Carregue mais</button>' : ''}
     </section>`;
   el('ordem').addEventListener('change', (e) => { ordem = e.target.value; telaLista(titulo); el('ordem').focus(); });
@@ -280,9 +284,9 @@ function telaProduto(p) {
     <div class="produto">
       <div class="galeria">${vistas.join('')}</div>
       <div class="ficha">
-        <h1>${escapar(nomeCompleto(p))}</h1>
+        <h1><strong>${escapar(p.colab || p.marca)}</strong> ${escapar(p.nome)}</h1>
         <p class="preco grande"><strong>${preco(p.preco)}</strong>${p.precoAntigo > p.preco ? ` <s><span class="oculto">Preço anterior: </span>${preco(p.precoAntigo)}</s>` : ''}</p>
-        <dl><div><dt>No Pix</dt><dd><strong>${preco(noPix(p.preco))}</strong> ${CONFIG.descontoPix}% OFF</dd></div><div><dt>No cartão</dt><dd><strong>até ${CONFIG.parcelas}x de ${preco(p.preco / CONFIG.parcelas)}</strong> sem juros</dd></div></dl>
+        <dl><div><dt>No Pix</dt><dd><strong>${preco(noPix(p.preco))}</strong> ${CONFIG.descontoPix}% de desconto</dd></div><div><dt>No cartão</dt><dd><strong>até ${CONFIG.parcelas}x de ${preco(p.preco / CONFIG.parcelas)}</strong> sem juros</dd></div></dl>
         <div class="linha-tamanho"><span id="rotulo-tamanho">Tamanho</span><a href="#/pagina/ajuda">Guia de tamanhos</a></div>
         <div class="tamanhos" role="group" aria-labelledby="rotulo-tamanho">${tamanhos.map((t) => `<button data-t="${t}" aria-pressed="false"${p.tamanhos.includes(t) ? '' : ' disabled'}>${t}</button>`).join('')}</div>
         <p role="status" class="erro" id="aviso"></p>
@@ -338,7 +342,7 @@ function desenhar() {
 
 function abrirRota() {
   filtros = {};
-  ordem = 'vendidos';
+  ordem = 'selecao';
   fecharGaveta();
   fecharPaineis();
   desenhar();
@@ -391,7 +395,7 @@ document.addEventListener('click', (e) => {
     trilho.scrollBy({ left: Number(d.lado) * trilho.clientWidth * 0.8, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   } else if (d.aba) {
     tela.querySelectorAll('[data-aba]').forEach((b) => b.setAttribute('aria-pressed', String(b === alvo)));
-    el('mais-vendidos').innerHTML = PRODUTOS.filter((p) => d.aba === 'Todas' || p.marca === d.aba).slice(0, 8).map(cartao).join('');
+    el('mais-raros').innerHTML = PRODUTOS.filter((p) => d.aba === 'Todas' || p.marca === d.aba).slice(0, 8).map(cartao).join('');
   }
 });
 

@@ -1,16 +1,22 @@
-// Menu da loja. Cada modelo vira uma página com os tênis que têm todas as palavras do nome.
-const MARCAS_MENU = [
-  { nome: 'Adidas', marca: 'adidas', modelos: ['Adidas Adistar', 'Adidas Ballerina', 'Adidas Bad Bunny', 'Adidas Samba Jane', 'Adidas Campus', 'Adidas Gazelle', 'Adidas Handball Spezial', 'Adidas Samba', 'Adidas Sambae', 'Adidas Superstar', 'Adidas Taekwondo', 'Adidas Tokyo', 'Adidas SL 72'] },
-  { nome: 'Asics', marca: 'Asics', modelos: [] },
-  { nome: 'Air Jordan', marca: 'Jordan', modelos: ['Jordan 1 Low', 'Jordan 1 Mid', 'Jordan 1 High', 'Jordan 3', 'Jordan 4'] },
-  { nome: 'New Balance', marca: 'New Balance', modelos: ['New Balance 530', 'New Balance 550', 'New Balance 740', 'New Balance 1000', 'New Balance 9060', 'New Balance 1906L', 'New Balance 204L', 'New Balance 2002R'] },
-  { nome: 'Nike', marca: 'Nike', modelos: ['Nike Air Force 1', 'Nike Air Max 1', 'Nike Air Max 90', 'Nike Air Max 95', 'Nike Cortez', 'Nike Dunk Low', 'Nike Sacai', 'Nike Jacquemus', 'Nike Vomero', 'Nike Mind 001', 'Nike Mind 002'] },
-  { nome: 'Onitsuka Tiger', marca: 'Onitsuka Tiger', modelos: ['Onitsuka Tiger California 78', 'Onitsuka Tiger Corsair', 'Onitsuka Tiger Mexico 66', 'Onitsuka Tiger Mexico 66 SD', 'Onitsuka Tiger Mexico 66 Sabot', 'Onitsuka Tiger Moage', 'Onitsuka Tiger Tsunahiki'] },
-  { nome: 'Puma', marca: 'Puma', modelos: ['Puma Speedcat'] },
-  { nome: 'Salomon', marca: 'Salomon', modelos: ['Salomon XT-6'] },
-  { nome: 'On Running', marca: 'On Running', modelos: ['On Running Cloudsurfer', 'On Running Cloudtilt', 'On Running Cloud 6', 'On Running Cloudmonster', 'On Running Cloudnova', 'On Running The Roger', 'On Running Loewe'] },
-  { nome: 'Yeezy', marca: 'Yeezy', modelos: [] }
+// Menu da loja. Cada item vira uma página com os tênis que têm todas as palavras do nome.
+// Grupos com "marca" mostram só os tênis dessa marca, que precisa ter o mesmo nome no banco de dados.
+const COLABS_MENU = [
+  { nome: 'Grifes', itens: ['Louis Vuitton', 'Dior', 'Off-White', 'Gucci', 'Prada', 'Tiffany & Co.'] },
+  { nome: 'Artistas e criadores', itens: ['Kanye West', 'Travis Scott', 'Fragment'] },
+  { nome: 'Nike', marca: 'Nike', itens: ['Air Yeezy', 'Air Force 1', 'SB Dunk'] },
+  { nome: 'Air Jordan', marca: 'Jordan', itens: ['Air Jordan 1 High', 'Air Jordan 1 Low'] },
+  { nome: 'Adidas', marca: 'adidas', itens: ['Gazelle', 'Superstar'] }
 ];
+
+// Colabs que aparecem em cartões grandes na página inicial.
+const COLABS_VITRINE = ['Louis Vuitton', 'Kanye West', 'Dior', 'Travis Scott', 'Off-White', 'Tiffany & Co.'];
+
+// Faixa preta da página inicial. Só aparece quando a loja tem um par dessa colab.
+const COLAB_DESTAQUE = {
+  nome: 'Kanye West',
+  titulo: 'Nike x Kanye West',
+  texto: 'O Air Yeezy 2 “Red October” saiu em 2014 e foi o último tênis da parceria.'
+};
 
 const ACESSORIOS_MENU = ['Meias', 'Ecobags', 'Chaveiros'];
 
@@ -21,19 +27,17 @@ const slug = (texto) => palavras(texto).join('-');
 const palavrasDoTenis = (p) => new Set([...palavras(`${p.marca} ${p.nome} ${p.colab}`), p.cano === 'alto' ? 'high' : 'low']);
 
 const COLECOES = {
-  todos: { titulo: 'Todos os tênis', filtro: () => true },
-  'mais-vendidos': { titulo: 'Mais vendidos', filtro: () => true },
+  todos: { titulo: 'Todas as colabs', filtro: () => true },
   novidades: { titulo: 'Novidades', filtro: () => true, inverter: true },
   acessorios: { titulo: `Acessórios ${CONFIG.marca}`, filtro: (p) => ACESSORIOS_MENU.includes(p.marca) }
 };
 ACESSORIOS_MENU.forEach((a) => { COLECOES[slug(a)] = { titulo: a, filtro: (p) => p.marca === a }; });
-MARCAS_MENU.forEach((m) => {
-  COLECOES[slug(m.nome)] = { titulo: m.nome, filtro: (p) => p.marca === m.marca };
-  m.modelos.forEach((modelo) => {
-    const alvo = palavras(modelo);
-    COLECOES[slug(modelo)] = {
-      titulo: modelo,
-      filtro: (p) => { const tem = palavrasDoTenis(p); return p.marca === m.marca && alvo.every((x) => tem.has(x)); }
-    };
-  });
+COLABS_MENU.forEach(({ nome, marca, itens }) => {
+  const daColab = (item) => {
+    const alvo = palavras(item);
+    return (p) => { const tem = palavrasDoTenis(p); return (!marca || p.marca === marca) && alvo.every((x) => tem.has(x)); };
+  };
+  const filtros = itens.map(daColab);
+  itens.forEach((item, i) => { COLECOES[slug(item)] = { titulo: item, filtro: filtros[i] }; });
+  COLECOES[slug(nome)] = { titulo: nome, filtro: marca ? (p) => p.marca === marca : (p) => filtros.some((f) => f(p)) };
 });
