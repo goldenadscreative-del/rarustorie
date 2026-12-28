@@ -25,7 +25,7 @@ const LINHAS_DESTAQUE = [
     titulo: 'Nike SB Dunk Low',
     texto: 'O tênis de skate que virou peça de coleção.',
     colecao: 'SB Dunk',
-    pares: ['staple-dunk', 'bj-dunk']
+    pares: ['sb-freddy', 'staple-dunk', 'bj-dunk']
   }
 ];
 

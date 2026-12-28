@@ -9,7 +9,7 @@ const REAIS = {
   'ye-red': 0, 'ow-aj1': 0, 'ow-aj4': 0, 'ts-aj1': 0, 'ts-high': ['ts-high', 'ts-high-2'], 'amm-aj4': 0, 'ts-phantom': ['ts-phantom-2', 'ts-phantom'], 'ts-olive': ['ts-olive', 'ts-olive-2'], 'ts-reverse-mocha': ['ts-reverse-mocha', 'ts-reverse-mocha-2'], 'bj-dunk': 0, 'prada-downtown': 0
 };
 // Fotos de tênis parecidos: o produto fica com "fotoIlustrativa: true" nos dados.
-const PARECIDAS = ['lv-af1', 'dior-aj1', 'lv-don', 'ye-zen', 'tif-af1', 'ts-frag', 'gucci-gaz', 'prada-ss', 'miu-530', 'loewe-cloudtilt', 'mm6-cross', 'wb-samba', 'cb-quantum', 'jfg-9060', 'ow-dunk50', 'ts-aj6', 'ts-aj4', 'ts-frag-low', 'ts-velvet', 'sandy-whisper', 'amm-aj3', 'amm-aj5', 'ts-pink', 'versace-taichi', 'celine-freestyle', 'jil-kstreet', 'ovo-aj4', 'tr-aj5', 'und-aj4', 'ns-aj4', 'gta-af1', 'gta-af1-preto', 'ts-shy-pink', 'ts-shy-pink-inf', 'ts-reverse-mocha-inf', 'ts-velvet-inf'];
+const PARECIDAS = ['lv-af1', 'dior-aj1', 'lv-don', 'ye-zen', 'tif-af1', 'ts-frag', 'gucci-gaz', 'prada-ss', 'miu-530', 'loewe-cloudtilt', 'mm6-cross', 'wb-samba', 'cb-quantum', 'jfg-9060', 'ow-dunk50', 'ts-aj6', 'ts-aj4', 'ts-frag-low', 'ts-velvet', 'sandy-whisper', 'amm-aj3', 'amm-aj5', 'ts-pink', 'versace-taichi', 'celine-freestyle', 'jil-kstreet', 'ovo-aj4', 'tr-aj5', 'und-aj4', 'ns-aj4', 'gta-af1', 'gta-af1-preto', 'ts-shy-pink', 'ts-shy-pink-inf', 'ts-reverse-mocha-inf', 'ts-velvet-inf', 'sb-freddy'];
 // Versões grandes para o banner principal.
 const CAPAS = { 'dior-aj1': 'dior-aj1-capa', 'lv-af1': 'lv-af1-capa', 'ts-aj1': 'ts-aj1-capa' };
 // Produto sem foto pega uma destas, conforme o cano, até ganhar a sua.
@@ -68,6 +68,7 @@ const CREDITOS = [
   ["ye-zen", "Grey and white high-top sneakers", "kristapsbx", "https://unsplash.com/photos/AP5HXXG525s", "Unsplash License", "https://unsplash.com/license"],
   ["tif-af1", "Two grey sneakers on black background", "whoisperi", "https://unsplash.com/photos/r3rbIwZ9DJc", "Unsplash License", "https://unsplash.com/license"],
   ["ts-frag", "Blue and black high-top sneakers", "wzyyg", "https://unsplash.com/photos/tSMUPFXke7I", "Unsplash License", "https://unsplash.com/license"],
+  ["sb-freddy", "A red and black nike dunk sneaker", "Nick", "https://unsplash.com/photos/DF6UJRFTn1k", "Unsplash License", "https://unsplash.com/license"],
   ["bj-dunk", "Colorful patterned sneaker with yellow swoosh", "immarcey", "https://unsplash.com/photos/RxQbPMAaUT8", "Unsplash License", "https://unsplash.com/license"],
   ["gucci-gaz", "White sneakers with green stripes", "uxsj_ph", "https://unsplash.com/photos/1QGRc95nHMI", "Unsplash License", "https://unsplash.com/license"],
   ["miu-530", "A pair of new balance shoes hanging on a door", "omarbongo_", "https://unsplash.com/photos/ZYsi5Ay2Vj4", "Unsplash License", "https://unsplash.com/license"],

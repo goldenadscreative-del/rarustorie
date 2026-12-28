@@ -94,9 +94,9 @@ svg, img { display: block; width: 100%; height: auto; }
 .abas button[aria-pressed=true] { border-color: var(--preto); background: var(--preto); color: #ffffff; }
 .grade { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 60px 20px; }
 .grade.quatro { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.grade.dois { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.grade.dois .quadro { aspect-ratio: 4 / 3; }
-.grade.dois .quadro img { position: absolute; inset: 0; object-position: 50% 62%; }
+.grade.poucos { grid-template-columns: repeat(var(--colunas), minmax(0, 1fr)); }
+.grade.poucos .quadro { aspect-ratio: 4 / 3; }
+.grade.poucos .quadro img { position: absolute; inset: 0; object-position: 50% 62%; }
 .quadro { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; overflow: hidden; background: var(--cinza); }
 .quadro > a { display: grid; place-items: center; width: 100%; height: 100%; }
 .quadro svg:not(.icone) { width: 84%; margin: auto; transition: transform 0.3s; }
@@ -318,7 +318,10 @@ details[open] > summary::after { content: '–'; }
   .cabeca { flex-direction: column; align-items: center; gap: 18px; text-align: center; }
   .abas { justify-content: flex-start; }
   .grade, .grade.quatro { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 12px; }
-  .grade.dois .quadro { aspect-ratio: 3 / 4; }
+  .grade.poucos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 12px; }
+  .grade.poucos .quadro { aspect-ratio: 3 / 4; }
+  .grade.poucos > :first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+  .grade.poucos > :first-child:nth-last-child(odd) .quadro { aspect-ratio: 4 / 3; }
   #mais-raros { display: flex; overflow-x: auto; scrollbar-width: none; }
   #mais-raros > * { flex: 0 0 68%; }
   .cartao h3 { margin-top: 12px; font-size: 14px; }

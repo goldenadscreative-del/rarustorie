@@ -457,6 +457,28 @@ const PRODUTOS_EXEMPLO = [
     }
   },
   {
+    "id": "sb-freddy",
+    "nome": "SB Dunk Low “Freddy Krueger”",
+    "colab": "Nike SB",
+    "marca": "Nike",
+    "cano": "baixo",
+    "preco": 150000,
+    "descricao": "Homenagem ao Freddy Krueger, de A Hora do Pesadelo: listras do suéter, respingos no couro bege e Swoosh prateado. Feito em 2007 como amostra, nunca teve lançamento oficial.",
+    "tamanhos": [
+      "41"
+    ],
+    "fundo": "#e6dccb",
+    "cores": {
+      "base": "#b23a2e",
+      "reforco": "#c9b08d",
+      "detalhe": "#c3c6ca",
+      "cadarco": "#b59a78",
+      "sola": "#ece3cf",
+      "solado": "#2f3a34",
+      "textura": "#3f4b3c"
+    }
+  },
+  {
     "id": "bj-dunk",
     "nome": "SB Dunk Low “Chunky Dunky”",
     "colab": "Nike x Ben & Jerry’s",

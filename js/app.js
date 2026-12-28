@@ -275,7 +275,7 @@ function telaInicio() {
     </ul>
     ${linhas.map((l) => `<section class="secao">
       ${cabecaSecao(l.titulo, l.texto, `#/colecao/${slug(l.colecao)}`)}
-      <div class="grade ${l.pares.length === 2 ? 'dois' : 'quatro'}">${l.pares.map(cartao).join('')}</div>
+      <div class="grade ${l.pares.length < 4 ? 'poucos' : 'quatro'}" style="--colunas:${l.pares.length}">${l.pares.map(cartao).join('')}</div>
     </section>`).join('')}
     <section class="secao">
       ${cabecaSecao('A seleção', 'Pares de colab que saíram em pouca quantidade, escolhidos um a um.', '#/colecao/todos')}
