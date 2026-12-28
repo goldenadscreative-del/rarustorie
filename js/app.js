@@ -255,7 +255,7 @@ function telaInicio() {
   const abas = [...new Set(PRODUTOS.map((p) => p.marca))];
   const parDa = (colab) => PRODUTOS.find(COLECOES[slug(colab)].filtro);
   const vitrines = COLABS_VITRINE.map((nome) => ({ nome, p: parDa(nome) })).filter((v) => v.p);
-  const linha = LINHA_DESTAQUE.pares.map(porId).filter(Boolean);
+  const linhas = LINHAS_DESTAQUE.map((l) => ({ ...l, pares: l.pares.map(porId).filter(Boolean) })).filter((l) => l.pares.length);
   const estrela = parDa(COLAB_DESTAQUE.nome);
   tela.innerHTML = `
     <section class="capa" aria-roledescription="carrossel" aria-label="Pares em destaque">
@@ -273,10 +273,10 @@ function telaInicio() {
       <li>${icone('caminhao')}<div><strong>Envio para todo o Brasil</strong>Com código de rastreio</div></li>
       <li>${icone('cartao')}<div><strong>Pix ou cartão</strong>${CONFIG.mostrarPrecos ? `Em até ${CONFIG.parcelas}x sem juros` : 'Escolha na hora da compra'}</div></li>
     </ul>
-    ${linha.length ? `<section class="secao">
-      ${cabecaSecao(LINHA_DESTAQUE.titulo, LINHA_DESTAQUE.texto, `#/colecao/${slug(LINHA_DESTAQUE.colecao)}`)}
-      <div class="grade quatro">${linha.map(cartao).join('')}</div>
-    </section>` : ''}
+    ${linhas.map((l) => `<section class="secao">
+      ${cabecaSecao(l.titulo, l.texto, `#/colecao/${slug(l.colecao)}`)}
+      <div class="grade ${l.pares.length === 2 ? 'dois' : 'quatro'}">${l.pares.map(cartao).join('')}</div>
+    </section>`).join('')}
     <section class="secao">
       ${cabecaSecao('A seleção', 'Pares de colab que saíram em pouca quantidade, escolhidos um a um.', '#/colecao/todos')}
       <div class="abas" role="group" aria-label="Marcas">${['Todas', ...abas].map((a, i) => `<button data-aba="${escapar(a)}" aria-pressed="${i === 0}">${escapar(a)}</button>`).join('')}</div>

@@ -13,13 +13,21 @@ const COLABS_MENU = [
 const CAPA = ['dior-aj1', 'lv-af1', 'ts-aj1'];
 const SEGUNDOS_POR_PAR = 5;
 
-// Linha em destaque na página inicial, logo depois do carrossel. "pares" são os ids, na ordem.
-const LINHA_DESTAQUE = {
-  titulo: 'Travis Scott x Air Jordan 1 Low',
-  texto: 'A linha do Swoosh invertido, em tamanhos adultos e infantis.',
-  colecao: 'Travis Scott',
-  pares: ['ts-reverse-mocha', 'ts-shy-pink', 'ts-olive', 'ts-velvet', 'ts-frag-low', 'ts-reverse-mocha-inf', 'ts-shy-pink-inf', 'ts-velvet-inf']
-};
+// Linhas em destaque na página inicial, logo depois do carrossel. "pares" são os ids, na ordem.
+const LINHAS_DESTAQUE = [
+  {
+    titulo: 'Travis Scott x Air Jordan 1 Low',
+    texto: 'A linha do Swoosh invertido, em tamanhos adultos e infantis.',
+    colecao: 'Travis Scott',
+    pares: ['ts-reverse-mocha', 'ts-shy-pink', 'ts-olive', 'ts-velvet', 'ts-frag-low', 'ts-reverse-mocha-inf', 'ts-shy-pink-inf', 'ts-velvet-inf']
+  },
+  {
+    titulo: 'Nike SB Dunk Low',
+    texto: 'O tênis de skate que virou peça de coleção.',
+    colecao: 'SB Dunk',
+    pares: ['staple-dunk', 'bj-dunk']
+  }
+];
 
 // Colabs que aparecem em cartões grandes na página inicial.
 const COLABS_VITRINE = ['Louis Vuitton', 'Kanye West', 'Dior', 'Travis Scott', 'Off-White', 'Tiffany & Co.'];
