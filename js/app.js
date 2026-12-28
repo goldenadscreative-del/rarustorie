@@ -384,7 +384,7 @@ function telaProduto(p) {
 function telaPagina(pagina) {
   const c = CONFIG.contato;
   if (pagina.historia) {
-    tela.innerHTML = `<div class="sobre"><img src="img/sobre.jpg" width="1197" height="1503" alt="Sala com sofá de couro, mesa de madeira e uma parede inteira de tênis iluminados">
+    tela.innerHTML = `<div class="sobre"><img src="img/sobre.jpg?v=2" width="1330" height="1670" alt="Sala com sofá de couro, uma parede inteira de tênis iluminados e o centro de São Paulo visto pelas janelas">
       <article class="historia"><h1>${escapar(pagina.titulo)}</h1>
         ${pagina.historia.map((t) => (t.startsWith('!') ? `<p class="frase">${escapar(t.slice(1))}</p>` : `<p>${escapar(t)}</p>`)).join('')}
         <a class="botao" href="#/colecao/todos">Ver as colabs</a></article></div>`;

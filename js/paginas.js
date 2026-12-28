@@ -36,5 +36,5 @@ const PAGINAS = {
   termos: { titulo: 'Termos de serviço', texto: ['[Regras de uso da loja e condições de compra.]'] },
   envio: { titulo: 'Envio', texto: ['[Transportadoras, prazos, regiões atendidas e valor do frete.]'] },
   trocas: { titulo: 'Trocas e devoluções', texto: ['Em compras pela internet, você pode desistir em até 7 dias depois de receber o produto.', '[Explique como pedir, como embalar o par e em quanto tempo o dinheiro volta.]'] },
-  creditos: { titulo: 'Créditos das fotos', creditos: true, texto: ['Veja de onde vem cada foto da loja e a licença, quando ela é de uso livre. Nós reduzimos o tamanho e recortamos as imagens. As fotos com licença CC BY-SA, com essas mudanças, continuam sob a mesma licença. Os autores não têm ligação com a loja.', 'A imagem da página Sobre foi fornecida pela loja.'] }
+  creditos: { titulo: 'Créditos das fotos', creditos: true, texto: ['Veja de onde vem cada foto da loja e a licença, quando ela é de uso livre. Nós reduzimos o tamanho e recortamos as imagens. As fotos com licença CC BY-SA, com essas mudanças, continuam sob a mesma licença. Os autores não têm ligação com a loja.', 'A imagem da página Sobre é uma montagem ilustrativa: a sala foi fornecida pela loja, e a vista de São Paulo nas janelas é uma foto de Caroline Badran, publicada no Unsplash (licença Unsplash).'] }
 };

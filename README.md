@@ -24,7 +24,7 @@ Esta loja é uma vitrine: nada está à venda. Quem assumir o projeto precisa tr
 - [ ] Produtos, preços, tamanhos e estoque, que são exemplos
 - [ ] Desconto no Pix e número de parcelas, em `js/config.js`
 - [ ] Fotos: muitas são de um modelo parecido, na lista `PARECIDAS` de `js/fotos.js`. Troque por fotos próprias ou autorizadas. A foto do Prada Downtown é da Farfetch e depende de autorização
-- [ ] Imagem da página Sobre, `img/sobre.jpg`: é pequena, 399 x 501 na origem. Confirme de quem ela é e troque por uma maior
+- [ ] Imagem da página Sobre, `img/sobre.jpg`: é uma montagem, não uma foto da loja real. A sala é pequena, 399 x 501 na origem, e a vista de São Paulo é de Caroline Badran (unsplash.com/photos/uKj1kHUb1Gc, licença Unsplash). Confirme de quem ela é e troque por uma maior
 - [ ] Contato, CNPJ, endereço e os textos entre colchetes
 - [ ] Políticas de envio, troca e privacidade, com revisão de um profissional
 - [ ] Forma de pagamento, que ainda não existe
