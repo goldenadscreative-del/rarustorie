@@ -42,7 +42,7 @@ create table public.produtos (
 -- então o último par não pode ser vendido duas vezes.
 create table public.estoque (
   produto_id text not null references public.produtos (id) on update cascade on delete cascade,
-  tamanho text not null check (tamanho in ('34', '35', '36', '37', '38', '39', '40', '41', '42', '43', '44', 'Único')),
+  tamanho text not null check (tamanho in ('20', '21', '22', '23', '24', '25', '26', '27', '28', '29', '30', '31', '32', '33', '34', '35', '36', '37', '38', '39', '40', '41', '42', '43', '44', 'Único')),
   quantidade integer not null default 1 check (quantidade >= 0),
   primary key (produto_id, tamanho)
 );
@@ -169,6 +169,11 @@ insert into public.produtos (id, nome, colab, marca, cano, preco, fundo, cores, 
   ('ts-frag-low', 'Air Jordan 1 Low “Sail Military Blue”', 'Jordan x Travis Scott x Fragment', 'Jordan', 'baixo', 5900, '#dbe2f0', '{"base": "#f5f0e3", "reforco": "#27519f", "detalhe": "#f5f0e3", "cadarco": "#f5f0e3", "sola": "#f5f0e3", "solado": "#27519f", "textura": "#f5f0e3"}', 350),
   ('ts-velvet', 'Air Jordan 1 Low “Velvet Brown”', 'Jordan x Travis Scott', 'Jordan', 'baixo', 8900, '#e6d9ce', '{"base": "#4a3027", "reforco": "#38231c", "detalhe": "#4a3027", "cadarco": "#17171a", "sola": "#f0e6d4", "solado": "#38231c", "textura": "#17171a"}', 360),
   ('ts-olive', 'Air Jordan 1 Low “Medium Olive”', 'Jordan x Travis Scott', 'Jordan', 'baixo', 5900, '#e1e3d3', '{"base": "#f3ecdb", "reforco": "#6c7146", "detalhe": "#1c1a19", "cadarco": "#f3ecdb", "sola": "#f3ecdb", "solado": "#6c7146", "textura": "#f3ecdb"}', 370),
+  ('ts-shy-pink', 'Air Jordan 1 Low “Shy Pink”', 'Jordan x Travis Scott', 'Jordan', 'baixo', 4900, '#f8e6ea', '{"base": "#f3e8d2", "reforco": "#f1dfc0", "detalhe": "#eeb4c8", "cadarco": "#f3e8d2", "sola": "#f1e3c4", "solado": "#eeb4c8", "textura": "#f7f1e6"}', 371),
+  ('ts-reverse-mocha', 'Air Jordan 1 Low “Reverse Mocha”', 'Jordan x Travis Scott', 'Jordan', 'baixo', 11900, '#e9dfd3', '{"base": "#f3ead9", "reforco": "#f3ead9", "detalhe": "#efe3cc", "cadarco": "#efe3cc", "sola": "#efe3cc", "solado": "#6b5548", "textura": "#6b5548"}', 372),
+  ('ts-shy-pink-inf', 'Air Jordan 1 Low “Shy Pink” Infantil', 'Jordan x Travis Scott', 'Jordan', 'baixo', 2900, '#f8e6ea', '{"base": "#f3e8d2", "reforco": "#f1dfc0", "detalhe": "#eeb4c8", "cadarco": "#f3e8d2", "sola": "#f1e3c4", "solado": "#eeb4c8", "textura": "#f7f1e6"}', 373),
+  ('ts-reverse-mocha-inf', 'Air Jordan 1 Low “Reverse Mocha” Infantil', 'Jordan x Travis Scott', 'Jordan', 'baixo', 4900, '#e9dfd3', '{"base": "#f3ead9", "reforco": "#f3ead9", "detalhe": "#efe3cc", "cadarco": "#efe3cc", "sola": "#efe3cc", "solado": "#6b5548", "textura": "#6b5548"}', 374),
+  ('ts-velvet-inf', 'Air Jordan 1 Low “Velvet Brown” Infantil', 'Jordan x Travis Scott', 'Jordan', 'baixo', 3900, '#e6d9ce', '{"base": "#4a382e", "reforco": "#4a382e", "detalhe": "#1c1a19", "cadarco": "#6d5a4c", "sola": "#3b2c24", "solado": "#3b2c24", "textura": "#4a382e"}', 375),
   ('sandy-whisper', 'XT-Whisper “Fairy Tale”', 'Salomon x Sandy Liang', 'Salomon', 'baixo', 3900, '#f3e6ee', '{"base": "#e9dfe6", "reforco": "#c9ccd4", "detalhe": "#f4cfdc", "cadarco": "#ffffff", "sola": "#f7f4f5", "solado": "#bfc4cd", "textura": "#dfe3ea"}', 380),
   ('amm-aj3', 'Air Jordan 3 “While You Were Sleeping”', 'Jordan x A Ma Maniére', 'Jordan', 'alto', 2500, '#e4dfe6', '{"base": "#1d1c1f", "reforco": "#39363d", "detalhe": "#1d1c1f", "cadarco": "#2a282d", "sola": "#8a8790", "solado": "#4a3a52", "textura": "#5b5561"}', 390),
   ('amm-aj5', 'Air Jordan 5 “Dawn”', 'Jordan x A Ma Maniére', 'Jordan', 'alto', 2900, '#e2e6ea', '{"base": "#d9d8d2", "reforco": "#b9c4cc", "detalhe": "#1d1d20", "cadarco": "#f1ece0", "sola": "#f1ece0", "solado": "#a9bccb", "textura": "#c8d3da"}', 400),
@@ -224,6 +229,11 @@ insert into public.estoque (produto_id, tamanho, quantidade) values
   ('ts-frag-low', '40', 1), ('ts-frag-low', '41', 1), ('ts-frag-low', '42', 1), ('ts-frag-low', '43', 1),
   ('ts-velvet', '39', 1), ('ts-velvet', '41', 1), ('ts-velvet', '42', 1), ('ts-velvet', '43', 1),
   ('ts-olive', '39', 1), ('ts-olive', '40', 1), ('ts-olive', '41', 1), ('ts-olive', '42', 1), ('ts-olive', '44', 1),
+  ('ts-shy-pink', '39', 1), ('ts-shy-pink', '40', 1), ('ts-shy-pink', '41', 1), ('ts-shy-pink', '42', 1), ('ts-shy-pink', '43', 1),
+  ('ts-reverse-mocha', '39', 1), ('ts-reverse-mocha', '41', 1), ('ts-reverse-mocha', '43', 1),
+  ('ts-shy-pink-inf', '27', 1), ('ts-shy-pink-inf', '28', 1), ('ts-shy-pink-inf', '30', 1), ('ts-shy-pink-inf', '31', 1), ('ts-shy-pink-inf', '33', 1),
+  ('ts-reverse-mocha-inf', '27', 1), ('ts-reverse-mocha-inf', '29', 1), ('ts-reverse-mocha-inf', '30', 1), ('ts-reverse-mocha-inf', '32', 1),
+  ('ts-velvet-inf', '20', 1), ('ts-velvet-inf', '22', 1), ('ts-velvet-inf', '23', 1), ('ts-velvet-inf', '25', 1), ('ts-velvet-inf', '26', 1),
   ('sandy-whisper', '34', 1), ('sandy-whisper', '35', 1), ('sandy-whisper', '36', 1), ('sandy-whisper', '37', 1),
   ('amm-aj3', '34', 1), ('amm-aj3', '35', 1), ('amm-aj3', '36', 1), ('amm-aj3', '37', 1), ('amm-aj3', '38', 1),
   ('amm-aj5', '35', 1), ('amm-aj5', '36', 1), ('amm-aj5', '37', 1), ('amm-aj5', '39', 1),

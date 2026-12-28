@@ -890,6 +890,128 @@ const PRODUTOS_EXEMPLO = [
     }
   },
   {
+    "id": "ts-shy-pink",
+    "nome": "Air Jordan 1 Low “Shy Pink”",
+    "colab": "Jordan x Travis Scott",
+    "marca": "Jordan",
+    "cano": "baixo",
+    "preco": 4900,
+    "tamanhos": [
+      "39",
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#f8e6ea",
+    "cores": {
+      "base": "#f3e8d2",
+      "reforco": "#f1dfc0",
+      "detalhe": "#eeb4c8",
+      "cadarco": "#f3e8d2",
+      "sola": "#f1e3c4",
+      "solado": "#eeb4c8",
+      "textura": "#f7f1e6"
+    }
+  },
+  {
+    "id": "ts-reverse-mocha",
+    "nome": "Air Jordan 1 Low “Reverse Mocha”",
+    "colab": "Jordan x Travis Scott",
+    "marca": "Jordan",
+    "cano": "baixo",
+    "preco": 11900,
+    "tamanhos": [
+      "39",
+      "41",
+      "43"
+    ],
+    "fundo": "#e9dfd3",
+    "cores": {
+      "base": "#f3ead9",
+      "reforco": "#f3ead9",
+      "detalhe": "#efe3cc",
+      "cadarco": "#efe3cc",
+      "sola": "#efe3cc",
+      "solado": "#6b5548",
+      "textura": "#6b5548"
+    }
+  },
+  {
+    "id": "ts-shy-pink-inf",
+    "nome": "Air Jordan 1 Low “Shy Pink” Infantil",
+    "colab": "Jordan x Travis Scott",
+    "marca": "Jordan",
+    "cano": "baixo",
+    "preco": 2900,
+    "tamanhos": [
+      "27",
+      "28",
+      "30",
+      "31",
+      "33"
+    ],
+    "fundo": "#f8e6ea",
+    "cores": {
+      "base": "#f3e8d2",
+      "reforco": "#f1dfc0",
+      "detalhe": "#eeb4c8",
+      "cadarco": "#f3e8d2",
+      "sola": "#f1e3c4",
+      "solado": "#eeb4c8",
+      "textura": "#f7f1e6"
+    }
+  },
+  {
+    "id": "ts-reverse-mocha-inf",
+    "nome": "Air Jordan 1 Low “Reverse Mocha” Infantil",
+    "colab": "Jordan x Travis Scott",
+    "marca": "Jordan",
+    "cano": "baixo",
+    "preco": 4900,
+    "tamanhos": [
+      "27",
+      "29",
+      "30",
+      "32"
+    ],
+    "fundo": "#e9dfd3",
+    "cores": {
+      "base": "#f3ead9",
+      "reforco": "#f3ead9",
+      "detalhe": "#efe3cc",
+      "cadarco": "#efe3cc",
+      "sola": "#efe3cc",
+      "solado": "#6b5548",
+      "textura": "#6b5548"
+    }
+  },
+  {
+    "id": "ts-velvet-inf",
+    "nome": "Air Jordan 1 Low “Velvet Brown” Infantil",
+    "colab": "Jordan x Travis Scott",
+    "marca": "Jordan",
+    "cano": "baixo",
+    "preco": 3900,
+    "tamanhos": [
+      "20",
+      "22",
+      "23",
+      "25",
+      "26"
+    ],
+    "fundo": "#e6d9ce",
+    "cores": {
+      "base": "#4a382e",
+      "reforco": "#4a382e",
+      "detalhe": "#1c1a19",
+      "cadarco": "#6d5a4c",
+      "sola": "#3b2c24",
+      "solado": "#3b2c24",
+      "textura": "#4a382e"
+    }
+  },
+  {
     "id": "sandy-whisper",
     "nome": "XT-Whisper “Fairy Tale”",
     "colab": "Salomon x Sandy Liang",
@@ -1256,3 +1378,4 @@ const PRODUTOS_EXEMPLO = [
 ];
 
 const TAMANHOS = ["34", "35", "36", "37", "38", "39", "40", "41", "42", "43", "44"];
+const TAMANHOS_INFANTIL = ["20", "21", "22", "23", "24", "25", "26", "27", "28", "29", "30", "31", "32", "33"];

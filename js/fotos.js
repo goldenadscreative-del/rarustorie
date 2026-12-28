@@ -6,10 +6,10 @@ const REAIS = {
   'air-yeezy': ['yeezy3', 'yeezy2', 'yeezy', 'yeezy4'], 'mca-af1': ['mca'], 'nike-mag': ['mag'],
   'skepta-97': ['skepta', 'skepta4', 'skepta2', 'skepta3'], 'cojp-aj1': ['cojp'], 'supreme-blazer': ['supreme'],
   'afew-koi': ['koi'], 'nigo-preto': ['nigo-preto'], 'don-af1': ['don'], 'staple-dunk': ['staple'], 'nigo-branco': ['nigo-branco'],
-  'ye-red': 0, 'ow-aj1': 0, 'ow-aj4': 0, 'ts-aj1': 0, 'ts-high': ['ts-high', 'ts-high-2'], 'amm-aj4': 0, 'ts-phantom': 0, 'bj-dunk': 0, 'prada-downtown': 0
+  'ye-red': 0, 'ow-aj1': 0, 'ow-aj4': 0, 'ts-aj1': 0, 'ts-high': ['ts-high', 'ts-high-2'], 'amm-aj4': 0, 'ts-phantom': ['ts-phantom-2', 'ts-phantom'], 'ts-olive': ['ts-olive', 'ts-olive-2'], 'ts-reverse-mocha': ['ts-reverse-mocha', 'ts-reverse-mocha-2'], 'bj-dunk': 0, 'prada-downtown': 0
 };
 // Fotos de tênis parecidos: o produto fica com "fotoIlustrativa: true" nos dados.
-const PARECIDAS = ['lv-af1', 'dior-aj1', 'lv-don', 'ye-zen', 'tif-af1', 'ts-frag', 'gucci-gaz', 'prada-ss', 'miu-530', 'loewe-cloudtilt', 'mm6-cross', 'wb-samba', 'cb-quantum', 'jfg-9060', 'ow-dunk50', 'ts-aj6', 'ts-aj4', 'ts-frag-low', 'ts-velvet', 'ts-olive', 'sandy-whisper', 'amm-aj3', 'amm-aj5', 'ts-pink', 'versace-taichi', 'celine-freestyle', 'jil-kstreet', 'ovo-aj4', 'tr-aj5', 'und-aj4', 'ns-aj4', 'gta-af1', 'gta-af1-preto'];
+const PARECIDAS = ['lv-af1', 'dior-aj1', 'lv-don', 'ye-zen', 'tif-af1', 'ts-frag', 'gucci-gaz', 'prada-ss', 'miu-530', 'loewe-cloudtilt', 'mm6-cross', 'wb-samba', 'cb-quantum', 'jfg-9060', 'ow-dunk50', 'ts-aj6', 'ts-aj4', 'ts-frag-low', 'ts-velvet', 'sandy-whisper', 'amm-aj3', 'amm-aj5', 'ts-pink', 'versace-taichi', 'celine-freestyle', 'jil-kstreet', 'ovo-aj4', 'tr-aj5', 'und-aj4', 'ns-aj4', 'gta-af1', 'gta-af1-preto', 'ts-shy-pink', 'ts-shy-pink-inf', 'ts-reverse-mocha-inf', 'ts-velvet-inf'];
 // Versões grandes para o banner principal.
 const CAPAS = { 'dior-aj1': 'dior-aj1-capa', 'lv-af1': 'lv-af1-capa', 'ts-aj1': 'ts-aj1-capa' };
 // Produto sem foto pega uma destas, conforme o cano, até ganhar a sua.
@@ -80,7 +80,15 @@ const CREDITOS = [
   ["ts-aj4", "White and navy sneakers on box", "gibblesmash139", "https://unsplash.com/photos/Wd_NqLMJCmk", "Unsplash License", "https://unsplash.com/license"],
   ["ts-frag-low", "Sneaker held against tiled subway wall", "lucadahsavage", "https://unsplash.com/photos/gf2NfnnRRvw", "Unsplash License", "https://unsplash.com/license"],
   ["ts-velvet", "Brown suede high-top sneakers", "klim11", "https://unsplash.com/photos/XGJH7Xgd1x4", "Unsplash License", "https://unsplash.com/license"],
-  ["ts-olive", "Grey and olive sneaker with cream swoosh", "ijjshue", "https://unsplash.com/photos/aNzR2sdBRJA", "Unsplash License", "https://unsplash.com/license"],
+  ["ts-olive", "Low-top sneakers in dim light", "Bennett", "https://unsplash.com/photos/aKTBFUnCnRA", "Unsplash License", "https://unsplash.com/license"],
+  ["ts-olive-2", "Olive green and black leather sneaker", "Bennett", "https://unsplash.com/photos/QRV8UsVr_bI", "Unsplash License", "https://unsplash.com/license"],
+  ["ts-reverse-mocha", "Grey and olive sneaker with cream swoosh", "ijjshue", "https://unsplash.com/photos/aNzR2sdBRJA", "Unsplash License", "https://unsplash.com/license"],
+  ["ts-reverse-mocha-2", "A single sneaker hangs by a string", "Karsten Winegeart", "https://unsplash.com/photos/bPqJTea4mcI", "Unsplash License", "https://unsplash.com/license"],
+  ["ts-reverse-mocha-inf", "A sneaker is suspended in the air", "Karsten Winegeart", "https://unsplash.com/photos/WyrNp-MLVb0", "Unsplash License", "https://unsplash.com/license"],
+  ["ts-phantom-2", "Black sneaker with white stitching", "Tareq Hasan", "https://unsplash.com/photos/C1Z3I9XgZxs", "Unsplash License", "https://unsplash.com/license"],
+  ["ts-shy-pink", "Pink and white sneaker on box", "Joshua Díaz", "https://unsplash.com/photos/diiokp0Aj0U", "Unsplash License", "https://unsplash.com/license"],
+  ["ts-shy-pink-inf", "White and dusty rose sneaker", "Joshua Díaz", "https://unsplash.com/photos/6OjKgHc3UUM", "Unsplash License", "https://unsplash.com/license"],
+  ["ts-velvet-inf", "Black and brown nike shoes", "klim11", "https://unsplash.com/photos/rDeaekEuhfA", "Unsplash License", "https://unsplash.com/license"],
   ["sandy-whisper", "Person wearing salomon trail running shoes outdoors", "nikita_pishchugin", "https://unsplash.com/photos/rY662bhe14Q", "Unsplash License", "https://unsplash.com/license"],
   ["amm-aj3", "Worn black and grey high-top sneaker", "jmuniz", "https://unsplash.com/photos/D6MU_uu4bI8", "Unsplash License", "https://unsplash.com/license"],
   ["amm-aj5", "Cream high-top sneaker with red accents", "flacko040", "https://unsplash.com/photos/cFer8Rv0iK8", "Unsplash License", "https://unsplash.com/license"],

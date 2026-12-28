@@ -255,6 +255,7 @@ function telaInicio() {
   const abas = [...new Set(PRODUTOS.map((p) => p.marca))];
   const parDa = (colab) => PRODUTOS.find(COLECOES[slug(colab)].filtro);
   const vitrines = COLABS_VITRINE.map((nome) => ({ nome, p: parDa(nome) })).filter((v) => v.p);
+  const linha = LINHA_DESTAQUE.pares.map(porId).filter(Boolean);
   const estrela = parDa(COLAB_DESTAQUE.nome);
   tela.innerHTML = `
     <section class="capa" aria-roledescription="carrossel" aria-label="Pares em destaque">
@@ -272,6 +273,10 @@ function telaInicio() {
       <li>${icone('caminhao')}<div><strong>Envio para todo o Brasil</strong>Com código de rastreio</div></li>
       <li>${icone('cartao')}<div><strong>Pix ou cartão</strong>${CONFIG.mostrarPrecos ? `Em até ${CONFIG.parcelas}x sem juros` : 'Escolha na hora da compra'}</div></li>
     </ul>
+    ${linha.length ? `<section class="secao">
+      ${cabecaSecao(LINHA_DESTAQUE.titulo, LINHA_DESTAQUE.texto, `#/colecao/${slug(LINHA_DESTAQUE.colecao)}`)}
+      <div class="grade quatro">${linha.map(cartao).join('')}</div>
+    </section>` : ''}
     <section class="secao">
       ${cabecaSecao('A seleção', 'Pares de colab que saíram em pouca quantidade, escolhidos um a um.', '#/colecao/todos')}
       <div class="abas" role="group" aria-label="Marcas">${['Todas', ...abas].map((a, i) => `<button data-aba="${escapar(a)}" aria-pressed="${i === 0}">${escapar(a)}</button>`).join('')}</div>
@@ -340,7 +345,7 @@ function telaLista(titulo, visiveis = POR_PAGINA) {
 function telaProduto(p) {
   let tamanho = '';
   const fotos = p.fotos?.length ? p.fotos : [p.foto];
-  const tamanhos = ACESSORIOS_MENU.includes(p.marca) ? ['Único'] : TAMANHOS;
+  const tamanhos = ACESSORIOS_MENU.includes(p.marca) ? ['Único'] : /infantil/i.test(p.nome) ? TAMANHOS_INFANTIL : TAMANHOS;
   const outros = PRODUTOS.filter((x) => x.id !== p.id).sort((a, b) => (b.marca === p.marca) - (a.marca === p.marca)).slice(0, 8);
   // Todo modelo tem quatro quadros. Quando faltam fotos, os outros são detalhes da primeira.
   const detalhes = fotos[0] ? ['bico', 'calcanhar', 'meio'] : ['espelho', 'bico', 'calcanhar'];
