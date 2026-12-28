@@ -384,10 +384,10 @@ function telaProduto(p) {
 function telaPagina(pagina) {
   const c = CONFIG.contato;
   if (pagina.historia) {
-    tela.innerHTML = `<div class="banner"><img src="img/sobre-2400.jpg" srcset="img/sobre-1200.jpg 1200w, img/sobre-2400.jpg 2400w" sizes="(max-width: 760px) 125vw, 100vw" width="2400" height="1050" alt="Showroom com uma estante de tênis iluminada, sofá vinho, mesa de mármore e o nome RARU na parede"></div>
+    tela.innerHTML = `<div class="sobre"><img src="img/sobre.jpg" width="1197" height="1503" alt="Sala com sofá de couro, mesa de madeira e uma parede inteira de tênis iluminados">
       <article class="historia"><h1>${escapar(pagina.titulo)}</h1>
         ${pagina.historia.map((t) => (t.startsWith('!') ? `<p class="frase">${escapar(t.slice(1))}</p>` : `<p>${escapar(t)}</p>`)).join('')}
-        <a class="botao" href="#/colecao/todos">Ver as colabs</a></article>`;
+        <a class="botao" href="#/colecao/todos">Ver as colabs</a></article></div>`;
     return;
   }
   tela.innerHTML = `<h1 class="titulo">${escapar(pagina.titulo)}</h1><section class="texto">

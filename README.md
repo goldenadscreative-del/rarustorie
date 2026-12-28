@@ -24,6 +24,7 @@ Esta loja é uma vitrine: nada está à venda. Quem assumir o projeto precisa tr
 - [ ] Produtos, preços, tamanhos e estoque, que são exemplos
 - [ ] Desconto no Pix e número de parcelas, em `js/config.js`
 - [ ] Fotos: muitas são de um modelo parecido, na lista `PARECIDAS` de `js/fotos.js`. Troque por fotos próprias ou autorizadas. A foto do Prada Downtown é da Farfetch e depende de autorização
+- [ ] Imagem da página Sobre, `img/sobre.jpg`: é pequena, 399 x 501 na origem. Confirme de quem ela é e troque por uma maior
 - [ ] Contato, CNPJ, endereço e os textos entre colchetes
 - [ ] Políticas de envio, troca e privacidade, com revisão de um profissional
 - [ ] Forma de pagamento, que ainda não existe
@@ -47,7 +48,7 @@ Quando tudo estiver pronto, mude `previa` para `false` em `js/config.js`, para t
 | Fotos dos tênis e créditos | `fotos` e `js/fotos.js` |
 | Tabelas do banco | `banco/criar-banco.sql` |
 | Cores e letras | `css/estilo.css` |
-| Imagem da página Sobre | `img/sobre-2400.jpg` e `img/sobre-1200.jpg` |
+| Imagem da página Sobre | `img/sobre.jpg` |
 | Telas da loja | `js/app.js` |
 
 ## Banco de dados (Supabase)
