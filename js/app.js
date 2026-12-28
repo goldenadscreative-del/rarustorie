@@ -4,8 +4,10 @@ const ORDENS = {
   selecao: ['Seleção da loja', null],
   az: ['Ordem alfabética, A–Z', (a, b) => nomeCompleto(a).localeCompare(nomeCompleto(b), CONFIG.idioma)],
   za: ['Ordem alfabética, Z–A', (a, b) => nomeCompleto(b).localeCompare(nomeCompleto(a), CONFIG.idioma)],
-  menor: ['Preço, ordem crescente', (a, b) => a.preco - b.preco],
-  maior: ['Preço, ordem decrescente', (a, b) => b.preco - a.preco]
+  ...(CONFIG.mostrarPrecos && {
+    menor: ['Preço, ordem crescente', (a, b) => a.preco - b.preco],
+    maior: ['Preço, ordem decrescente', (a, b) => b.preco - a.preco]
+  })
 };
 
 const el = (id) => document.getElementById(id);
@@ -53,14 +55,16 @@ const coracao = (p) => {
   return `<button class="favorito" data-favorito="${escapar(p.id)}" aria-pressed="${marcado}" aria-label="Lista de desejos: ${escapar(nomeCompleto(p))}">${icone('coracao')}</button>`;
 };
 
-const precos = (p) => `
-  <p class="preco"><strong>${preco(p.preco)}</strong>${p.precoAntigo > p.preco ? ` <s><span class="oculto">Preço anterior: </span>${preco(p.precoAntigo)}</s>` : ''}</p>`;
+const emPromocao = (p) => CONFIG.mostrarPrecos && p.precoAntigo > p.preco;
+
+const precos = (p, classe = '') => (CONFIG.mostrarPrecos ? `
+  <p class="preco ${classe}"><strong>${preco(p.preco)}</strong>${emPromocao(p) ? ` <s><span class="oculto">Preço anterior: </span>${preco(p.precoAntigo)}</s>` : ''}</p>` : '');
 
 const cartao = (p) => `
   <article class="cartao">
     <div class="quadro">
       <a href="#/tenis/${escapar(p.id)}" tabindex="-1" aria-hidden="true">${imagem(p)}</a>
-      ${p.precoAntigo > p.preco ? `<span class="selo">${Math.round((1 - p.preco / p.precoAntigo) * 100)}% OFF</span>` : ''}
+      ${emPromocao(p) ? `<span class="selo">${Math.round((1 - p.preco / p.precoAntigo) * 100)}% OFF</span>` : ''}
       ${coracao(p)}
     </div>
     <h3><a href="#/tenis/${escapar(p.id)}"><strong>${escapar(p.colab || p.marca)}</strong> ${escapar(p.nome)}</a></h3>
@@ -84,7 +88,7 @@ function montarMoldura() {
   document.title = `${CONFIG.marca} | Colabs e edições limitadas`;
   el('padroes').innerHTML = PADROES_SVG;
   el('topo').innerHTML = `
-    ${CONFIG.previa ? '<p>Site em construção: fotos e preços são exemplos</p>' : ''}
+    ${CONFIG.previa ? `<p>Site em construção: ${CONFIG.mostrarPrecos ? 'fotos e preços' : 'as fotos'} são exemplos</p>` : ''}
     <div><a href="#/pagina/rastreio">Acompanhe seu pedido</a><a href="#/pagina/ajuda">Ajuda</a><a href="#/pagina/conta">Entrar</a>${linkRede()}</div>`;
   el('cabecalho').innerHTML = `
     <div class="caixa">
@@ -149,8 +153,8 @@ const GAVETAS = {
     titulo: `Carrinho (${carrinho.length})`, lado: 'direita', html: carrinho.length ? `
       <div class="itens">${carrinho.map((i, n) => { const p = porId(i.id); return `
         <div class="item"><a class="quadro" href="#/tenis/${escapar(p.id)}">${imagem(p)}</a>
-          <div><strong>${escapar(nomeCompleto(p))}</strong><span>Tamanho ${escapar(i.tamanho)}</span><strong>${preco(p.preco)}</strong><button class="link" data-remover="${n}">Remover</button></div></div>`; }).join('')}</div>
-      <div class="total"><p><span>Total</span><strong>${preco(somaCarrinho())}</strong></p><p class="pix">${preco(noPix(somaCarrinho()))} no Pix</p><p>Frete calculado no pagamento.</p>
+          <div><strong>${escapar(nomeCompleto(p))}</strong><span>Tamanho ${escapar(i.tamanho)}</span>${CONFIG.mostrarPrecos ? `<strong>${preco(p.preco)}</strong>` : ''}<button class="link" data-remover="${n}">Remover</button></div></div>`; }).join('')}</div>
+      <div class="total">${CONFIG.mostrarPrecos ? `<p><span>Total</span><strong>${preco(somaCarrinho())}</strong></p><p class="pix">${preco(noPix(somaCarrinho()))} no Pix</p><p>Frete calculado no pagamento.</p>` : ''}
         <button class="botao" data-finalizar>Finalizar compra</button><p role="status"></p></div>`
       : '<p>Seu carrinho está vazio.</p><a class="botao" href="#/colecao/todos">Ver as colabs</a>' }),
   filtro: () => {
@@ -163,7 +167,7 @@ const GAVETAS = {
         <details open><summary>Disponibilidade</summary><label><input type="checkbox" name="estoque" value="sim"${filtros.estoque ? ' checked' : ''}> Em estoque</label></details>
         <details open><summary>Marca</summary>${opcoes('marca', marcas)}</details>
         <details open><summary>Tamanho</summary><div class="tres">${opcoes('tamanho', tamanhos)}</div></details>
-        <details open><summary>Preço</summary><div class="faixa-preco"><label>De <input type="number" name="min" min="0" inputmode="numeric" placeholder="0" value="${filtros.min ?? ''}"></label><label>Para <input type="number" name="max" min="0" inputmode="numeric" placeholder="${Math.max(0, ...base.map((p) => p.preco))}" value="${filtros.max ?? ''}"></label></div></details>
+        ${CONFIG.mostrarPrecos ? `<details open><summary>Preço</summary><div class="faixa-preco"><label>De <input type="number" name="min" min="0" inputmode="numeric" placeholder="0" value="${filtros.min ?? ''}"></label><label>Para <input type="number" name="max" min="0" inputmode="numeric" placeholder="${Math.max(0, ...base.map((p) => p.preco))}" value="${filtros.max ?? ''}"></label></div></details>` : ''}
         <button class="botao">Aplicar</button><button class="botao contorno" type="button" data-limpar>Limpar filtros</button>
       </form>` };
   }
@@ -266,7 +270,7 @@ function telaInicio() {
     <ul class="vantagens">
       <li>${icone('selo')}<div><strong>Todos os pares são novos</strong>Só colabs e edições limitadas</div></li>
       <li>${icone('caminhao')}<div><strong>Envio para todo o Brasil</strong>Com código de rastreio</div></li>
-      <li>${icone('cartao')}<div><strong>Pix ou cartão</strong>Em até ${CONFIG.parcelas}x sem juros</div></li>
+      <li>${icone('cartao')}<div><strong>Pix ou cartão</strong>${CONFIG.mostrarPrecos ? `Em até ${CONFIG.parcelas}x sem juros` : 'Escolha na hora da compra'}</div></li>
     </ul>
     <section class="secao">
       ${cabecaSecao('A seleção', 'Pares de colab que saíram em pouca quantidade, escolhidos um a um.', '#/colecao/todos')}
@@ -349,8 +353,8 @@ function telaProduto(p) {
       <div class="galeria">${vistas.join('')}</div>
       <div class="ficha">
         <h1><strong>${escapar(p.colab || p.marca)}</strong> ${escapar(p.nome)}</h1>
-        <p class="preco grande"><strong>${preco(p.preco)}</strong>${p.precoAntigo > p.preco ? ` <s><span class="oculto">Preço anterior: </span>${preco(p.precoAntigo)}</s>` : ''}</p>
-        <dl><div><dt>No Pix</dt><dd><strong>${preco(noPix(p.preco))}</strong> ${CONFIG.descontoPix}% de desconto</dd></div><div><dt>No cartão</dt><dd><strong>até ${CONFIG.parcelas}x de ${preco(p.preco / CONFIG.parcelas)}</strong> sem juros</dd></div></dl>
+        ${precos(p, 'grande')}
+        ${CONFIG.mostrarPrecos ? `<dl><div><dt>No Pix</dt><dd><strong>${preco(noPix(p.preco))}</strong> ${CONFIG.descontoPix}% de desconto</dd></div><div><dt>No cartão</dt><dd><strong>até ${CONFIG.parcelas}x de ${preco(p.preco / CONFIG.parcelas)}</strong> sem juros</dd></div></dl>` : ''}
         <div class="linha-tamanho"><span id="rotulo-tamanho">Tamanho</span><a href="#/pagina/ajuda">Guia de tamanhos</a></div>
         <div class="tamanhos" role="group" aria-labelledby="rotulo-tamanho">${tamanhos.map((t) => `<button data-t="${t}" aria-pressed="false"${p.tamanhos.includes(t) ? '' : ' disabled'}>${t}</button>`).join('')}</div>
         <p role="status" class="erro" id="aviso"></p>
@@ -481,7 +485,7 @@ document.addEventListener('submit', (e) => {
     if (location.hash === destino) fecharGaveta(); else location.hash = destino;
   } else if (form.id === 'form-filtro') {
     const dados = new FormData(form);
-    const numero = (campo) => (dados.get(campo) === '' ? undefined : Number(dados.get(campo)));
+    const numero = (campo) => (dados.get(campo) ? Number(dados.get(campo)) : undefined);
     const lista = (campo) => (dados.getAll(campo).length ? dados.getAll(campo) : undefined);
     filtros = Object.fromEntries(Object.entries({ estoque: dados.get('estoque') || undefined, marca: lista('marca'), tamanho: lista('tamanho'), min: numero('min'), max: numero('max') }).filter(([, v]) => v !== undefined));
     fecharGaveta();

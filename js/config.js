@@ -7,7 +7,11 @@ const CONFIG = {
   // Mostra o aviso "Site em construção" no topo. Mude para false quando os produtos forem reais.
   previa: true,
 
-  // Condições de EXEMPLO. Confirme com o seu meio de pagamento antes de vender.
+  // Com false, nenhum preço aparece na loja, nem a ordenação e o filtro por preço.
+  // Mude para true quando os preços de verdade estiverem nos produtos.
+  mostrarPrecos: false,
+
+  // Condições de EXEMPLO, usadas só quando os preços aparecem. Confirme com o seu meio de pagamento antes de vender.
   descontoPix: 5,
   parcelas: 10,
 

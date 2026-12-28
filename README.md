@@ -10,7 +10,8 @@ Baixe o projeto e abra o arquivo `index.html` no navegador. Não é preciso inst
 
 - Menu por grife, artista e marca, busca, filtros e ordenação
 - Página inicial com os mais raros, as colabs e as novidades
-- Página do tênis com escolha de tamanho e preço no Pix
+- Página do tênis com escolha de tamanho
+- Preços, parcelas e desconto no Pix, que estão escondidos por enquanto
 - Carrinho e lista de desejos, que continuam salvos no navegador da pessoa
 - Páginas de ajuda, contato e políticas
 - Versão para celular
@@ -29,6 +30,8 @@ Esta loja é uma vitrine: nada está à venda. Quem assumir o projeto precisa tr
 - [ ] Conta do cliente, rastreio e formulários, que ainda não enviam nada
 - [ ] Banco de dados, com um projeto próprio no Supabase
 - [ ] Autorização para vender e anunciar as marcas citadas
+
+Os preços estão escondidos. Para mostrar, coloque os valores de verdade nos produtos e mude `mostrarPrecos` para `true` em `js/config.js`.
 
 Quando tudo estiver pronto, mude `previa` para `false` em `js/config.js`, para tirar o aviso "Site em construção". Para aparecer no Google, apague a linha `noindex` do `index.html` e o bloco `headers` do `vercel.json`.
 
