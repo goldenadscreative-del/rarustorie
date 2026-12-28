@@ -1160,30 +1160,6 @@ const PRODUTOS_EXEMPLO = [
     }
   },
   {
-    "id": "gta-af1",
-    "nome": "Air Force 1 Low “GTA 6”",
-    "colab": "Nike x Travis Scott x Rockstar Games",
-    "marca": "Nike",
-    "cano": "baixo",
-    "preco": 5900,
-    "tamanhos": [
-      "40",
-      "41",
-      "42",
-      "43"
-    ],
-    "fundo": "#fae0ec",
-    "cores": {
-      "base": "#ffffff",
-      "reforco": "#f6f6f6",
-      "detalhe": "#ffffff",
-      "cadarco": "#ffffff",
-      "sola": "#ffffff",
-      "solado": "#f2599c",
-      "textura": "#fbd3e4"
-    }
-  },
-  {
     "id": "ts-phantom",
     "nome": "Air Jordan 1 Low “Black Phantom”",
     "colab": "Jordan x Travis Scott",
@@ -1227,6 +1203,30 @@ const PRODUTOS_EXEMPLO = [
       "sola": "#f4eee1",
       "solado": "#5a3d2b",
       "textura": "#f4eee1"
+    }
+  },
+  {
+    "id": "gta-af1",
+    "nome": "Air Force 1 Low “GTA VI White”",
+    "colab": "Nike x Travis Scott x Rockstar Games",
+    "marca": "Nike",
+    "cano": "baixo",
+    "preco": 5900,
+    "tamanhos": [
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#fae0ec",
+    "cores": {
+      "base": "#ffffff",
+      "reforco": "#f6f6f6",
+      "detalhe": "#ffffff",
+      "cadarco": "#ffffff",
+      "sola": "#ffffff",
+      "solado": "#f2599c",
+      "textura": "#fbd3e4"
     }
   }
 ];
