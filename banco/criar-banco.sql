@@ -180,6 +180,7 @@ insert into public.produtos (id, nome, colab, marca, cano, preco, fundo, cores, 
   ('tr-aj5', 'Air Jordan 5 “Ice Blue”', 'Jordan x Trophy Room', 'Jordan', 'alto', 6900, '#dcebf2', '{"base": "#a9d2e4", "reforco": "#94c3d8", "detalhe": "#a9d2e4", "cadarco": "#f4efe2", "sola": "#f7f3e8", "solado": "#cde4ec", "textura": "#bfe0ee"}', 460),
   ('und-aj4', 'Air Jordan 4 “Undefeated”', 'Jordan x Undefeated', 'Jordan', 'alto', 3900, '#e3e6da', '{"base": "#4a5a3f", "reforco": "#3d4b34", "detalhe": "#17171a", "cadarco": "#e8762c", "sola": "#f1ead9", "solado": "#17171a", "textura": "#5b6c4e"}', 470),
   ('ns-aj4', 'Air Jordan 4 “Brick by Brick”', 'Jordan x Nigel Sylvester', 'Jordan', 'alto', 6900, '#f5ddd0', '{"base": "#c4482a", "reforco": "#b03c21", "detalhe": "#c4482a", "cadarco": "#f1e6d3", "sola": "#f3e8d5", "solado": "#b03c21", "textura": "#d25a3a"}', 480),
+  ('gta-af1-preto', 'Air Force 1 Low “GTA VI Black”', 'Nike x Travis Scott x Rockstar Games', 'Nike', 'baixo', 5900, '#f3c9dc', '{"base": "#1b1a1c", "reforco": "#141315", "detalhe": "#1b1a1c", "cadarco": "#141315", "sola": "#141315", "solado": "#141315", "textura": "#f2599c"}', 515),
   ('gta-af1', 'Air Force 1 Low “GTA VI White”', 'Nike x Travis Scott x Rockstar Games', 'Nike', 'baixo', 5900, '#fae0ec', '{"base": "#ffffff", "reforco": "#f6f6f6", "detalhe": "#ffffff", "cadarco": "#ffffff", "sola": "#ffffff", "solado": "#f2599c", "textura": "#fbd3e4"}', 520),
   ('ts-phantom', 'Air Jordan 1 Low “Black Phantom”', 'Jordan x Travis Scott', 'Jordan', 'baixo', 12900, '#dededf', '{"base": "#1b1b1d", "reforco": "#151517", "detalhe": "#1b1b1d", "cadarco": "#f1f1ee", "sola": "#1b1b1d", "solado": "#151517", "textura": "#222225"}', 500),
   ('ts-high', 'Air Jordan 1 High “Mocha”', 'Jordan x Travis Scott', 'Jordan', 'alto', 14900, '#e8dccf', '{"base": "#f4eee1", "reforco": "#5a3d2b", "detalhe": "#17171a", "cadarco": "#f4eee1", "sola": "#f4eee1", "solado": "#5a3d2b", "textura": "#f4eee1"}', 510);
@@ -234,6 +235,7 @@ insert into public.estoque (produto_id, tamanho, quantidade) values
   ('tr-aj5', '40', 1), ('tr-aj5', '42', 1), ('tr-aj5', '43', 1),
   ('und-aj4', '40', 1), ('und-aj4', '41', 1), ('und-aj4', '42', 1), ('und-aj4', '43', 1),
   ('ns-aj4', '40', 1), ('ns-aj4', '41', 1), ('ns-aj4', '42', 1), ('ns-aj4', '43', 1), ('ns-aj4', '44', 1),
+  ('gta-af1-preto', '40', 1), ('gta-af1-preto', '41', 1), ('gta-af1-preto', '42', 1), ('gta-af1-preto', '43', 1),
   ('gta-af1', '40', 1), ('gta-af1', '41', 1), ('gta-af1', '42', 1), ('gta-af1', '43', 1),
   ('ts-phantom', '41', 1), ('ts-phantom', '42', 1), ('ts-phantom', '43', 1),
   ('ts-high', '41', 1), ('ts-high', '42', 1), ('ts-high', '44', 1);

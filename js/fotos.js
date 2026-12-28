@@ -9,7 +9,7 @@ const REAIS = {
   'ye-red': 0, 'ow-aj1': 0, 'ow-aj4': 0, 'ts-aj1': 0, 'ts-high': ['ts-high', 'ts-high-2'], 'amm-aj4': 0, 'ts-phantom': 0, 'bj-dunk': 0, 'prada-downtown': 0
 };
 // Fotos de tênis parecidos: o produto fica com "fotoIlustrativa: true" nos dados.
-const PARECIDAS = ['lv-af1', 'dior-aj1', 'lv-don', 'ye-zen', 'tif-af1', 'ts-frag', 'gucci-gaz', 'prada-ss', 'miu-530', 'loewe-cloudtilt', 'mm6-cross', 'wb-samba', 'cb-quantum', 'jfg-9060', 'ow-dunk50', 'ts-aj6', 'ts-aj4', 'ts-frag-low', 'ts-velvet', 'ts-olive', 'sandy-whisper', 'amm-aj3', 'amm-aj5', 'ts-pink', 'versace-taichi', 'celine-freestyle', 'jil-kstreet', 'ovo-aj4', 'tr-aj5', 'und-aj4', 'ns-aj4', 'gta-af1'];
+const PARECIDAS = ['lv-af1', 'dior-aj1', 'lv-don', 'ye-zen', 'tif-af1', 'ts-frag', 'gucci-gaz', 'prada-ss', 'miu-530', 'loewe-cloudtilt', 'mm6-cross', 'wb-samba', 'cb-quantum', 'jfg-9060', 'ow-dunk50', 'ts-aj6', 'ts-aj4', 'ts-frag-low', 'ts-velvet', 'ts-olive', 'sandy-whisper', 'amm-aj3', 'amm-aj5', 'ts-pink', 'versace-taichi', 'celine-freestyle', 'jil-kstreet', 'ovo-aj4', 'tr-aj5', 'und-aj4', 'ns-aj4', 'gta-af1', 'gta-af1-preto'];
 // Versões grandes para o banner principal.
 const CAPAS = { 'dior-aj1': 'dior-aj1-capa', 'lv-af1': 'lv-af1-capa', 'ts-aj1': 'ts-aj1-capa' };
 // Produto sem foto pega uma destas, conforme o cano, até ganhar a sua.
@@ -91,6 +91,7 @@ const CREDITOS = [
   ["und-aj4", "A pair of nike air jordans in a shoe box", "thujey", "https://unsplash.com/photos/z5aHyQVEdB0", "Unsplash License", "https://unsplash.com/license"],
   ["ns-aj4", "White red and black sneaker", "lewispugsley", "https://unsplash.com/photos/KeAJ36SRgdw", "Unsplash License", "https://unsplash.com/license"],
   ["gta-af1", "White nike air force 1 sneakers with red accents", "kcshum", "https://unsplash.com/photos/YJUsc9aZg9s", "Unsplash License", "https://unsplash.com/license"],
+  ["gta-af1-preto", "Black leather lace up shoes", "DORJI TSERING", "https://unsplash.com/photos/84cgKwzPhKc", "Unsplash License", "https://unsplash.com/license"],
   ["reserva-alto-1", "White and grey athletic sneakers", "piyushh29", "https://unsplash.com/photos/asD3pM3lSkA", "Unsplash License", "https://unsplash.com/license"],
   ["reserva-alto-2", "High-top sneakers with yellow and black", "piyushh29", "https://unsplash.com/photos/oEPgAvTXiHw", "Unsplash License", "https://unsplash.com/license"],
   ["reserva-alto-3", "Sneaker with checkered trousers", "vladieboi", "https://unsplash.com/photos/U9WZzu0YZDQ", "Unsplash License", "https://unsplash.com/license"],

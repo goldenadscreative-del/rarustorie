@@ -1206,6 +1206,30 @@ const PRODUTOS_EXEMPLO = [
     }
   },
   {
+    "id": "gta-af1-preto",
+    "nome": "Air Force 1 Low “GTA VI Black”",
+    "colab": "Nike x Travis Scott x Rockstar Games",
+    "marca": "Nike",
+    "cano": "baixo",
+    "preco": 5900,
+    "tamanhos": [
+      "40",
+      "41",
+      "42",
+      "43"
+    ],
+    "fundo": "#f3c9dc",
+    "cores": {
+      "base": "#1b1a1c",
+      "reforco": "#141315",
+      "detalhe": "#1b1a1c",
+      "cadarco": "#141315",
+      "sola": "#141315",
+      "solado": "#141315",
+      "textura": "#f2599c"
+    }
+  },
+  {
     "id": "gta-af1",
     "nome": "Air Force 1 Low “GTA VI White”",
     "colab": "Nike x Travis Scott x Rockstar Games",
